@@ -11679,6 +11679,877 @@ window.SEARCH_SEGMENTS = [
   },
   {
     "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "This chapter installs four tools by <strong>typing commands into a terminal</strong>, with no download pages and no installers to click through:"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Why the command line?</strong> It's faster, every step is a command you can copy, and when something goes wrong, the error is text you can paste to an AI assistant or your instructor. It's also how developers install tools at work, so it's worth getting comfortable with."
+      },
+      {
+        "type": "p",
+        "text": "<strong>What depends on what:</strong>"
+      },
+      {
+        "type": "p",
+        "text": "<strong>malloyyo needs Node.js</strong> (version 22 or newer). Install Node.js first."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Claude Code and Antigravity don't need Node.js.</strong> Their installers bring everything they need."
+      },
+      {
+        "type": "p",
+        "text": "You need <strong>one</strong> AI assistant. Install both if you'd like to compare them."
+      },
+      {
+        "type": "p",
+        "text": "The chapter has two halves. <strong>Mac users:</strong> follow <a href=\"#part-1-mac\">Part 1</a>. <strong>Windows users:</strong> skip to <a href=\"#part-2-windows\">Part 2</a>. Each half ends with one command that checks everything at once."
+      },
+      {
+        "type": "p",
+        "text": "⏱️ Plan on <strong>20–30 minutes</strong>, most of it waiting for downloads. <a href=\"18a_installing_helpful_things\">Chapter 18a</a> covers the same tools with point-and-click installers, plus VS Code, Python, Git and the Malloy skills."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Before you start: three habits"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "<strong>1. Open a <em>new</em> terminal after every install.</strong> A terminal reads its list of programs (the <strong>PATH</strong>) only when it opens. If a command you just installed says <em>\"command not found\"</em>, close the window, open a new one, and try again. This fixes the problem more often than anything else."
+      },
+      {
+        "type": "p",
+        "text": "<strong>2. Check before and after.</strong> Each step starts by checking whether the tool is already there (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">node</span><span style=\"color: #000000\"> -</span><span style=\"color: #001080\">v</span></span></code>, <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">claude</span><span style=\"color: #000000\"> </span><span style=\"color: #008000\">--version</span></span></code>) and ends by checking that it worked. If a check already passes, skip the install."
+      },
+      {
+        "type": "p",
+        "text": "<strong>3. Copy commands exactly.</strong> Copy the whole command, paste it, and press Enter. Don't type the <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">$</span></span></code> or <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">&gt;</span></span></code> you sometimes see at the start of a command in tutorials; that's the prompt, not part of the command. If the output has a red error, copy <strong>all</strong> of it when you ask for help."
+      },
+      {
+        "type": "p",
+        "text": "🔒 <strong>About <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">curl</span><span style=\"color: #000000\"> … | </span><span style=\"color: #001080\">bash</span></span></code> and <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">irm</span><span style=\"color: #000000\"> … | </span><span style=\"color: #001080\">iex</span></span></code>.</strong> Several commands below download an install script and run it in one step. That's normal for developer tools, but only do it with addresses you trust: here, <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">claude</span><span style=\"color: #000000\">.</span><span style=\"color: #001080\">ai</span></span></code>, <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">antigravity</span><span style=\"color: #000000\">.</span><span style=\"color: #001080\">google</span></span></code> and <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">raw</span><span style=\"color: #000000\">.</span><span style=\"color: #001080\">githubusercontent</span><span style=\"color: #000000\">.</span><span style=\"color: #001080\">com</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">Homebrew</span></span></code>. Never paste an install command from an unknown website."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac"
+    ],
+    "paragraphs": [],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.1 Open Terminal"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Press <strong>⌘ Command + Space</strong>, type <strong>Terminal</strong>, and press <strong>Enter</strong>. A window with a blinking cursor opens. Mac Terminal runs a shell called <strong>zsh</strong>; its settings live in a file in your home folder called <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">~/.</span><span style=\"color: #001080\">zshrc</span></span></code>."
+      },
+      {
+        "type": "p",
+        "text": "Find out which kind of Mac you have, because a couple of paths depend on it:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">uname -m</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">arm64</span></span></code> means an <strong>Apple Silicon</strong> Mac (M1, M2, M3, M4 or newer). Homebrew lives in <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">/</span><span style=\"color: #001080\">opt</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">homebrew</span></span></code>."
+      },
+      {
+        "type": "p",
+        "text": "<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">x86_64</span></span></code> means an <strong>Intel</strong> Mac. Homebrew lives in <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">/</span><span style=\"color: #001080\">usr</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">local</span></span></code>."
+      },
+      {
+        "type": "p",
+        "text": "Then see what's already installed. Each line prints a version number or <em>\"command not found\"</em>:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">brew --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">node -v</span></span>\n<span class=\"line\"><span style=\"color: #000000\">malloyyo --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">claude --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">agy --version</span></span></pre>"
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.2 Install Homebrew"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "<strong>Homebrew</strong> is a package manager: a program that installs other programs with one command (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">brew</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">install</span><span style=\"color: #000000\"> …</span></span></code>). Most Mac developers use it, and it makes Node.js easy to install and update. If <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">brew</span><span style=\"color: #000000\"> </span><span style=\"color: #008000\">--version</span></span></code> already printed a version, skip to <a href=\"#1-3-install-node-js\">1.3</a>."
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "What happens next:"
+      },
+      {
+        "type": "p",
+        "text": "It says what it will install and asks you to press <strong>Enter</strong> to continue."
+      },
+      {
+        "type": "p",
+        "text": "If your Mac doesn't have Apple's <strong>Command Line Tools</strong> yet, Homebrew installs them first. This can take 5–15 minutes."
+      },
+      {
+        "type": "p",
+        "text": "At the end it prints <strong>\"Next steps\"</strong>. Don't skip them."
+      },
+      {
+        "type": "p",
+        "text": "It asks for your <strong>Mac password</strong>. As you type it, <strong>nothing appears</strong>, not even dots. That's normal. Type it and press Enter."
+      },
+      {
+        "type": "p",
+        "text": "<strong>On an Apple Silicon Mac</strong>, run these two lines (they're the \"Next steps\") so your terminal can find <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">brew</span></span></code>:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">echo &#39;eval &quot;$(/opt/homebrew/bin/brew shellenv)&quot;&#39; &gt;&gt; ~/.zprofile</span></span>\n<span class=\"line\"><span style=\"color: #000000\">eval &quot;$(/opt/homebrew/bin/brew shellenv)&quot;</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "The first line saves the setting for every future terminal; the second applies it to this one. (On an Intel Mac, Homebrew is already on the PATH.)"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check it:</strong>"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">brew --version</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "You should see <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">Homebrew</span><span style=\"color: #000000\"> </span><span style=\"color: #098658\">4.</span><span style=\"color: #000000\">…</span></span></code> or newer."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.3 Install Node.js"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Pick <strong>one</strong> way. Option A is simplest."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.3 Install Node.js",
+      "Option A: Homebrew (recommended)"
+    ],
+    "paragraphs": [
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">brew install node</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "This installs the <strong>current</strong> version of Node.js (26 at the end of 2026), which is newer than malloyyo's minimum of 22."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.3 Install Node.js",
+      "Option B: a version manager (fnm)"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "A <strong>version manager</strong> lets you install several Node.js versions side by side and switch between them, which is handy if another class or job needs a different version. <strong>fnm</strong> (\"Fast Node Manager\") is a quick one:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">brew install fnm</span></span>\n<span class=\"line\"><span style=\"color: #000000\">echo &#39;eval &quot;$(fnm env --use-on-cd --shell zsh)&quot;&#39; &gt;&gt; ~/.zshrc</span></span>\n<span class=\"line\"><span style=\"color: #000000\">source ~/.zshrc</span></span>\n<span class=\"line\"><span style=\"color: #000000\">fnm install 24</span></span>\n<span class=\"line\"><span style=\"color: #000000\">fnm default 24</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "Line by line: install fnm; tell zsh to load fnm in every new terminal; reload your settings now; install Node.js 24 (a long-term-support version); make it the default."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check it</strong> (either option, in a <strong>new</strong> Terminal window):"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">node -v</span></span>\n<span class=\"line\"><span style=\"color: #000000\">npm -v</span></span>\n<span class=\"line\"><span style=\"color: #000000\">which node</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">node</span><span style=\"color: #000000\"> -</span><span style=\"color: #001080\">v</span></span></code> should print <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">v22</span></span></code> or higher. <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">which</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">node</span></span></code> shows where it came from: <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">/</span><span style=\"color: #001080\">opt</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">homebrew</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">bin</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">node</span></span></code> for Homebrew, or a path containing <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">fnm</span></span></code> for fnm."
+      },
+      {
+        "type": "p",
+        "text": "⚠️ <strong>Already installed Node.js from nodejs.org?</strong> That works too, but <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">npm</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">install</span><span style=\"color: #000000\"> -</span><span style=\"color: #001080\">g</span></span></code> will then hit permission errors in the next step. Either install with Homebrew (it takes over), or use the fix in <a href=\"#1-4-install-malloyyo\">1.4</a>."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.4 Install malloyyo"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "malloyyo is installed with <strong>npm</strong>, which came with Node.js. The <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">-</span><span style=\"color: #001080\">g</span></span></code> means <strong>global</strong>: install it as a command you can use in any folder."
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">npm install -g @malloydata/malloyyo</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "Use exactly <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">@</span><span style=\"color: #001080\">malloydata</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">malloyyo</span></span></code>. The old package named plain <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">malloyyo</span></span></code> was removed from npm."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check it:</strong>"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">malloyyo --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">which malloyyo</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Got <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">EACCES</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">permission</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">denied</span></span></code>?</strong> That means Node.js came from the nodejs.org installer, which keeps global packages in a system folder. Don't use <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">sudo</span></span></code>. Instead, give npm a folder in your home directory:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">mkdir -p ~/.npm-global</span></span>\n<span class=\"line\"><span style=\"color: #000000\">npm config set prefix ~/.npm-global</span></span>\n<span class=\"line\"><span style=\"color: #000000\">echo &#39;export PATH=&quot;$HOME/.npm-global/bin:$PATH&quot;&#39; &gt;&gt; ~/.zshrc</span></span>\n<span class=\"line\"><span style=\"color: #000000\">source ~/.zshrc</span></span>\n<span class=\"line\"><span style=\"color: #000000\">npm install -g @malloydata/malloyyo</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Update it</strong> later (malloyyo changes often) with the same command plus <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">@</span><span style=\"color: #001080\">latest</span></span></code>:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">npm install -g @malloydata/malloyyo@latest</span></span></pre>"
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.5 Install Claude Code"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Claude Code needs <strong>macOS 13 or newer</strong> and a Claude account on a paid plan (Pro, Max, Team or Enterprise) or an Anthropic Console account. The free plan doesn't include it."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.5 Install Claude Code",
+      "Option A: the native installer (recommended)"
+    ],
+    "paragraphs": [
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">curl -fsSL https://claude.ai/install.sh | bash</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "It downloads quietly, <strong>without a progress bar</strong>, so give it a minute. It installs the <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">claude</span></span></code> command into <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">~/.</span><span style=\"color: #001080\">local</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">bin</span></span></code> and <strong>updates itself</strong> in the background from then on."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.5 Install Claude Code",
+      "Option B: Homebrew"
+    ],
+    "paragraphs": [
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">brew install --cask claude-code</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "Homebrew installs don't update themselves. Update with <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">brew</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">upgrade</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">claude</span><span style=\"color: #000000\">-</span><span style=\"color: #001080\">code</span></span></code>."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check it</strong> in a <strong>new</strong> Terminal window:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">claude --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">claude doctor</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">claude</span><span style=\"color: #000000\"> </span><span style=\"color: #008000\">--version</span></span></code> prints something like <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #098658\">2.1.331</span><span style=\"color: #000000\"> (</span><span style=\"color: #001080\">Claude</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">Code</span><span style=\"color: #000000\">)</span></span></code>. <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">claude</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">doctor</span></span></code> checks your installation and reports any problems."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Sign in:</strong> go to a project folder and start it."
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">cd ~/Documents</span></span>\n<span class=\"line\"><span style=\"color: #000000\">claude</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "The first time, it opens your web browser to sign in. Then you're at a prompt where you can type a request in plain English. Type <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">/</span><span style=\"color: #001080\">exit</span></span></code> to leave."
+      },
+      {
+        "type": "p",
+        "text": "<strong>\"command not found: claude\"</strong> after the native installer, even in a new window? Your shell doesn't know about <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">~/.</span><span style=\"color: #001080\">local</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">bin</span></span></code> yet:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">echo &#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39; &gt;&gt; ~/.zshrc</span></span>\n<span class=\"line\"><span style=\"color: #000000\">source ~/.zshrc</span></span></pre>"
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.6 Install the Antigravity CLI"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "The Antigravity CLI signs in with a <strong>Google account</strong>."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.6 Install the Antigravity CLI",
+      "Option A: the install script"
+    ],
+    "paragraphs": [
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">curl -fsSL https://antigravity.google/cli/install.sh | bash</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "It installs <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">agy</span></span></code> into <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">~/.</span><span style=\"color: #001080\">local</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">bin</span></span></code> and <strong>updates itself</strong> in the background as you use it. Run <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #AF00DB\">source</span><span style=\"color: #000000\"> ~/.</span><span style=\"color: #001080\">zshrc</span></span></code> or open a new Terminal window so the command is found. (If it still isn't, use the same PATH fix as for Claude Code above.)"
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.6 Install the Antigravity CLI",
+      "Option B: Homebrew"
+    ],
+    "paragraphs": [
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">brew install --cask antigravity-cli</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check it and sign in:</strong>"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">agy --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">agy</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "The first time you run <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">agy</span></span></code>, it asks you to pick a color scheme and a display mode, and to confirm that you trust the current folder. Then choose <strong>Google OAuth</strong> to sign in with your personal Google account in your browser. Type <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">/</span><span style=\"color: #001080\">exit</span></span></code> to leave, and <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">/</span><span style=\"color: #001080\">logout</span></span></code> if you ever need to sign out."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 1: Mac",
+      "1.7 Check everything at once"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Paste this into a <strong>new</strong> Terminal window. It lists each tool, and where it was found or that it's missing:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">for c in brew node npm malloyyo claude agy; do</span></span>\n<span class=\"line\"><span style=\"color: #000000\">  printf &quot;%-9s&quot; &quot;$c&quot;</span></span>\n<span class=\"line\"><span style=\"color: #000000\">  command -v &quot;$c&quot; &gt;/dev/null &amp;&amp; echo &quot;✓ $(command -v $c)&quot; || echo &quot;✗ not found&quot;</span></span>\n<span class=\"line\"><span style=\"color: #000000\">done</span></span>\n<span class=\"line\"><span style=\"color: #000000\">node -v; malloyyo --version; claude --version; agy --version</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "You should see a ✓ for every tool you installed (you only need one of <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">claude</span></span></code> and <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">agy</span></span></code>), then their version numbers."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "These steps work on <strong>Windows 10 (version 1809 or newer) and Windows 11</strong>. You don't need to be an Administrator for most of them; Windows will ask for permission when it needs to."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.1 Open PowerShell"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Click <strong>Start</strong>, type <strong>PowerShell</strong>, and click <strong>Windows PowerShell</strong> (or <strong>Terminal</strong> on Windows 11, which opens PowerShell). <strong>Don't</strong> choose \"Run as administrator\"; a normal window is what you want."
+      },
+      {
+        "type": "p",
+        "text": "Check that <strong>winget</strong>, Windows' built-in package manager, is there:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">winget --version</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "If it prints a version like <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">v1</span><span style=\"color: #098658\">.9</span><span style=\"color: #000000\">.…</span></span></code>, you're set. If it says the command isn't recognized, open the <strong>Microsoft Store</strong>, search for <strong>App Installer</strong>, click <strong>Update</strong> (or <strong>Get</strong>), and open a new PowerShell window."
+      },
+      {
+        "type": "p",
+        "text": "Then see what's already installed. Each line prints a version or an error:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">node -v</span></span>\n<span class=\"line\"><span style=\"color: #000000\">malloyyo --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">claude --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">agy --version</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Allow scripts to run (do this once).</strong> Windows blocks PowerShell scripts by default, and <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">npm</span></span></code> and the tools it installs (like <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">malloyyo</span></span></code>) start with a small script. Run this once to allow scripts you install yourself:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "Type <strong>Y</strong> and press Enter if it asks. This only affects your own user account. Without it, you'll see <em>\"…cannot be loaded because running scripts is disabled on this system.\"</em>"
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.2 Install Git for Windows (recommended)"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Claude Code works best with <strong>Git for Windows</strong>, because it includes <strong>Git Bash</strong>, which Claude Code uses to run commands. You'll want Git for GitHub anyway."
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">winget install --id Git.Git -e</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "The <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">-</span><span style=\"color: #001080\">e</span></span></code> means \"exact match\", so winget installs exactly this package. Click <strong>Yes</strong> if Windows asks for permission. In a <strong>new</strong> PowerShell window, check it with <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">git</span><span style=\"color: #000000\"> </span><span style=\"color: #008000\">--version</span></span></code>."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.3 Install Node.js"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Pick <strong>one</strong> way. Option A is simplest."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.3 Install Node.js",
+      "Option A: winget (recommended)"
+    ],
+    "paragraphs": [
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">winget install OpenJS.NodeJS.LTS</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "This installs the current <strong>LTS</strong> (long-term support) version of Node.js. Click <strong>Yes</strong> when Windows asks for permission."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.3 Install Node.js",
+      "Option B: a version manager (fnm)"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "A <strong>version manager</strong> lets you install several Node.js versions side by side and switch between them. <strong>fnm</strong> is a fast one:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">winget install Schniz.fnm</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "Open a <strong>new</strong> PowerShell window, then tell PowerShell to load fnm every time it starts:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">if (!(Test-Path $PROFILE)) { New-Item $PROFILE -Force }</span></span>\n<span class=\"line\"><span style=\"color: #000000\">Add-Content $PROFILE &#39;fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression&#39;</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">$PROFILE</span></span></code> is PowerShell's settings file, like <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">~/.</span><span style=\"color: #001080\">zshrc</span></span></code> on a Mac. The first line creates it if it doesn't exist; the second adds the fnm line to it. Open <strong>another new</strong> window, then:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">fnm install 24</span></span>\n<span class=\"line\"><span style=\"color: #000000\">fnm default 24</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check it</strong> (either option) in a <strong>new</strong> PowerShell window:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">node -v</span></span>\n<span class=\"line\"><span style=\"color: #000000\">npm -v</span></span>\n<span class=\"line\"><span style=\"color: #000000\">Get-Command node</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">node</span><span style=\"color: #000000\"> -</span><span style=\"color: #001080\">v</span></span></code> should print <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">v22</span></span></code> or higher. <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">Get</span><span style=\"color: #000000\">-</span><span style=\"color: #001080\">Command</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">node</span></span></code> shows where it was installed."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.4 Install malloyyo"
+    ],
+    "paragraphs": [
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">npm install -g @malloydata/malloyyo</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "The <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">-</span><span style=\"color: #001080\">g</span></span></code> means <strong>global</strong>: install it as a command you can use in any folder. Use exactly <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">@</span><span style=\"color: #001080\">malloydata</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">malloyyo</span></span></code>; the old package named plain <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">malloyyo</span></span></code> was removed from npm."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check it:</strong>"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">malloyyo --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">Get-Command malloyyo</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "If you see <em>\"running scripts is disabled\"</em>, go back to the <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">Set</span><span style=\"color: #000000\">-</span><span style=\"color: #001080\">ExecutionPolicy</span></span></code> command in <a href=\"#2-1-open-powershell\">2.1</a>."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Update it</strong> later with:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">npm install -g @malloydata/malloyyo@latest</span></span></pre>"
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.5 Install Claude Code"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Claude Code needs a Claude account on a paid plan (Pro, Max, Team or Enterprise) or an Anthropic Console account. The free plan doesn't include it."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.5 Install Claude Code",
+      "Option A: the native installer (recommended)"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "In <strong>PowerShell</strong>:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">irm https://claude.ai/install.ps1 | iex</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">irm</span></span></code> (Invoke-RestMethod) downloads the install script and <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">iex</span></span></code> (Invoke-Expression) runs it. Or, in <strong>Command Prompt</strong> (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">cmd</span></span></code>) instead:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "Either way, it downloads quietly <strong>without a progress bar</strong>, installs <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">claude</span><span style=\"color: #000000\">.</span><span style=\"color: #001080\">exe</span></span></code> into <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">%</span><span style=\"color: #001080\">USERPROFILE</span><span style=\"color: #000000\">%\\.</span><span style=\"color: #001080\">local</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">bin</span></span></code>, and <strong>updates itself</strong> in the background from then on."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.5 Install Claude Code",
+      "Option B: winget"
+    ],
+    "paragraphs": [
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">winget install Anthropic.ClaudeCode</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "winget installs don't update themselves. Update with <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">winget</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">upgrade</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">Anthropic</span><span style=\"color: #000000\">.</span><span style=\"color: #001080\">ClaudeCode</span></span></code>."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check it</strong> in a <strong>new</strong> PowerShell window:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">claude --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">claude doctor</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Sign in:</strong> go to a project folder and start it."
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">cd ~\\Documents</span></span>\n<span class=\"line\"><span style=\"color: #000000\">claude</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "The first time, it opens your web browser to sign in. Type <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">/</span><span style=\"color: #001080\">exit</span></span></code> to leave."
+      },
+      {
+        "type": "p",
+        "text": "<strong>\"The term 'claude' is not recognized\"</strong> after the native installer, even in a new window? Add its folder to your PATH (for your user only), then open a new window:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">$userPath = [Environment]::GetEnvironmentVariable(&quot;Path&quot;, &quot;User&quot;)</span></span>\n<span class=\"line\"><span style=\"color: #000000\">[Environment]::SetEnvironmentVariable(&quot;Path&quot;, &quot;$userPath;$env:USERPROFILE\\.local\\bin&quot;, &quot;User&quot;)</span></span></pre>"
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.6 Install the Antigravity CLI"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "In <strong>PowerShell</strong>:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">irm https://antigravity.google/cli/install.ps1 | iex</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "Or, in <strong>Command Prompt</strong>:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "It installs <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">agy</span></span></code> into <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">%</span><span style=\"color: #001080\">LOCALAPPDATA</span><span style=\"color: #000000\">%\\</span><span style=\"color: #001080\">agy</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">bin</span></span></code> (that's <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">C</span><span style=\"color: #000000\">:\\</span><span style=\"color: #001080\">Users</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">YOUR</span><span style=\"color: #000000\">-</span><span style=\"color: #001080\">NAME</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">AppData</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">Local</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">agy</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">bin</span></span></code>) and <strong>updates itself</strong> in the background as you use it."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check it and sign in</strong> in a <strong>new</strong> PowerShell window:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">agy --version</span></span>\n<span class=\"line\"><span style=\"color: #000000\">agy</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "The first time, it asks for a color scheme and a display mode, and asks you to confirm that you trust the current folder. Then choose <strong>Google OAuth</strong> to sign in with your Google account in your browser. Type <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">/</span><span style=\"color: #001080\">exit</span></span></code> to leave."
+      },
+      {
+        "type": "p",
+        "text": "If <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">agy</span></span></code> isn't recognized, add its folder to your PATH the same way as for Claude Code, using <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">$env</span><span style=\"color: #000000\">:</span><span style=\"color: #001080\">LOCALAPPDATA</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">agy</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">bin</span></span></code> in place of <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">$env</span><span style=\"color: #000000\">:</span><span style=\"color: #001080\">USERPROFILE</span><span style=\"color: #000000\">\\.</span><span style=\"color: #001080\">local</span><span style=\"color: #000000\">\\</span><span style=\"color: #001080\">bin</span></span></code>."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Part 2: Windows",
+      "2.7 Check everything at once"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Paste this into a <strong>new</strong> PowerShell window:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">foreach ($c in &#39;winget&#39;,&#39;git&#39;,&#39;node&#39;,&#39;npm&#39;,&#39;malloyyo&#39;,&#39;claude&#39;,&#39;agy&#39;) {</span></span>\n<span class=\"line\"><span style=\"color: #000000\">  $cmd = Get-Command $c -ErrorAction SilentlyContinue</span></span>\n<span class=\"line\"><span style=\"color: #000000\">  if ($cmd) { &quot;{0,-9} OK  {1}&quot; -f $c, $cmd.Source } else { &quot;{0,-9} --  not found&quot; -f $c }</span></span>\n<span class=\"line\"><span style=\"color: #000000\">}</span></span>\n<span class=\"line\"><span style=\"color: #000000\">node -v; malloyyo --version; claude --version; agy --version</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "You should see <strong>OK</strong> for every tool you installed (you only need one of <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">claude</span></span></code> and <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">agy</span></span></code>), then their version numbers."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Keeping things up to date"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "To <strong>remove</strong> something: <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">npm</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">uninstall</span><span style=\"color: #000000\"> -</span><span style=\"color: #001080\">g</span><span style=\"color: #000000\"> @</span><span style=\"color: #001080\">malloydata</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">malloyyo</span></span></code>, <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">brew</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">uninstall</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">node</span></span></code>, <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">brew</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">uninstall</span><span style=\"color: #000000\"> </span><span style=\"color: #008000\">--cask claude-code</span></span></code>, <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">winget</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">uninstall</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">Anthropic</span><span style=\"color: #000000\">.</span><span style=\"color: #001080\">ClaudeCode</span></span></code>, and so on: the install command with <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">uninstall</span></span></code> in place of <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">install</span></span></code>."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Troubleshooting"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "🤖 <strong>Once one AI assistant works, let it help with the rest.</strong> Start <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">claude</span></span></code> or <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">agy</span></span></code> and paste in the exact error: <em>\"I'm on a Mac, I ran <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">npm</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">install</span><span style=\"color: #000000\"> -</span><span style=\"color: #001080\">g</span><span style=\"color: #000000\"> @</span><span style=\"color: #001080\">malloydata</span><span style=\"color: #000000\">/</span><span style=\"color: #001080\">malloyyo</span></span></code> and got this error: … What's wrong?\"</em> Read what it suggests before you let it run anything."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 23: Installing Your Tools from the Command Line",
+      "Summary"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "<strong>Open a new terminal after every install.</strong>"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Install Node.js before malloyyo.</strong> Claude Code and Antigravity don't need Node.js."
+      },
+      {
+        "type": "p",
+        "text": "When something fails, <strong>copy the whole error</strong> and ask for help."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Check before and after</strong> with <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #008000\">--version</span></span></code>."
+      },
+      {
+        "type": "p",
+        "text": "Next: put these tools to work. <a href=\"22_homework_live_data_site\">Chapter 22</a> builds a self-updating dashboard website with an AI assistant and malloyyo, and <a href=\"18a_installing_helpful_things#8-credible-and-malloy-skills-for-ai-assistants\">Chapter 18a</a> shows how to give your AI assistant the Malloy skills."
+      }
+    ],
+    "path": "/textbook/23_installing_from_the_command_line.malloynb"
+  },
+  {
+    "titles": [
       "Learning Malloy"
     ],
     "paragraphs": [
@@ -11934,6 +12805,10 @@ window.SEARCH_SEGMENTS = [
       {
         "type": "p",
         "text": "<a href=\"22_homework_live_data_site\">Homework: A Live Data Dashboard, Built with AI</a>: with an AI assistant, GitHub Actions and malloyyo, turn a monthly-updated open dataset into a self-updating dashboard website"
+      },
+      {
+        "type": "p",
+        "text": "<a href=\"23_installing_from_the_command_line\">Installing Your Tools from the Command Line</a>: Node.js, malloyyo, Claude Code and the Antigravity CLI, step by step with Terminal on a Mac and PowerShell on Windows"
       },
       {
         "type": "p",

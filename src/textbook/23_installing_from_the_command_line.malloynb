@@ -1,0 +1,501 @@
+>>>markdown
+# Chapter 23: Installing Your Tools from the Command Line
+
+This chapter installs four tools by **typing commands into a terminal**, with no download pages and no installers to click through:
+
+| Tool | Command | What it's for |
+|---|---|---|
+| **Node.js** | `node`, `npm` | Runs JavaScript programs on your computer. `npm` installs them. malloyyo needs it. |
+| **malloyyo** | `malloyyo` | Checks Malloy models (`lint`), previews dashboards (`dashboard dev`), builds dashboard websites (`dashboard bundle`) |
+| **Claude Code** | `claude` | Anthropic's AI assistant, working in your project folder |
+| **Antigravity CLI** | `agy` | Google's AI assistant, working in your project folder |
+
+**Why the command line?** It's faster, every step is a command you can copy, and when something goes wrong, the error is text you can paste to an AI assistant or your instructor. It's also how developers install tools at work, so it's worth getting comfortable with.
+
+**What depends on what:**
+
+* **malloyyo needs Node.js** (version 22 or newer). Install Node.js first.
+* **Claude Code and Antigravity don't need Node.js.** Their installers bring everything they need.
+* You need **one** AI assistant. Install both if you'd like to compare them.
+
+The chapter has two halves. **Mac users:** follow [Part 1](#part-1-mac). **Windows users:** skip to [Part 2](#part-2-windows). Each half ends with one command that checks everything at once.
+
+> ⏱️ Plan on **20–30 minutes**, most of it waiting for downloads. [Chapter 18a](18a_installing_helpful_things.malloynb) covers the same tools with point-and-click installers, plus VS Code, Python, Git and the Malloy skills.
+>>>markdown
+## Before you start: three habits
+
+**1. Open a *new* terminal after every install.** A terminal reads its list of programs (the **PATH**) only when it opens. If a command you just installed says *"command not found"*, close the window, open a new one, and try again. This fixes the problem more often than anything else.
+
+**2. Check before and after.** Each step starts by checking whether the tool is already there (`node -v`, `claude --version`) and ends by checking that it worked. If a check already passes, skip the install.
+
+**3. Copy commands exactly.** Copy the whole command, paste it, and press Enter. Don't type the `$` or `>` you sometimes see at the start of a command in tutorials; that's the prompt, not part of the command. If the output has a red error, copy **all** of it when you ask for help.
+
+> 🔒 **About `curl … | bash` and `irm … | iex`.** Several commands below download an install script and run it in one step. That's normal for developer tools, but only do it with addresses you trust: here, `claude.ai`, `antigravity.google` and `raw.githubusercontent.com/Homebrew`. Never paste an install command from an unknown website.
+>>>markdown
+## Part 1: Mac
+
+### 1.1 Open Terminal
+
+Press **⌘ Command + Space**, type **Terminal**, and press **Enter**. A window with a blinking cursor opens. Mac Terminal runs a shell called **zsh**; its settings live in a file in your home folder called `~/.zshrc`.
+
+Find out which kind of Mac you have, because a couple of paths depend on it:
+
+```
+uname -m
+```
+
+* `arm64` means an **Apple Silicon** Mac (M1, M2, M3, M4 or newer). Homebrew lives in `/opt/homebrew`.
+* `x86_64` means an **Intel** Mac. Homebrew lives in `/usr/local`.
+
+Then see what's already installed. Each line prints a version number or *"command not found"*:
+
+```
+brew --version
+node -v
+malloyyo --version
+claude --version
+agy --version
+```
+
+### 1.2 Install Homebrew
+
+**Homebrew** is a package manager: a program that installs other programs with one command (`brew install …`). Most Mac developers use it, and it makes Node.js easy to install and update. If `brew --version` already printed a version, skip to [1.3](#1-3-install-node-js).
+
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+What happens next:
+
+1. It asks for your **Mac password**. As you type it, **nothing appears**, not even dots. That's normal. Type it and press Enter.
+2. It says what it will install and asks you to press **Enter** to continue.
+3. If your Mac doesn't have Apple's **Command Line Tools** yet, Homebrew installs them first. This can take 5–15 minutes.
+4. At the end it prints **"Next steps"**. Don't skip them.
+
+**On an Apple Silicon Mac**, run these two lines (they're the "Next steps") so your terminal can find `brew`:
+
+```
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+The first line saves the setting for every future terminal; the second applies it to this one. (On an Intel Mac, Homebrew is already on the PATH.)
+
+**Check it:**
+
+```
+brew --version
+```
+
+You should see `Homebrew 4.…` or newer.
+
+### 1.3 Install Node.js
+
+Pick **one** way. Option A is simplest.
+
+#### Option A: Homebrew (recommended)
+
+```
+brew install node
+```
+
+This installs the **current** version of Node.js (26 at the end of 2026), which is newer than malloyyo's minimum of 22.
+
+#### Option B: a version manager (fnm)
+
+A **version manager** lets you install several Node.js versions side by side and switch between them, which is handy if another class or job needs a different version. **fnm** ("Fast Node Manager") is a quick one:
+
+```
+brew install fnm
+echo 'eval "$(fnm env --use-on-cd --shell zsh)"' >> ~/.zshrc
+source ~/.zshrc
+fnm install 24
+fnm default 24
+```
+
+Line by line: install fnm; tell zsh to load fnm in every new terminal; reload your settings now; install Node.js 24 (a long-term-support version); make it the default.
+
+**Check it** (either option, in a **new** Terminal window):
+
+```
+node -v
+npm -v
+which node
+```
+
+`node -v` should print `v22` or higher. `which node` shows where it came from: `/opt/homebrew/bin/node` for Homebrew, or a path containing `fnm` for fnm.
+
+> ⚠️ **Already installed Node.js from nodejs.org?** That works too, but `npm install -g` will then hit permission errors in the next step. Either install with Homebrew (it takes over), or use the fix in [1.4](#1-4-install-malloyyo).
+
+### 1.4 Install malloyyo
+
+malloyyo is installed with **npm**, which came with Node.js. The `-g` means **global**: install it as a command you can use in any folder.
+
+```
+npm install -g @malloydata/malloyyo
+```
+
+Use exactly `@malloydata/malloyyo`. The old package named plain `malloyyo` was removed from npm.
+
+**Check it:**
+
+```
+malloyyo --version
+which malloyyo
+```
+
+**Got `EACCES: permission denied`?** That means Node.js came from the nodejs.org installer, which keeps global packages in a system folder. Don't use `sudo`. Instead, give npm a folder in your home directory:
+
+```
+mkdir -p ~/.npm-global
+npm config set prefix ~/.npm-global
+echo 'export PATH="$HOME/.npm-global/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+npm install -g @malloydata/malloyyo
+```
+
+**Update it** later (malloyyo changes often) with the same command plus `@latest`:
+
+```
+npm install -g @malloydata/malloyyo@latest
+```
+
+### 1.5 Install Claude Code
+
+Claude Code needs **macOS 13 or newer** and a Claude account on a paid plan (Pro, Max, Team or Enterprise) or an Anthropic Console account. The free plan doesn't include it.
+
+#### Option A: the native installer (recommended)
+
+```
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+It downloads quietly, **without a progress bar**, so give it a minute. It installs the `claude` command into `~/.local/bin` and **updates itself** in the background from then on.
+
+#### Option B: Homebrew
+
+```
+brew install --cask claude-code
+```
+
+Homebrew installs don't update themselves. Update with `brew upgrade claude-code`.
+
+**Check it** in a **new** Terminal window:
+
+```
+claude --version
+claude doctor
+```
+
+`claude --version` prints something like `2.1.331 (Claude Code)`. `claude doctor` checks your installation and reports any problems.
+
+**Sign in:** go to a project folder and start it.
+
+```
+cd ~/Documents
+claude
+```
+
+The first time, it opens your web browser to sign in. Then you're at a prompt where you can type a request in plain English. Type `/exit` to leave.
+
+**"command not found: claude"** after the native installer, even in a new window? Your shell doesn't know about `~/.local/bin` yet:
+
+```
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+### 1.6 Install the Antigravity CLI
+
+The Antigravity CLI signs in with a **Google account**.
+
+#### Option A: the install script
+
+```
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+```
+
+It installs `agy` into `~/.local/bin` and **updates itself** in the background as you use it. Run `source ~/.zshrc` or open a new Terminal window so the command is found. (If it still isn't, use the same PATH fix as for Claude Code above.)
+
+#### Option B: Homebrew
+
+```
+brew install --cask antigravity-cli
+```
+
+**Check it and sign in:**
+
+```
+agy --version
+agy
+```
+
+The first time you run `agy`, it asks you to pick a color scheme and a display mode, and to confirm that you trust the current folder. Then choose **Google OAuth** to sign in with your personal Google account in your browser. Type `/exit` to leave, and `/logout` if you ever need to sign out.
+
+### 1.7 Check everything at once
+
+Paste this into a **new** Terminal window. It lists each tool, and where it was found or that it's missing:
+
+```
+for c in brew node npm malloyyo claude agy; do
+  printf "%-9s" "$c"
+  command -v "$c" >/dev/null && echo "✓ $(command -v $c)" || echo "✗ not found"
+done
+node -v; malloyyo --version; claude --version; agy --version
+```
+
+You should see a ✓ for every tool you installed (you only need one of `claude` and `agy`), then their version numbers.
+>>>markdown
+## Part 2: Windows
+
+These steps work on **Windows 10 (version 1809 or newer) and Windows 11**. You don't need to be an Administrator for most of them; Windows will ask for permission when it needs to.
+
+### 2.1 Open PowerShell
+
+Click **Start**, type **PowerShell**, and click **Windows PowerShell** (or **Terminal** on Windows 11, which opens PowerShell). **Don't** choose "Run as administrator"; a normal window is what you want.
+
+Check that **winget**, Windows' built-in package manager, is there:
+
+```
+winget --version
+```
+
+If it prints a version like `v1.9.…`, you're set. If it says the command isn't recognized, open the **Microsoft Store**, search for **App Installer**, click **Update** (or **Get**), and open a new PowerShell window.
+
+Then see what's already installed. Each line prints a version or an error:
+
+```
+node -v
+malloyyo --version
+claude --version
+agy --version
+```
+
+**Allow scripts to run (do this once).** Windows blocks PowerShell scripts by default, and `npm` and the tools it installs (like `malloyyo`) start with a small script. Run this once to allow scripts you install yourself:
+
+```
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Type **Y** and press Enter if it asks. This only affects your own user account. Without it, you'll see *"…cannot be loaded because running scripts is disabled on this system."*
+
+### 2.2 Install Git for Windows (recommended)
+
+Claude Code works best with **Git for Windows**, because it includes **Git Bash**, which Claude Code uses to run commands. You'll want Git for GitHub anyway.
+
+```
+winget install --id Git.Git -e
+```
+
+The `-e` means "exact match", so winget installs exactly this package. Click **Yes** if Windows asks for permission. In a **new** PowerShell window, check it with `git --version`.
+
+### 2.3 Install Node.js
+
+Pick **one** way. Option A is simplest.
+
+#### Option A: winget (recommended)
+
+```
+winget install OpenJS.NodeJS.LTS
+```
+
+This installs the current **LTS** (long-term support) version of Node.js. Click **Yes** when Windows asks for permission.
+
+#### Option B: a version manager (fnm)
+
+A **version manager** lets you install several Node.js versions side by side and switch between them. **fnm** is a fast one:
+
+```
+winget install Schniz.fnm
+```
+
+Open a **new** PowerShell window, then tell PowerShell to load fnm every time it starts:
+
+```
+if (!(Test-Path $PROFILE)) { New-Item $PROFILE -Force }
+Add-Content $PROFILE 'fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression'
+```
+
+`$PROFILE` is PowerShell's settings file, like `~/.zshrc` on a Mac. The first line creates it if it doesn't exist; the second adds the fnm line to it. Open **another new** window, then:
+
+```
+fnm install 24
+fnm default 24
+```
+
+**Check it** (either option) in a **new** PowerShell window:
+
+```
+node -v
+npm -v
+Get-Command node
+```
+
+`node -v` should print `v22` or higher. `Get-Command node` shows where it was installed.
+
+### 2.4 Install malloyyo
+
+```
+npm install -g @malloydata/malloyyo
+```
+
+The `-g` means **global**: install it as a command you can use in any folder. Use exactly `@malloydata/malloyyo`; the old package named plain `malloyyo` was removed from npm.
+
+**Check it:**
+
+```
+malloyyo --version
+Get-Command malloyyo
+```
+
+If you see *"running scripts is disabled"*, go back to the `Set-ExecutionPolicy` command in [2.1](#2-1-open-powershell).
+
+**Update it** later with:
+
+```
+npm install -g @malloydata/malloyyo@latest
+```
+
+### 2.5 Install Claude Code
+
+Claude Code needs a Claude account on a paid plan (Pro, Max, Team or Enterprise) or an Anthropic Console account. The free plan doesn't include it.
+
+#### Option A: the native installer (recommended)
+
+In **PowerShell**:
+
+```
+irm https://claude.ai/install.ps1 | iex
+```
+
+`irm` (Invoke-RestMethod) downloads the install script and `iex` (Invoke-Expression) runs it. Or, in **Command Prompt** (`cmd`) instead:
+
+```
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+Either way, it downloads quietly **without a progress bar**, installs `claude.exe` into `%USERPROFILE%\.local\bin`, and **updates itself** in the background from then on.
+
+#### Option B: winget
+
+```
+winget install Anthropic.ClaudeCode
+```
+
+winget installs don't update themselves. Update with `winget upgrade Anthropic.ClaudeCode`.
+
+**Check it** in a **new** PowerShell window:
+
+```
+claude --version
+claude doctor
+```
+
+**Sign in:** go to a project folder and start it.
+
+```
+cd ~\Documents
+claude
+```
+
+The first time, it opens your web browser to sign in. Type `/exit` to leave.
+
+**"The term 'claude' is not recognized"** after the native installer, even in a new window? Add its folder to your PATH (for your user only), then open a new window:
+
+```
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+[Environment]::SetEnvironmentVariable("Path", "$userPath;$env:USERPROFILE\.local\bin", "User")
+```
+
+### 2.6 Install the Antigravity CLI
+
+In **PowerShell**:
+
+```
+irm https://antigravity.google/cli/install.ps1 | iex
+```
+
+Or, in **Command Prompt**:
+
+```
+curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+It installs `agy` into `%LOCALAPPDATA%\agy\bin` (that's `C:\Users\YOUR-NAME\AppData\Local\agy\bin`) and **updates itself** in the background as you use it.
+
+**Check it and sign in** in a **new** PowerShell window:
+
+```
+agy --version
+agy
+```
+
+The first time, it asks for a color scheme and a display mode, and asks you to confirm that you trust the current folder. Then choose **Google OAuth** to sign in with your Google account in your browser. Type `/exit` to leave.
+
+If `agy` isn't recognized, add its folder to your PATH the same way as for Claude Code, using `$env:LOCALAPPDATA\agy\bin` in place of `$env:USERPROFILE\.local\bin`.
+
+### 2.7 Check everything at once
+
+Paste this into a **new** PowerShell window:
+
+```
+foreach ($c in 'winget','git','node','npm','malloyyo','claude','agy') {
+  $cmd = Get-Command $c -ErrorAction SilentlyContinue
+  if ($cmd) { "{0,-9} OK  {1}" -f $c, $cmd.Source } else { "{0,-9} --  not found" -f $c }
+}
+node -v; malloyyo --version; claude --version; agy --version
+```
+
+You should see **OK** for every tool you installed (you only need one of `claude` and `agy`), then their version numbers.
+>>>markdown
+## Keeping things up to date
+
+| Tool | Mac | Windows |
+|---|---|---|
+| Node.js (Homebrew / winget) | `brew upgrade node` | `winget upgrade OpenJS.NodeJS.LTS` |
+| Node.js (fnm) | `fnm install 26` then `fnm default 26` | same |
+| malloyyo | `npm install -g @malloydata/malloyyo@latest` | same |
+| Claude Code (native) | updates itself; or `claude update` | same |
+| Claude Code (Homebrew / winget) | `brew upgrade claude-code` | `winget upgrade Anthropic.ClaudeCode` |
+| Antigravity CLI | updates itself as you use it | same |
+| Everything from Homebrew | `brew update` then `brew upgrade` | |
+| Everything from winget | | `winget upgrade --all` |
+
+To **remove** something: `npm uninstall -g @malloydata/malloyyo`, `brew uninstall node`, `brew uninstall --cask claude-code`, `winget uninstall Anthropic.ClaudeCode`, and so on: the install command with `uninstall` in place of `install`.
+>>>markdown
+## Troubleshooting
+
+| What you see | What it means | Fix |
+|---|---|---|
+| `command not found` (Mac) or `is not recognized` (Windows) right after installing | The terminal was open before the install, so it doesn't know about the new program | Close the terminal and open a **new** one |
+| Still not found in a new window | The program's folder isn't on your PATH | Use the PATH fix in that tool's section: `~/.local/bin` (Claude Code, Antigravity on Mac), `.local\bin` or `AppData\Local\agy\bin` (Windows) |
+| `…cannot be loaded because running scripts is disabled` (Windows) | PowerShell blocks scripts by default | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
+| `EACCES: permission denied` from `npm install -g` (Mac) | Node.js came from the nodejs.org installer | Use the `~/.npm-global` fix in [1.4](#1-4-install-malloyyo), not `sudo` |
+| `npm error 404 Not Found - malloyyo` | The old package name | Use `@malloydata/malloyyo` |
+| malloyyo says Node.js is too old | Node.js older than 22 | `node -v`, then update Node.js (above) |
+| `brew: command not found` on an Apple Silicon Mac, after installing Homebrew | The "Next steps" lines weren't run | Run the two `brew shellenv` lines in [1.2](#1-2-install-homebrew) |
+| `winget` is not recognized | App Installer is missing or old | Update **App Installer** from the Microsoft Store |
+| `which node` (Mac) shows two different places | Node.js installed twice (e.g. nodejs.org and Homebrew) | Keep one. Ask an AI assistant or your instructor to help remove the other |
+| Claude Code says your account doesn't have access | The free Claude plan doesn't include Claude Code | Use a paid plan or Console account, or use Antigravity instead |
+| The browser sign-in never comes back to the terminal | The sign-in page was closed, or a pop-up blocker stopped it | Run `claude` or `agy` again. Both also print a sign-in link you can open yourself |
+
+> 🤖 **Once one AI assistant works, let it help with the rest.** Start `claude` or `agy` and paste in the exact error: *"I'm on a Mac, I ran `npm install -g @malloydata/malloyyo` and got this error: … What's wrong?"* Read what it suggests before you let it run anything.
+>>>markdown
+## Summary
+
+| | Mac (Terminal) | Windows (PowerShell) |
+|---|---|---|
+| Package manager | Homebrew: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` | winget (built in) |
+| One-time setup | Apple Silicon: the two `brew shellenv` lines | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`; `winget install --id Git.Git -e` |
+| Node.js | `brew install node` | `winget install OpenJS.NodeJS.LTS` |
+| malloyyo | `npm install -g @malloydata/malloyyo` | same |
+| Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` | `irm https://claude.ai/install.ps1 \| iex` |
+| Antigravity CLI | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` | `irm https://antigravity.google/cli/install.ps1 \| iex` |
+| Check | `node -v`, `malloyyo --version`, `claude --version`, `agy --version` | same |
+
+* **Install Node.js before malloyyo.** Claude Code and Antigravity don't need Node.js.
+* **Open a new terminal after every install.**
+* **Check before and after** with `--version`.
+* When something fails, **copy the whole error** and ask for help.
+
+Next: put these tools to work. [Chapter 22](22_homework_live_data_site.malloynb) builds a self-updating dashboard website with an AI assistant and malloyyo, and [Chapter 18a](18a_installing_helpful_things.malloynb#8-credible-and-malloy-skills-for-ai-assistants) shows how to give your AI assistant the Malloy skills.

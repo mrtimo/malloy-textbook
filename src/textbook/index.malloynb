@@ -130,6 +130,7 @@ You will see a few kinds of colored boxes:
 **Part VIII · Building with AI**
 
 22. [Homework: A Live Data Dashboard, Built with AI](22_homework_live_data_site.malloynb): with an AI assistant, GitHub Actions and malloyyo, turn a monthly-updated open dataset into a self-updating dashboard website
+23. [Installing Your Tools from the Command Line](23_installing_from_the_command_line.malloynb): Node.js, malloyyo, Claude Code and the Antigravity CLI, step by step with Terminal on a Mac and PowerShell on Windows
 
 **Slides**
 

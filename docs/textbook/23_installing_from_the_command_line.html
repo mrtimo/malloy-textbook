@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>23. Installing Your Tools from the Command Line | Learning Malloy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/malloy-textbook/css/document.css" />
+    <link rel="stylesheet" href="/malloy-textbook/css/textbook.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="/malloy-textbook/favicon.ico" />
+    <script src="/malloy-textbook/js/generated/malloy-render-0.0.437.js"></script>
+    <style>
+      .result-inner .malloy-render { width: 100%; }
+      .result-inner .table-container { width: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div class="header">
+        <div class="header-banner">
+          <a class="book-mark" href="/malloy-textbook/textbook">
+            <span class="book-title">Learning Malloy</span>
+            <span class="subtitle">A Hands-On Textbook</span>
+          </a>
+        </div>
+        <div class="header-right">
+          <div class="header-links">
+            <a class="pill" href="https://docs.malloydata.dev/documentation/" target="_blank">Malloy Docs ↗</a>
+            <a href="https://github.com/mrtimo/malloy-textbook" target="_blank" title="Textbook source on GitHub"
+              ><img src="/malloy-textbook/img/github.svg" style="transform: scale(0.5)"
+            /></a>
+          </div>
+          <form action="/malloy-textbook/search">
+            <div class="search-input-outer">
+              <img src="/malloy-textbook/img/search.svg" alt="search" />
+              <input placeholder="Search the textbook" id="search-input" name="query" />
+            </div>
+            <input type="submit" style="display: none" />
+          </form>
+        </div>
+      </div>
+      <div class="main">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+              <div id=start_here
+                class="sidebar-section-title {% unless /textbook/index.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Start Here
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                Welcome
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_i · foundations
+                class="sidebar-section-title {% unless /textbook/01_basics.html,/textbook/02_time_truncation.html,/textbook/03_views_and_nesting.html,/textbook/04_render_tags.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part I · Foundations
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/01_basics">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                1. The Basics
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/02_time_truncation">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                2. Time Truncation
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/03_views_and_nesting">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                3. Views and Nesting
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/04_render_tags">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                4. Render Tags
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_ii · tools and data
+                class="sidebar-section-title {% unless /textbook/05_files_and_notebooks.html,/textbook/06_explorer.html,/textbook/07_csv_and_parquet.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part II · Tools and Data
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/05_files_and_notebooks">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                5. Files vs. Notebooks
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/06_explorer">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                6. The Malloy Explorer
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/07_csv_and_parquet">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                7. CSV and Parquet
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_iii · analysis
+                class="sidebar-section-title {% unless /textbook/08_filtering.html,/textbook/09_data_cleaning.html,/textbook/10_joins.html,/textbook/10a_joins_by_example.html,/textbook/11_percent_of_total.html,/textbook/12_pipelines_and_windows.html,/textbook/13_pipelines_step_by_step.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part III · Analysis
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/08_filtering">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                8. Filtering and Time Comparisons
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/09_data_cleaning">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                9. Data Cleaning
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/10_joins">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                10. Joins and Symmetric Aggregates
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/10a_joins_by_example">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                10a. Joins by Example
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/11_percent_of_total">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                11. Percent of Total
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/12_pipelines_and_windows">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                12. Pipelines and Window Calculations
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/13_pipelines_step_by_step">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                13. Pipelines, Step by Step
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_iv · modeling
+                class="sidebar-section-title {% unless /textbook/14_givens.html,/textbook/14a_semantic_models.html,/textbook/15_model_review.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part IV · Modeling
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/14_givens">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                14. Givens
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/14a_semantic_models">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                14a. Building a Semantic Model
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/15_model_review">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                15. Anatomy of a Malloy Model
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_v · worked example
+                class="sidebar-section-title {% unless /textbook/16_worked_example_ice.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part V · Worked Example
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/16_worked_example_ice">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                16. ICE Arrests, Start to Finish
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_vi · going further
+                class="sidebar-section-title {% unless /textbook/17_data_sources.html,/textbook/18_troubleshooting.html,/textbook/18a_installing_helpful_things.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part VI · Going Further
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/17_data_sources">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                17. Data Sources
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/18_troubleshooting">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                18. Troubleshooting
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/18a_installing_helpful_things">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                18a. Installing Helpful Things
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_vii · making data sing
+                class="sidebar-section-title {% unless /textbook/19_making_data_sing.html,/textbook/20_making_data_sing_ecommerce.html,/textbook/21_homework_make_your_data_sing.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part VII · Making Data Sing
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/19_making_data_sing">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                19. Making Data Sing
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/20_making_data_sing_ecommerce">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                20. Making Data Sing: An Online Store
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/21_homework_make_your_data_sing">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                21. Homework: Make Your Data Sing
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_viii · building with ai
+                class="sidebar-section-title {% unless /textbook/22_homework_live_data_site.html,/textbook/23_installing_from_the_command_line.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part VIII · Building with AI
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/22_homework_live_data_site">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                22. Homework: A Live Data Dashboard, Built with AI
+              </a>
+            </div>
+        <div class='sidebar-item active'>
+              <a href="/malloy-textbook/textbook/23_installing_from_the_command_line">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                23. Installing Your Tools from the Command Line
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=slides
+                class="sidebar-section-title {% unless  contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Slides
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item'>
+              <a href="https://making-data-sing.pages.dev/dashboards" target="_blank" rel="noopener">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="slides"/>
+                A Dashboard That Runs in the Browser ↗
+              </a>
+            </div>
+        <div class='sidebar-item'>
+              <a href="https://making-data-sing.pages.dev/dashboards2" target="_blank" rel="noopener">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="slides"/>
+                Model It, Publish It, Test It ↗
+              </a>
+            </div>
+              </div>
+            </div>
+          </div>        <script src="/malloy-textbook/js/sidebar_state.js"></script>
+        <div class="content">
+          <div class="footer">
+            
+<div class="linear-navigation">
+  <div class="item">
+      <a href="22_homework_live_data_site.html"><img src="/malloy-textbook/img/previous.svg" alt="previous"/>22. Homework: A Live Data Dashboard, Built with AI</a>
+  </div>
+  <div class="item">
+  </div>
+</div> 
+          </div>
+          <div class="document-outer"><div class="document"><div class="title-row">
+        
+      <h1>
+        <a id="chapter-23-installing-your-tools-from-the-command-line" class="header-link anchor" href="#chapter-23-installing-your-tools-from-the-command-line">
+          Chapter 23: Installing Your Tools from the Command Line
+        </a>
+      </h1>
+    
+        <div class="edit-links">
+          <a class="edit-link" target="_blank" rel="noopener" href="https://mrtimo.github.io/malloynb/github/mrtimo/malloy-textbook-notebooks/blob/main/23_installing_from_the_command_line.malloynb" title="Run and edit this notebook in your browser, nothing to install">Open in Notebook Viewer ▶</a>
+          <a class="edit-link" target="_blank" href="https://github.dev/mrtimo/malloy-textbook-notebooks/blob/main/23_installing_from_the_command_line.malloynb">Open in VS Code <img src="/malloy-textbook/img/open_notebook.svg" alt="document"/></a>
+        </div>
+        </div>
+      <p>This chapter installs four tools by <strong>typing commands into a terminal</strong>, with no download pages and no installers to click through:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+
+<th>Command</th>
+
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Node.js</strong></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">node</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span></span></code></td>
+
+<td>Runs JavaScript programs on your computer. <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span></span></code> installs them. malloyyo needs it.</td>
+</tr>
+
+<tr>
+<td><strong>malloyyo</strong></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code></td>
+
+<td>Checks Malloy models (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">lint</span></span></code>), previews dashboards (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">dashboard</span><span style="color: #000000"> </span><span style="color: #001080">dev</span></span></code>), builds dashboard websites (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">dashboard</span><span style="color: #000000"> </span><span style="color: #001080">bundle</span></span></code>)</td>
+</tr>
+
+<tr>
+<td><strong>Claude Code</strong></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span></span></code></td>
+
+<td>Anthropic's AI assistant, working in your project folder</td>
+</tr>
+
+<tr>
+<td><strong>Antigravity CLI</strong></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span></span></code></td>
+
+<td>Google's AI assistant, working in your project folder</td>
+</tr>
+</tbody></table>
+<p><strong>Why the command line?</strong> It's faster, every step is a command you can copy, and when something goes wrong, the error is text you can paste to an AI assistant or your instructor. It's also how developers install tools at work, so it's worth getting comfortable with.</p>
+<p><strong>What depends on what:</strong></p>
+<ul>
+<li><p><strong>malloyyo needs Node.js</strong> (version 22 or newer). Install Node.js first.</p>
+</li>
+<li><p><strong>Claude Code and Antigravity don't need Node.js.</strong> Their installers bring everything they need.</p>
+</li>
+<li><p>You need <strong>one</strong> AI assistant. Install both if you'd like to compare them.</p>
+</li></ul>
+<p>The chapter has two halves. <strong>Mac users:</strong> follow <a href="#part-1-mac">Part 1</a>. <strong>Windows users:</strong> skip to <a href="#part-2-windows">Part 2</a>. Each half ends with one command that checks everything at once.</p>
+<blockquote>
+<p>⏱️ Plan on <strong>20–30 minutes</strong>, most of it waiting for downloads. <a href="18a_installing_helpful_things">Chapter 18a</a> covers the same tools with point-and-click installers, plus VS Code, Python, Git and the Malloy skills.</p>
+</blockquote>
+
+      <h2>
+        <a id="before-you-start-three-habits" class="header-link anchor" href="#before-you-start-three-habits">
+          Before you start: three habits
+        </a>
+      </h2>
+    <p><strong>1. Open a <em>new</em> terminal after every install.</strong> A terminal reads its list of programs (the <strong>PATH</strong>) only when it opens. If a command you just installed says <em>"command not found"</em>, close the window, open a new one, and try again. This fixes the problem more often than anything else.</p>
+<p><strong>2. Check before and after.</strong> Each step starts by checking whether the tool is already there (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">node</span><span style="color: #000000"> -</span><span style="color: #001080">v</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span><span style="color: #000000"> </span><span style="color: #008000">--version</span></span></code>) and ends by checking that it worked. If a check already passes, skip the install.</p>
+<p><strong>3. Copy commands exactly.</strong> Copy the whole command, paste it, and press Enter. Don't type the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">$</span></span></code> or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">&gt;</span></span></code> you sometimes see at the start of a command in tutorials; that's the prompt, not part of the command. If the output has a red error, copy <strong>all</strong> of it when you ask for help.</p>
+<blockquote>
+<p>🔒 <strong>About <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">curl</span><span style="color: #000000"> … | </span><span style="color: #001080">bash</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">irm</span><span style="color: #000000"> … | </span><span style="color: #001080">iex</span></span></code>.</strong> Several commands below download an install script and run it in one step. That's normal for developer tools, but only do it with addresses you trust: here, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span><span style="color: #000000">.</span><span style="color: #001080">ai</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">antigravity</span><span style="color: #000000">.</span><span style="color: #001080">google</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">raw</span><span style="color: #000000">.</span><span style="color: #001080">githubusercontent</span><span style="color: #000000">.</span><span style="color: #001080">com</span><span style="color: #000000">/</span><span style="color: #001080">Homebrew</span></span></code>. Never paste an install command from an unknown website.</p>
+</blockquote>
+
+      <h2>
+        <a id="part-1-mac" class="header-link anchor" href="#part-1-mac">
+          Part 1: Mac
+        </a>
+      </h2>
+    
+      <h3>
+        <a id="1-1-open-terminal" class="header-link anchor" href="#1-1-open-terminal">
+          1.1 Open Terminal
+        </a>
+      </h3>
+    <p>Press <strong>⌘ Command + Space</strong>, type <strong>Terminal</strong>, and press <strong>Enter</strong>. A window with a blinking cursor opens. Mac Terminal runs a shell called <strong>zsh</strong>; its settings live in a file in your home folder called <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/.</span><span style="color: #001080">zshrc</span></span></code>.</p>
+<p>Find out which kind of Mac you have, because a couple of paths depend on it:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">uname -m</span></span></pre></div><ul>
+<li><p><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">arm64</span></span></code> means an <strong>Apple Silicon</strong> Mac (M1, M2, M3, M4 or newer). Homebrew lives in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">opt</span><span style="color: #000000">/</span><span style="color: #001080">homebrew</span></span></code>.</p>
+</li>
+<li><p><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">x86_64</span></span></code> means an <strong>Intel</strong> Mac. Homebrew lives in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">usr</span><span style="color: #000000">/</span><span style="color: #001080">local</span></span></code>.</p>
+</li></ul>
+<p>Then see what's already installed. Each line prints a version number or <em>"command not found"</em>:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">brew --version</span></span>
+<span class="line"><span style="color: #000000">node -v</span></span>
+<span class="line"><span style="color: #000000">malloyyo --version</span></span>
+<span class="line"><span style="color: #000000">claude --version</span></span>
+<span class="line"><span style="color: #000000">agy --version</span></span></pre></div>
+      <h3>
+        <a id="1-2-install-homebrew" class="header-link anchor" href="#1-2-install-homebrew">
+          1.2 Install Homebrew
+        </a>
+      </h3>
+    <p><strong>Homebrew</strong> is a package manager: a program that installs other programs with one command (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> …</span></span></code>). Most Mac developers use it, and it makes Node.js easy to install and update. If <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #008000">--version</span></span></code> already printed a version, skip to <a href="#1-3-install-node-js">1.3</a>.</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</span></span></pre></div><p>What happens next:</p>
+<ol>
+<li><p>It asks for your <strong>Mac password</strong>. As you type it, <strong>nothing appears</strong>, not even dots. That's normal. Type it and press Enter.</p>
+</li>
+<li><p>It says what it will install and asks you to press <strong>Enter</strong> to continue.</p>
+</li>
+<li><p>If your Mac doesn't have Apple's <strong>Command Line Tools</strong> yet, Homebrew installs them first. This can take 5–15 minutes.</p>
+</li>
+<li><p>At the end it prints <strong>"Next steps"</strong>. Don't skip them.</p>
+</li></ol>
+<p><strong>On an Apple Silicon Mac</strong>, run these two lines (they're the "Next steps") so your terminal can find <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span></span></code>:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">echo &#39;eval &quot;$(/opt/homebrew/bin/brew shellenv)&quot;&#39; &gt;&gt; ~/.zprofile</span></span>
+<span class="line"><span style="color: #000000">eval &quot;$(/opt/homebrew/bin/brew shellenv)&quot;</span></span></pre></div><p>The first line saves the setting for every future terminal; the second applies it to this one. (On an Intel Mac, Homebrew is already on the PATH.)</p>
+<p><strong>Check it:</strong></p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">brew --version</span></span></pre></div><p>You should see <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Homebrew</span><span style="color: #000000"> </span><span style="color: #098658">4.</span><span style="color: #000000">…</span></span></code> or newer.</p>
+
+      <h3>
+        <a id="1-3-install-node-js" class="header-link anchor" href="#1-3-install-node-js">
+          1.3 Install Node.js
+        </a>
+      </h3>
+    <p>Pick <strong>one</strong> way. Option A is simplest.</p>
+
+      <h4>
+        <a id="option-a-homebrew-recommended-" class="header-link anchor" href="#option-a-homebrew-recommended-">
+          Option A: Homebrew (recommended)
+        </a>
+      </h4>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">brew install node</span></span></pre></div><p>This installs the <strong>current</strong> version of Node.js (26 at the end of 2026), which is newer than malloyyo's minimum of 22.</p>
+
+      <h4>
+        <a id="option-b-a-version-manager-fnm-" class="header-link anchor" href="#option-b-a-version-manager-fnm-">
+          Option B: a version manager (fnm)
+        </a>
+      </h4>
+    <p>A <strong>version manager</strong> lets you install several Node.js versions side by side and switch between them, which is handy if another class or job needs a different version. <strong>fnm</strong> ("Fast Node Manager") is a quick one:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">brew install fnm</span></span>
+<span class="line"><span style="color: #000000">echo &#39;eval &quot;$(fnm env --use-on-cd --shell zsh)&quot;&#39; &gt;&gt; ~/.zshrc</span></span>
+<span class="line"><span style="color: #000000">source ~/.zshrc</span></span>
+<span class="line"><span style="color: #000000">fnm install 24</span></span>
+<span class="line"><span style="color: #000000">fnm default 24</span></span></pre></div><p>Line by line: install fnm; tell zsh to load fnm in every new terminal; reload your settings now; install Node.js 24 (a long-term-support version); make it the default.</p>
+<p><strong>Check it</strong> (either option, in a <strong>new</strong> Terminal window):</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">node -v</span></span>
+<span class="line"><span style="color: #000000">npm -v</span></span>
+<span class="line"><span style="color: #000000">which node</span></span></pre></div><p><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">node</span><span style="color: #000000"> -</span><span style="color: #001080">v</span></span></code> should print <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">v22</span></span></code> or higher. <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">which</span><span style="color: #000000"> </span><span style="color: #001080">node</span></span></code> shows where it came from: <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">opt</span><span style="color: #000000">/</span><span style="color: #001080">homebrew</span><span style="color: #000000">/</span><span style="color: #001080">bin</span><span style="color: #000000">/</span><span style="color: #001080">node</span></span></code> for Homebrew, or a path containing <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">fnm</span></span></code> for fnm.</p>
+<div class="callout callout-warning">
+<p>⚠️ <strong>Already installed Node.js from nodejs.org?</strong> That works too, but <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> -</span><span style="color: #001080">g</span></span></code> will then hit permission errors in the next step. Either install with Homebrew (it takes over), or use the fix in <a href="#1-4-install-malloyyo">1.4</a>.</p>
+</div>
+
+      <h3>
+        <a id="1-4-install-malloyyo" class="header-link anchor" href="#1-4-install-malloyyo">
+          1.4 Install malloyyo
+        </a>
+      </h3>
+    <p>malloyyo is installed with <strong>npm</strong>, which came with Node.js. The <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">-</span><span style="color: #001080">g</span></span></code> means <strong>global</strong>: install it as a command you can use in any folder.</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">npm install -g @malloydata/malloyyo</span></span></pre></div><p>Use exactly <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">@</span><span style="color: #001080">malloydata</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span></span></code>. The old package named plain <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code> was removed from npm.</p>
+<p><strong>Check it:</strong></p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">malloyyo --version</span></span>
+<span class="line"><span style="color: #000000">which malloyyo</span></span></pre></div><p><strong>Got <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">EACCES</span><span style="color: #000000">: </span><span style="color: #001080">permission</span><span style="color: #000000"> </span><span style="color: #001080">denied</span></span></code>?</strong> That means Node.js came from the nodejs.org installer, which keeps global packages in a system folder. Don't use <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">sudo</span></span></code>. Instead, give npm a folder in your home directory:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">mkdir -p ~/.npm-global</span></span>
+<span class="line"><span style="color: #000000">npm config set prefix ~/.npm-global</span></span>
+<span class="line"><span style="color: #000000">echo &#39;export PATH=&quot;$HOME/.npm-global/bin:$PATH&quot;&#39; &gt;&gt; ~/.zshrc</span></span>
+<span class="line"><span style="color: #000000">source ~/.zshrc</span></span>
+<span class="line"><span style="color: #000000">npm install -g @malloydata/malloyyo</span></span></pre></div><p><strong>Update it</strong> later (malloyyo changes often) with the same command plus <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">@</span><span style="color: #001080">latest</span></span></code>:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">npm install -g @malloydata/malloyyo@latest</span></span></pre></div>
+      <h3>
+        <a id="1-5-install-claude-code" class="header-link anchor" href="#1-5-install-claude-code">
+          1.5 Install Claude Code
+        </a>
+      </h3>
+    <p>Claude Code needs <strong>macOS 13 or newer</strong> and a Claude account on a paid plan (Pro, Max, Team or Enterprise) or an Anthropic Console account. The free plan doesn't include it.</p>
+
+      <h4>
+        <a id="option-a-the-native-installer-recommended-" class="header-link anchor" href="#option-a-the-native-installer-recommended-">
+          Option A: the native installer (recommended)
+        </a>
+      </h4>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">curl -fsSL https://claude.ai/install.sh | bash</span></span></pre></div><p>It downloads quietly, <strong>without a progress bar</strong>, so give it a minute. It installs the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span></span></code> command into <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/.</span><span style="color: #001080">local</span><span style="color: #000000">/</span><span style="color: #001080">bin</span></span></code> and <strong>updates itself</strong> in the background from then on.</p>
+
+      <h4>
+        <a id="option-b-homebrew" class="header-link anchor" href="#option-b-homebrew">
+          Option B: Homebrew
+        </a>
+      </h4>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">brew install --cask claude-code</span></span></pre></div><p>Homebrew installs don't update themselves. Update with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">upgrade</span><span style="color: #000000"> </span><span style="color: #001080">claude</span><span style="color: #000000">-</span><span style="color: #001080">code</span></span></code>.</p>
+<p><strong>Check it</strong> in a <strong>new</strong> Terminal window:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">claude --version</span></span>
+<span class="line"><span style="color: #000000">claude doctor</span></span></pre></div><p><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span><span style="color: #000000"> </span><span style="color: #008000">--version</span></span></code> prints something like <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">2.1.331</span><span style="color: #000000"> (</span><span style="color: #001080">Claude</span><span style="color: #000000"> </span><span style="color: #001080">Code</span><span style="color: #000000">)</span></span></code>. <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span><span style="color: #000000"> </span><span style="color: #001080">doctor</span></span></code> checks your installation and reports any problems.</p>
+<p><strong>Sign in:</strong> go to a project folder and start it.</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">cd ~/Documents</span></span>
+<span class="line"><span style="color: #000000">claude</span></span></pre></div><p>The first time, it opens your web browser to sign in. Then you're at a prompt where you can type a request in plain English. Type <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">exit</span></span></code> to leave.</p>
+<p><strong>"command not found: claude"</strong> after the native installer, even in a new window? Your shell doesn't know about <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/.</span><span style="color: #001080">local</span><span style="color: #000000">/</span><span style="color: #001080">bin</span></span></code> yet:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">echo &#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39; &gt;&gt; ~/.zshrc</span></span>
+<span class="line"><span style="color: #000000">source ~/.zshrc</span></span></pre></div>
+      <h3>
+        <a id="1-6-install-the-antigravity-cli" class="header-link anchor" href="#1-6-install-the-antigravity-cli">
+          1.6 Install the Antigravity CLI
+        </a>
+      </h3>
+    <p>The Antigravity CLI signs in with a <strong>Google account</strong>.</p>
+
+      <h4>
+        <a id="option-a-the-install-script" class="header-link anchor" href="#option-a-the-install-script">
+          Option A: the install script
+        </a>
+      </h4>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">curl -fsSL https://antigravity.google/cli/install.sh | bash</span></span></pre></div><p>It installs <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span></span></code> into <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/.</span><span style="color: #001080">local</span><span style="color: #000000">/</span><span style="color: #001080">bin</span></span></code> and <strong>updates itself</strong> in the background as you use it. Run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #AF00DB">source</span><span style="color: #000000"> ~/.</span><span style="color: #001080">zshrc</span></span></code> or open a new Terminal window so the command is found. (If it still isn't, use the same PATH fix as for Claude Code above.)</p>
+
+      <h4>
+        <a id="option-b-homebrew" class="header-link anchor" href="#option-b-homebrew">
+          Option B: Homebrew
+        </a>
+      </h4>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">brew install --cask antigravity-cli</span></span></pre></div><p><strong>Check it and sign in:</strong></p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">agy --version</span></span>
+<span class="line"><span style="color: #000000">agy</span></span></pre></div><p>The first time you run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span></span></code>, it asks you to pick a color scheme and a display mode, and to confirm that you trust the current folder. Then choose <strong>Google OAuth</strong> to sign in with your personal Google account in your browser. Type <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">exit</span></span></code> to leave, and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">logout</span></span></code> if you ever need to sign out.</p>
+
+      <h3>
+        <a id="1-7-check-everything-at-once" class="header-link anchor" href="#1-7-check-everything-at-once">
+          1.7 Check everything at once
+        </a>
+      </h3>
+    <p>Paste this into a <strong>new</strong> Terminal window. It lists each tool, and where it was found or that it's missing:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">for c in brew node npm malloyyo claude agy; do</span></span>
+<span class="line"><span style="color: #000000">  printf &quot;%-9s&quot; &quot;$c&quot;</span></span>
+<span class="line"><span style="color: #000000">  command -v &quot;$c&quot; &gt;/dev/null &amp;&amp; echo &quot;✓ $(command -v $c)&quot; || echo &quot;✗ not found&quot;</span></span>
+<span class="line"><span style="color: #000000">done</span></span>
+<span class="line"><span style="color: #000000">node -v; malloyyo --version; claude --version; agy --version</span></span></pre></div><p>You should see a ✓ for every tool you installed (you only need one of <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span></span></code>), then their version numbers.</p>
+
+      <h2>
+        <a id="part-2-windows" class="header-link anchor" href="#part-2-windows">
+          Part 2: Windows
+        </a>
+      </h2>
+    <p>These steps work on <strong>Windows 10 (version 1809 or newer) and Windows 11</strong>. You don't need to be an Administrator for most of them; Windows will ask for permission when it needs to.</p>
+
+      <h3>
+        <a id="2-1-open-powershell" class="header-link anchor" href="#2-1-open-powershell">
+          2.1 Open PowerShell
+        </a>
+      </h3>
+    <p>Click <strong>Start</strong>, type <strong>PowerShell</strong>, and click <strong>Windows PowerShell</strong> (or <strong>Terminal</strong> on Windows 11, which opens PowerShell). <strong>Don't</strong> choose "Run as administrator"; a normal window is what you want.</p>
+<p>Check that <strong>winget</strong>, Windows' built-in package manager, is there:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">winget --version</span></span></pre></div><p>If it prints a version like <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">v1</span><span style="color: #098658">.9</span><span style="color: #000000">.…</span></span></code>, you're set. If it says the command isn't recognized, open the <strong>Microsoft Store</strong>, search for <strong>App Installer</strong>, click <strong>Update</strong> (or <strong>Get</strong>), and open a new PowerShell window.</p>
+<p>Then see what's already installed. Each line prints a version or an error:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">node -v</span></span>
+<span class="line"><span style="color: #000000">malloyyo --version</span></span>
+<span class="line"><span style="color: #000000">claude --version</span></span>
+<span class="line"><span style="color: #000000">agy --version</span></span></pre></div><p><strong>Allow scripts to run (do this once).</strong> Windows blocks PowerShell scripts by default, and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span></span></code> and the tools it installs (like <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code>) start with a small script. Run this once to allow scripts you install yourself:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</span></span></pre></div><p>Type <strong>Y</strong> and press Enter if it asks. This only affects your own user account. Without it, you'll see <em>"…cannot be loaded because running scripts is disabled on this system."</em></p>
+
+      <h3>
+        <a id="2-2-install-git-for-windows-recommended-" class="header-link anchor" href="#2-2-install-git-for-windows-recommended-">
+          2.2 Install Git for Windows (recommended)
+        </a>
+      </h3>
+    <p>Claude Code works best with <strong>Git for Windows</strong>, because it includes <strong>Git Bash</strong>, which Claude Code uses to run commands. You'll want Git for GitHub anyway.</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">winget install --id Git.Git -e</span></span></pre></div><p>The <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">-</span><span style="color: #001080">e</span></span></code> means "exact match", so winget installs exactly this package. Click <strong>Yes</strong> if Windows asks for permission. In a <strong>new</strong> PowerShell window, check it with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">git</span><span style="color: #000000"> </span><span style="color: #008000">--version</span></span></code>.</p>
+
+      <h3>
+        <a id="2-3-install-node-js" class="header-link anchor" href="#2-3-install-node-js">
+          2.3 Install Node.js
+        </a>
+      </h3>
+    <p>Pick <strong>one</strong> way. Option A is simplest.</p>
+
+      <h4>
+        <a id="option-a-winget-recommended-" class="header-link anchor" href="#option-a-winget-recommended-">
+          Option A: winget (recommended)
+        </a>
+      </h4>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">winget install OpenJS.NodeJS.LTS</span></span></pre></div><p>This installs the current <strong>LTS</strong> (long-term support) version of Node.js. Click <strong>Yes</strong> when Windows asks for permission.</p>
+
+      <h4>
+        <a id="option-b-a-version-manager-fnm-" class="header-link anchor" href="#option-b-a-version-manager-fnm-">
+          Option B: a version manager (fnm)
+        </a>
+      </h4>
+    <p>A <strong>version manager</strong> lets you install several Node.js versions side by side and switch between them. <strong>fnm</strong> is a fast one:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">winget install Schniz.fnm</span></span></pre></div><p>Open a <strong>new</strong> PowerShell window, then tell PowerShell to load fnm every time it starts:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">if (!(Test-Path $PROFILE)) { New-Item $PROFILE -Force }</span></span>
+<span class="line"><span style="color: #000000">Add-Content $PROFILE &#39;fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression&#39;</span></span></pre></div><p><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">$PROFILE</span></span></code> is PowerShell's settings file, like <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/.</span><span style="color: #001080">zshrc</span></span></code> on a Mac. The first line creates it if it doesn't exist; the second adds the fnm line to it. Open <strong>another new</strong> window, then:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">fnm install 24</span></span>
+<span class="line"><span style="color: #000000">fnm default 24</span></span></pre></div><p><strong>Check it</strong> (either option) in a <strong>new</strong> PowerShell window:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">node -v</span></span>
+<span class="line"><span style="color: #000000">npm -v</span></span>
+<span class="line"><span style="color: #000000">Get-Command node</span></span></pre></div><p><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">node</span><span style="color: #000000"> -</span><span style="color: #001080">v</span></span></code> should print <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">v22</span></span></code> or higher. <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Get</span><span style="color: #000000">-</span><span style="color: #001080">Command</span><span style="color: #000000"> </span><span style="color: #001080">node</span></span></code> shows where it was installed.</p>
+
+      <h3>
+        <a id="2-4-install-malloyyo" class="header-link anchor" href="#2-4-install-malloyyo">
+          2.4 Install malloyyo
+        </a>
+      </h3>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">npm install -g @malloydata/malloyyo</span></span></pre></div><p>The <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">-</span><span style="color: #001080">g</span></span></code> means <strong>global</strong>: install it as a command you can use in any folder. Use exactly <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">@</span><span style="color: #001080">malloydata</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span></span></code>; the old package named plain <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code> was removed from npm.</p>
+<p><strong>Check it:</strong></p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">malloyyo --version</span></span>
+<span class="line"><span style="color: #000000">Get-Command malloyyo</span></span></pre></div><p>If you see <em>"running scripts is disabled"</em>, go back to the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Set</span><span style="color: #000000">-</span><span style="color: #001080">ExecutionPolicy</span></span></code> command in <a href="#2-1-open-powershell">2.1</a>.</p>
+<p><strong>Update it</strong> later with:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">npm install -g @malloydata/malloyyo@latest</span></span></pre></div>
+      <h3>
+        <a id="2-5-install-claude-code" class="header-link anchor" href="#2-5-install-claude-code">
+          2.5 Install Claude Code
+        </a>
+      </h3>
+    <p>Claude Code needs a Claude account on a paid plan (Pro, Max, Team or Enterprise) or an Anthropic Console account. The free plan doesn't include it.</p>
+
+      <h4>
+        <a id="option-a-the-native-installer-recommended-" class="header-link anchor" href="#option-a-the-native-installer-recommended-">
+          Option A: the native installer (recommended)
+        </a>
+      </h4>
+    <p>In <strong>PowerShell</strong>:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">irm https://claude.ai/install.ps1 | iex</span></span></pre></div><p><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">irm</span></span></code> (Invoke-RestMethod) downloads the install script and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">iex</span></span></code> (Invoke-Expression) runs it. Or, in <strong>Command Prompt</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">cmd</span></span></code>) instead:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</span></span></pre></div><p>Either way, it downloads quietly <strong>without a progress bar</strong>, installs <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span><span style="color: #000000">.</span><span style="color: #001080">exe</span></span></code> into <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">%</span><span style="color: #001080">USERPROFILE</span><span style="color: #000000">%\.</span><span style="color: #001080">local</span><span style="color: #000000">\</span><span style="color: #001080">bin</span></span></code>, and <strong>updates itself</strong> in the background from then on.</p>
+
+      <h4>
+        <a id="option-b-winget" class="header-link anchor" href="#option-b-winget">
+          Option B: winget
+        </a>
+      </h4>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">winget install Anthropic.ClaudeCode</span></span></pre></div><p>winget installs don't update themselves. Update with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">winget</span><span style="color: #000000"> </span><span style="color: #001080">upgrade</span><span style="color: #000000"> </span><span style="color: #001080">Anthropic</span><span style="color: #000000">.</span><span style="color: #001080">ClaudeCode</span></span></code>.</p>
+<p><strong>Check it</strong> in a <strong>new</strong> PowerShell window:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">claude --version</span></span>
+<span class="line"><span style="color: #000000">claude doctor</span></span></pre></div><p><strong>Sign in:</strong> go to a project folder and start it.</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">cd ~\Documents</span></span>
+<span class="line"><span style="color: #000000">claude</span></span></pre></div><p>The first time, it opens your web browser to sign in. Type <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">exit</span></span></code> to leave.</p>
+<p><strong>"The term 'claude' is not recognized"</strong> after the native installer, even in a new window? Add its folder to your PATH (for your user only), then open a new window:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">$userPath = [Environment]::GetEnvironmentVariable(&quot;Path&quot;, &quot;User&quot;)</span></span>
+<span class="line"><span style="color: #000000">[Environment]::SetEnvironmentVariable(&quot;Path&quot;, &quot;$userPath;$env:USERPROFILE\.local\bin&quot;, &quot;User&quot;)</span></span></pre></div>
+      <h3>
+        <a id="2-6-install-the-antigravity-cli" class="header-link anchor" href="#2-6-install-the-antigravity-cli">
+          2.6 Install the Antigravity CLI
+        </a>
+      </h3>
+    <p>In <strong>PowerShell</strong>:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">irm https://antigravity.google/cli/install.ps1 | iex</span></span></pre></div><p>Or, in <strong>Command Prompt</strong>:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</span></span></pre></div><p>It installs <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span></span></code> into <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">%</span><span style="color: #001080">LOCALAPPDATA</span><span style="color: #000000">%\</span><span style="color: #001080">agy</span><span style="color: #000000">\</span><span style="color: #001080">bin</span></span></code> (that's <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">C</span><span style="color: #000000">:\</span><span style="color: #001080">Users</span><span style="color: #000000">\</span><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">NAME</span><span style="color: #000000">\</span><span style="color: #001080">AppData</span><span style="color: #000000">\</span><span style="color: #001080">Local</span><span style="color: #000000">\</span><span style="color: #001080">agy</span><span style="color: #000000">\</span><span style="color: #001080">bin</span></span></code>) and <strong>updates itself</strong> in the background as you use it.</p>
+<p><strong>Check it and sign in</strong> in a <strong>new</strong> PowerShell window:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">agy --version</span></span>
+<span class="line"><span style="color: #000000">agy</span></span></pre></div><p>The first time, it asks for a color scheme and a display mode, and asks you to confirm that you trust the current folder. Then choose <strong>Google OAuth</strong> to sign in with your Google account in your browser. Type <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">exit</span></span></code> to leave.</p>
+<p>If <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span></span></code> isn't recognized, add its folder to your PATH the same way as for Claude Code, using <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">$env</span><span style="color: #000000">:</span><span style="color: #001080">LOCALAPPDATA</span><span style="color: #000000">\</span><span style="color: #001080">agy</span><span style="color: #000000">\</span><span style="color: #001080">bin</span></span></code> in place of <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">$env</span><span style="color: #000000">:</span><span style="color: #001080">USERPROFILE</span><span style="color: #000000">\.</span><span style="color: #001080">local</span><span style="color: #000000">\</span><span style="color: #001080">bin</span></span></code>.</p>
+
+      <h3>
+        <a id="2-7-check-everything-at-once" class="header-link anchor" href="#2-7-check-everything-at-once">
+          2.7 Check everything at once
+        </a>
+      </h3>
+    <p>Paste this into a <strong>new</strong> PowerShell window:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">foreach ($c in &#39;winget&#39;,&#39;git&#39;,&#39;node&#39;,&#39;npm&#39;,&#39;malloyyo&#39;,&#39;claude&#39;,&#39;agy&#39;) {</span></span>
+<span class="line"><span style="color: #000000">  $cmd = Get-Command $c -ErrorAction SilentlyContinue</span></span>
+<span class="line"><span style="color: #000000">  if ($cmd) { &quot;{0,-9} OK  {1}&quot; -f $c, $cmd.Source } else { &quot;{0,-9} --  not found&quot; -f $c }</span></span>
+<span class="line"><span style="color: #000000">}</span></span>
+<span class="line"><span style="color: #000000">node -v; malloyyo --version; claude --version; agy --version</span></span></pre></div><p>You should see <strong>OK</strong> for every tool you installed (you only need one of <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span></span></code>), then their version numbers.</p>
+
+      <h2>
+        <a id="keeping-things-up-to-date" class="header-link anchor" href="#keeping-things-up-to-date">
+          Keeping things up to date
+        </a>
+      </h2>
+    <table>
+<thead>
+<tr>
+<th>Tool</th>
+
+<th>Mac</th>
+
+<th>Windows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Node.js (Homebrew / winget)</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">upgrade</span><span style="color: #000000"> </span><span style="color: #001080">node</span></span></code></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">winget</span><span style="color: #000000"> </span><span style="color: #001080">upgrade</span><span style="color: #000000"> </span><span style="color: #001080">OpenJS</span><span style="color: #000000">.</span><span style="color: #001080">NodeJS</span><span style="color: #000000">.</span><span style="color: #001080">LTS</span></span></code></td>
+</tr>
+
+<tr>
+<td>Node.js (fnm)</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">fnm</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> </span><span style="color: #098658">26</span></span></code> then <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">fnm</span><span style="color: #000000"> </span><span style="color: #001080">default</span><span style="color: #000000"> </span><span style="color: #098658">26</span></span></code></td>
+
+<td>same</td>
+</tr>
+
+<tr>
+<td>malloyyo</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> -</span><span style="color: #001080">g</span><span style="color: #000000"> @</span><span style="color: #001080">malloydata</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span><span style="color: #000000">@</span><span style="color: #001080">latest</span></span></code></td>
+
+<td>same</td>
+</tr>
+
+<tr>
+<td>Claude Code (native)</td>
+
+<td>updates itself; or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span><span style="color: #000000"> </span><span style="color: #001080">update</span></span></code></td>
+
+<td>same</td>
+</tr>
+
+<tr>
+<td>Claude Code (Homebrew / winget)</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">upgrade</span><span style="color: #000000"> </span><span style="color: #001080">claude</span><span style="color: #000000">-</span><span style="color: #001080">code</span></span></code></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">winget</span><span style="color: #000000"> </span><span style="color: #001080">upgrade</span><span style="color: #000000"> </span><span style="color: #001080">Anthropic</span><span style="color: #000000">.</span><span style="color: #001080">ClaudeCode</span></span></code></td>
+</tr>
+
+<tr>
+<td>Antigravity CLI</td>
+
+<td>updates itself as you use it</td>
+
+<td>same</td>
+</tr>
+
+<tr>
+<td>Everything from Homebrew</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">update</span></span></code> then <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">upgrade</span></span></code></td>
+
+<td></td>
+</tr>
+
+<tr>
+<td>Everything from winget</td>
+
+<td></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">winget</span><span style="color: #000000"> </span><span style="color: #001080">upgrade</span><span style="color: #000000"> </span><span style="color: #008000">--all</span></span></code></td>
+</tr>
+</tbody></table>
+<p>To <strong>remove</strong> something: <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span><span style="color: #000000"> </span><span style="color: #001080">uninstall</span><span style="color: #000000"> -</span><span style="color: #001080">g</span><span style="color: #000000"> @</span><span style="color: #001080">malloydata</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">uninstall</span><span style="color: #000000"> </span><span style="color: #001080">node</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">uninstall</span><span style="color: #000000"> </span><span style="color: #008000">--cask claude-code</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">winget</span><span style="color: #000000"> </span><span style="color: #001080">uninstall</span><span style="color: #000000"> </span><span style="color: #001080">Anthropic</span><span style="color: #000000">.</span><span style="color: #001080">ClaudeCode</span></span></code>, and so on: the install command with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">uninstall</span></span></code> in place of <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">install</span></span></code>.</p>
+
+      <h2>
+        <a id="troubleshooting" class="header-link anchor" href="#troubleshooting">
+          Troubleshooting
+        </a>
+      </h2>
+    <table>
+<thead>
+<tr>
+<th>What you see</th>
+
+<th>What it means</th>
+
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">command</span><span style="color: #000000"> not </span><span style="color: #001080">found</span></span></code> (Mac) or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #AF00DB">is</span><span style="color: #000000"> not </span><span style="color: #001080">recognized</span></span></code> (Windows) right after installing</td>
+
+<td>The terminal was open before the install, so it doesn't know about the new program</td>
+
+<td>Close the terminal and open a <strong>new</strong> one</td>
+</tr>
+
+<tr>
+<td>Still not found in a new window</td>
+
+<td>The program's folder isn't on your PATH</td>
+
+<td>Use the PATH fix in that tool's section: <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/.</span><span style="color: #001080">local</span><span style="color: #000000">/</span><span style="color: #001080">bin</span></span></code> (Claude Code, Antigravity on Mac), <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">local</span><span style="color: #000000">\</span><span style="color: #001080">bin</span></span></code> or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">AppData</span><span style="color: #000000">\</span><span style="color: #001080">Local</span><span style="color: #000000">\</span><span style="color: #001080">agy</span><span style="color: #000000">\</span><span style="color: #001080">bin</span></span></code> (Windows)</td>
+</tr>
+
+<tr>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">…</span><span style="color: #001080">cannot</span><span style="color: #000000"> </span><span style="color: #001080">be</span><span style="color: #000000"> </span><span style="color: #001080">loaded</span><span style="color: #000000"> </span><span style="color: #001080">because</span><span style="color: #000000"> </span><span style="color: #001080">running</span><span style="color: #000000"> </span><span style="color: #001080">scripts</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #001080">disabled</span></span></code> (Windows)</td>
+
+<td>PowerShell blocks scripts by default</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Set</span><span style="color: #000000">-</span><span style="color: #001080">ExecutionPolicy</span><span style="color: #000000"> -</span><span style="color: #001080">Scope</span><span style="color: #000000"> </span><span style="color: #001080">CurrentUser</span><span style="color: #000000"> </span><span style="color: #001080">RemoteSigned</span></span></code></td>
+</tr>
+
+<tr>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">EACCES</span><span style="color: #000000">: </span><span style="color: #001080">permission</span><span style="color: #000000"> </span><span style="color: #001080">denied</span></span></code> from <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> -</span><span style="color: #001080">g</span></span></code> (Mac)</td>
+
+<td>Node.js came from the nodejs.org installer</td>
+
+<td>Use the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/.</span><span style="color: #001080">npm</span><span style="color: #000000">-</span><span style="color: #001080">global</span></span></code> fix in <a href="#1-4-install-malloyyo">1.4</a>, not <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">sudo</span></span></code></td>
+</tr>
+
+<tr>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span><span style="color: #000000"> </span><span style="color: #001080">error</span><span style="color: #000000"> </span><span style="color: #098658">404</span><span style="color: #000000"> Not </span><span style="color: #001080">Found</span><span style="color: #000000"> - </span><span style="color: #001080">malloyyo</span></span></code></td>
+
+<td>The old package name</td>
+
+<td>Use <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">@</span><span style="color: #001080">malloydata</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span></span></code></td>
+</tr>
+
+<tr>
+<td>malloyyo says Node.js is too old</td>
+
+<td>Node.js older than 22</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">node</span><span style="color: #000000"> -</span><span style="color: #001080">v</span></span></code>, then update Node.js (above)</td>
+</tr>
+
+<tr>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000">: </span><span style="color: #001080">command</span><span style="color: #000000"> not </span><span style="color: #001080">found</span></span></code> on an Apple Silicon Mac, after installing Homebrew</td>
+
+<td>The "Next steps" lines weren't run</td>
+
+<td>Run the two <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">shellenv</span></span></code> lines in <a href="#1-2-install-homebrew">1.2</a></td>
+</tr>
+
+<tr>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">winget</span></span></code> is not recognized</td>
+
+<td>App Installer is missing or old</td>
+
+<td>Update <strong>App Installer</strong> from the Microsoft Store</td>
+</tr>
+
+<tr>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">which</span><span style="color: #000000"> </span><span style="color: #001080">node</span></span></code> (Mac) shows two different places</td>
+
+<td>Node.js installed twice (e.g. nodejs.org and Homebrew)</td>
+
+<td>Keep one. Ask an AI assistant or your instructor to help remove the other</td>
+</tr>
+
+<tr>
+<td>Claude Code says your account doesn't have access</td>
+
+<td>The free Claude plan doesn't include Claude Code</td>
+
+<td>Use a paid plan or Console account, or use Antigravity instead</td>
+</tr>
+
+<tr>
+<td>The browser sign-in never comes back to the terminal</td>
+
+<td>The sign-in page was closed, or a pop-up blocker stopped it</td>
+
+<td>Run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span></span></code> or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span></span></code> again. Both also print a sign-in link you can open yourself</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>🤖 <strong>Once one AI assistant works, let it help with the rest.</strong> Start <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span></span></code> or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span></span></code> and paste in the exact error: <em>"I'm on a Mac, I ran <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> -</span><span style="color: #001080">g</span><span style="color: #000000"> @</span><span style="color: #001080">malloydata</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span></span></code> and got this error: … What's wrong?"</em> Read what it suggests before you let it run anything.</p>
+</blockquote>
+
+      <h2>
+        <a id="summary" class="header-link anchor" href="#summary">
+          Summary
+        </a>
+      </h2>
+    <table>
+<thead>
+<tr>
+<th></th>
+
+<th>Mac (Terminal)</th>
+
+<th>Windows (PowerShell)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Package manager</td>
+
+<td>Homebrew: <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">bin</span><span style="color: #000000">/</span><span style="color: #001080">bash</span><span style="color: #000000"> -</span><span style="color: #001080">c</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</span></span></code></td>
+
+<td>winget (built in)</td>
+</tr>
+
+<tr>
+<td>One-time setup</td>
+
+<td>Apple Silicon: the two <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">shellenv</span></span></code> lines</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Set</span><span style="color: #000000">-</span><span style="color: #001080">ExecutionPolicy</span><span style="color: #000000"> -</span><span style="color: #001080">Scope</span><span style="color: #000000"> </span><span style="color: #001080">CurrentUser</span><span style="color: #000000"> </span><span style="color: #001080">RemoteSigned</span></span></code>; <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">winget</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> </span><span style="color: #008000">--id Git.Git -e</span></span></code></td>
+</tr>
+
+<tr>
+<td>Node.js</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">brew</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> </span><span style="color: #001080">node</span></span></code></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">winget</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> </span><span style="color: #001080">OpenJS</span><span style="color: #000000">.</span><span style="color: #001080">NodeJS</span><span style="color: #000000">.</span><span style="color: #001080">LTS</span></span></code></td>
+</tr>
+
+<tr>
+<td>malloyyo</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">npm</span><span style="color: #000000"> </span><span style="color: #001080">install</span><span style="color: #000000"> -</span><span style="color: #001080">g</span><span style="color: #000000"> @</span><span style="color: #001080">malloydata</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span></span></code></td>
+
+<td>same</td>
+</tr>
+
+<tr>
+<td>Claude Code</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">curl</span><span style="color: #000000"> -</span><span style="color: #001080">fsSL</span><span style="color: #000000"> </span><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//claude.ai/install.sh | bash</span></span></code></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">irm</span><span style="color: #000000"> </span><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//claude.ai/install.ps1 | iex</span></span></code></td>
+</tr>
+
+<tr>
+<td>Antigravity CLI</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">curl</span><span style="color: #000000"> -</span><span style="color: #001080">fsSL</span><span style="color: #000000"> </span><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//antigravity.google/cli/install.sh | bash</span></span></code></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">irm</span><span style="color: #000000"> </span><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//antigravity.google/cli/install.ps1 | iex</span></span></code></td>
+</tr>
+
+<tr>
+<td>Check</td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">node</span><span style="color: #000000"> -</span><span style="color: #001080">v</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000"> </span><span style="color: #008000">--version</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span><span style="color: #000000"> </span><span style="color: #008000">--version</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">agy</span><span style="color: #000000"> </span><span style="color: #008000">--version</span></span></code></td>
+
+<td>same</td>
+</tr>
+</tbody></table>
+<ul>
+<li><p><strong>Install Node.js before malloyyo.</strong> Claude Code and Antigravity don't need Node.js.</p>
+</li>
+<li><p><strong>Open a new terminal after every install.</strong></p>
+</li>
+<li><p><strong>Check before and after</strong> with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #008000">--version</span></span></code>.</p>
+</li>
+<li><p>When something fails, <strong>copy the whole error</strong> and ask for help.</p>
+</li></ul>
+<p>Next: put these tools to work. <a href="22_homework_live_data_site">Chapter 22</a> builds a self-updating dashboard website with an AI assistant and malloyyo, and <a href="18a_installing_helpful_things#8-credible-and-malloy-skills-for-ai-assistants">Chapter 18a</a> shows how to give your AI assistant the Malloy skills.</p>
+</div></div>
+        </div>
+        <script src="/malloy-textbook/js/view_toggles.js"></script>
+        <script src="/malloy-textbook/js/jump_to_hash.js"></script>
+      </div>
+    </div>
+  </body>
+</html>

@@ -146,6 +146,10 @@
         {
           "title": "22. Homework: A Live Data Dashboard, Built with AI",
           "link": "/22_homework_live_data_site.malloynb"
+        },
+        {
+          "title": "23. Installing Your Tools from the Command Line",
+          "link": "/23_installing_from_the_command_line.malloynb"
         }
       ]
     },
