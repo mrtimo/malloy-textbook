@@ -11937,6 +11937,18 @@ window.SEARCH_SEGMENTS = [
       },
       {
         "type": "p",
+        "text": "<strong>Slides</strong>"
+      },
+      {
+        "type": "p",
+        "text": "<a href=\"https://making-data-sing.pages.dev/dashboards\">A Dashboard That Runs in the Browser</a>: build an interactive dashboard on your own model with malloyyo, givens for the menus, and DuckDB-WASM"
+      },
+      {
+        "type": "p",
+        "text": "<a href=\"https://making-data-sing.pages.dev/dashboards2\">Model It, Publish It, Test It</a>: access modifiers and definitions the AI can't misread, publishing with the GitHub CLI, Vega-Lite vs. React vs. Plotly, and feedback from real users"
+      },
+      {
+        "type": "p",
         "text": "📘 <strong>Malloy docs.</strong> The official documentation is at <a href=\"https://docs.malloydata.dev/documentation/\">docs.malloydata.dev</a>. Keep it open in another tab. Every chapter links to the pages that go deeper."
       }
     ],

@@ -36,6 +36,16 @@ export interface SectionItem {
   link: string;
 }
 
+// An external link in the sidebar (e.g. slides). Not part of prev/next navigation.
+export interface ExternalItem {
+  title: string;
+  href: string;
+}
+
+function isExternalItem(item: unknown): item is ExternalItem {
+  return (item as ExternalItem).href !== undefined;
+}
+
 interface EnrichedSection {
   title: string;
   id: string;
@@ -59,6 +69,9 @@ function enrichTableOfContents(sections: Section[]): EnrichedSection[] {
       id: section.title.toLowerCase().replace(" ", "_"),
       title: section.title,
       items: section.items.map((item) => {
+        if (isExternalItem(item)) {
+          return item as unknown as EnrichedSectionItem;
+        }
         if (isSectionItem(item)) {
           const fullLink = path.join("/textbook", item.link);
           const compareLink = convertDocPathToHTML(fullLink);
@@ -81,6 +94,9 @@ function extractItems(sections: (Section | SectionItem)[]): SectionItem[] {
   const stack = [...sections].reverse();
   while (stack.length) {
     const section = stack.pop() as Section | SectionItem;
+    if (isExternalItem(section)) {
+      continue;
+    }
     if (isSectionItem(section)) {
       items.push(section);
     } else {
@@ -91,6 +107,14 @@ function extractItems(sections: (Section | SectionItem)[]): SectionItem[] {
 }
 
 function renderSection(section: EnrichedSection | EnrichedSectionItem): string {
+  if (isExternalItem(section)) {
+    return `<div class='sidebar-item'>
+      <a href="${section.href}" target="_blank" rel="noopener">
+        <img src="{{ site.baseurl }}/img/article_icon.svg" alt="slides"/>
+        ${section.title} ↗
+      </a>
+    </div>`;
+  }
   if (isSectionItem(section)) {
     return `<div class='sidebar-item {{#ifeq page.url "${section.compareLink}" }}active{{/ifeq}}'>
       <a href="{{ site.baseurl }}${section.htmlLink}">

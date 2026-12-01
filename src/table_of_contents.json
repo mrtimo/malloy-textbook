@@ -148,6 +148,19 @@
           "link": "/22_homework_live_data_site.malloynb"
         }
       ]
+    },
+    {
+      "title": "Slides",
+      "items": [
+        {
+          "title": "A Dashboard That Runs in the Browser",
+          "href": "https://making-data-sing.pages.dev/dashboards"
+        },
+        {
+          "title": "Model It, Publish It, Test It",
+          "href": "https://making-data-sing.pages.dev/dashboards2"
+        }
+      ]
     }
   ]
 }

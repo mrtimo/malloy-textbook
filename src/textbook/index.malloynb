@@ -131,4 +131,9 @@ You will see a few kinds of colored boxes:
 
 22. [Homework: A Live Data Dashboard, Built with AI](22_homework_live_data_site.malloynb): with an AI assistant, GitHub Actions and malloyyo, turn a monthly-updated open dataset into a self-updating dashboard website
 
+**Slides**
+
+* [A Dashboard That Runs in the Browser](https://making-data-sing.pages.dev/dashboards): build an interactive dashboard on your own model with malloyyo, givens for the menus, and DuckDB-WASM
+* [Model It, Publish It, Test It](https://making-data-sing.pages.dev/dashboards2): access modifiers and definitions the AI can't misread, publishing with the GitHub CLI, Vega-Lite vs. React vs. Plotly, and feedback from real users
+
 > 📘 **Malloy docs.** The official documentation is at [docs.malloydata.dev](https://docs.malloydata.dev/documentation/). Keep it open in another tab. Every chapter links to the pages that go deeper.
