@@ -150,6 +150,10 @@
         {
           "title": "23. Installing Your Tools from the Command Line",
           "link": "/23_installing_from_the_command_line.malloynb"
+        },
+        {
+          "title": "24. Designing Dashboards That Drive Decisions",
+          "link": "/24_dashboard_design.malloynb"
         }
       ]
     },
@@ -163,6 +167,10 @@
         {
           "title": "Model It, Publish It, Test It",
           "href": "https://making-data-sing.pages.dev/dashboards2"
+        },
+        {
+          "title": "Designing Dashboards That Drive Decisions",
+          "href": "https://making-data-sing.pages.dev/dashboard-design"
         }
       ]
     }

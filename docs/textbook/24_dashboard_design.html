@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>24. Designing Dashboards That Drive Decisions | Learning Malloy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/malloy-textbook/css/document.css" />
+    <link rel="stylesheet" href="/malloy-textbook/css/textbook.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="/malloy-textbook/favicon.ico" />
+    <script src="/malloy-textbook/js/generated/malloy-render-0.0.437.js"></script>
+    <style>
+      .result-inner .malloy-render { width: 100%; }
+      .result-inner .table-container { width: 100%; }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div class="header">
+        <div class="header-banner">
+          <a class="book-mark" href="/malloy-textbook/textbook">
+            <span class="book-title">Learning Malloy</span>
+            <span class="subtitle">A Hands-On Textbook</span>
+          </a>
+        </div>
+        <div class="header-right">
+          <div class="header-links">
+            <a class="pill" href="https://docs.malloydata.dev/documentation/" target="_blank">Malloy Docs ↗</a>
+            <a href="https://github.com/mrtimo/malloy-textbook" target="_blank" title="Textbook source on GitHub"
+              ><img src="/malloy-textbook/img/github.svg" style="transform: scale(0.5)"
+            /></a>
+          </div>
+          <form action="/malloy-textbook/search">
+            <div class="search-input-outer">
+              <img src="/malloy-textbook/img/search.svg" alt="search" />
+              <input placeholder="Search the textbook" id="search-input" name="query" />
+            </div>
+            <input type="submit" style="display: none" />
+          </form>
+        </div>
+      </div>
+      <div class="main">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+              <div id=start_here
+                class="sidebar-section-title {% unless /textbook/index.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Start Here
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                Welcome
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_i · foundations
+                class="sidebar-section-title {% unless /textbook/01_basics.html,/textbook/02_time_truncation.html,/textbook/03_views_and_nesting.html,/textbook/04_render_tags.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part I · Foundations
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/01_basics">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                1. The Basics
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/02_time_truncation">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                2. Time Truncation
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/03_views_and_nesting">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                3. Views and Nesting
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/04_render_tags">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                4. Render Tags
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_ii · tools and data
+                class="sidebar-section-title {% unless /textbook/05_files_and_notebooks.html,/textbook/06_explorer.html,/textbook/07_csv_and_parquet.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part II · Tools and Data
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/05_files_and_notebooks">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                5. Files vs. Notebooks
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/06_explorer">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                6. The Malloy Explorer
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/07_csv_and_parquet">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                7. CSV and Parquet
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_iii · analysis
+                class="sidebar-section-title {% unless /textbook/08_filtering.html,/textbook/09_data_cleaning.html,/textbook/10_joins.html,/textbook/10a_joins_by_example.html,/textbook/11_percent_of_total.html,/textbook/12_pipelines_and_windows.html,/textbook/13_pipelines_step_by_step.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part III · Analysis
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/08_filtering">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                8. Filtering and Time Comparisons
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/09_data_cleaning">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                9. Data Cleaning
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/10_joins">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                10. Joins and Symmetric Aggregates
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/10a_joins_by_example">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                10a. Joins by Example
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/11_percent_of_total">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                11. Percent of Total
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/12_pipelines_and_windows">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                12. Pipelines and Window Calculations
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/13_pipelines_step_by_step">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                13. Pipelines, Step by Step
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_iv · modeling
+                class="sidebar-section-title {% unless /textbook/14_givens.html,/textbook/14a_semantic_models.html,/textbook/15_model_review.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part IV · Modeling
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/14_givens">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                14. Givens
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/14a_semantic_models">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                14a. Building a Semantic Model
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/15_model_review">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                15. Anatomy of a Malloy Model
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_v · worked example
+                class="sidebar-section-title {% unless /textbook/16_worked_example_ice.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part V · Worked Example
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/16_worked_example_ice">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                16. ICE Arrests, Start to Finish
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_vi · going further
+                class="sidebar-section-title {% unless /textbook/17_data_sources.html,/textbook/18_troubleshooting.html,/textbook/18a_installing_helpful_things.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part VI · Going Further
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/17_data_sources">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                17. Data Sources
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/18_troubleshooting">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                18. Troubleshooting
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/18a_installing_helpful_things">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                18a. Installing Helpful Things
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_vii · making data sing
+                class="sidebar-section-title {% unless /textbook/19_making_data_sing.html,/textbook/20_making_data_sing_ecommerce.html,/textbook/21_homework_make_your_data_sing.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part VII · Making Data Sing
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/19_making_data_sing">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                19. Making Data Sing
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/20_making_data_sing_ecommerce">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                20. Making Data Sing: An Online Store
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/21_homework_make_your_data_sing">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                21. Homework: Make Your Data Sing
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=part_viii · building with ai
+                class="sidebar-section-title {% unless /textbook/22_homework_live_data_site.html,/textbook/23_installing_from_the_command_line.html,/textbook/24_dashboard_design.html contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Part VIII · Building with AI
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/22_homework_live_data_site">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                22. Homework: A Live Data Dashboard, Built with AI
+              </a>
+            </div>
+        <div class='sidebar-item '>
+              <a href="/malloy-textbook/textbook/23_installing_from_the_command_line">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                23. Installing Your Tools from the Command Line
+              </a>
+            </div>
+        <div class='sidebar-item active'>
+              <a href="/malloy-textbook/textbook/24_dashboard_design">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="document"/>
+                24. Designing Dashboards That Drive Decisions
+              </a>
+            </div>
+              </div>
+            </div>
+        <div class="sidebar-section">
+              <div id=slides
+                class="sidebar-section-title {% unless  contains page.url)} %}collapsed-this-isnt-working-its-always-collapsed-ben-took-it-out{% endunless %}"
+              >
+                Slides
+                <img class="chevron-open" src="/malloy-textbook/img/section_open.svg" alt="section open"/>
+                <img class="chevron-closed" src="/malloy-textbook/img/section_close.svg" alt="section closed"/>
+              </div>
+              <div class="sidebar-section-item-group">
+                <div class='sidebar-item'>
+              <a href="https://making-data-sing.pages.dev/dashboards" target="_blank" rel="noopener">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="slides"/>
+                A Dashboard That Runs in the Browser ↗
+              </a>
+            </div>
+        <div class='sidebar-item'>
+              <a href="https://making-data-sing.pages.dev/dashboards2" target="_blank" rel="noopener">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="slides"/>
+                Model It, Publish It, Test It ↗
+              </a>
+            </div>
+        <div class='sidebar-item'>
+              <a href="https://making-data-sing.pages.dev/dashboard-design" target="_blank" rel="noopener">
+                <img src="/malloy-textbook/img/article_icon.svg" alt="slides"/>
+                Designing Dashboards That Drive Decisions ↗
+              </a>
+            </div>
+              </div>
+            </div>
+          </div>        <script src="/malloy-textbook/js/sidebar_state.js"></script>
+        <div class="content">
+          <div class="footer">
+            
+<div class="linear-navigation">
+  <div class="item">
+      <a href="23_installing_from_the_command_line.html"><img src="/malloy-textbook/img/previous.svg" alt="previous"/>23. Installing Your Tools from the Command Line</a>
+  </div>
+  <div class="item">
+  </div>
+</div> 
+          </div>
+          <div class="document-outer"><div class="document"><div class="title-row">
+        
+      <h1>
+        <a id="chapter-24-designing-dashboards-that-drive-decisions" class="header-link anchor" href="#chapter-24-designing-dashboards-that-drive-decisions">
+          Chapter 24: Designing Dashboards That Drive Decisions
+        </a>
+      </h1>
+    
+        <div class="edit-links">
+          <a class="edit-link" target="_blank" rel="noopener" href="https://mrtimo.github.io/malloynb/github/mrtimo/malloy-textbook-notebooks/blob/main/24_dashboard_design.malloynb" title="Run and edit this notebook in your browser, nothing to install">Open in Notebook Viewer ▶</a>
+          <a class="edit-link" target="_blank" href="https://github.dev/mrtimo/malloy-textbook-notebooks/blob/main/24_dashboard_design.malloynb">Open in VS Code <img src="/malloy-textbook/img/open_notebook.svg" alt="document"/></a>
+        </div>
+        </div>
+      <p>With <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code> and an AI assistant, you can build a working dashboard in minutes. That's the new problem: <strong>AI makes it just as easy to build a cluttered, confusing dashboard as a clear one.</strong></p>
+<p>When you ask an AI to <em>"make a dashboard from my model"</em>, it usually gives you a wall of rainbow bar charts, giant numbers with no context, tooltips that repeat the axis label, and eight filter menus nobody asked for. You are the designer and the analyst. Good dashboard design is what lets you <strong>direct the AI with precision</strong> and <strong>critique what it builds</strong>.</p>
+<p>This chapter gives you a brief, five-step framework you can apply to any dataset:</p>
+<blockquote>
+<p><strong>DECIDE</strong> the audience and action → <strong>STACK</strong> the visual hierarchy → <strong>MATCH</strong> chart & layer to the question → <strong>CLARIFY</strong> signal over noise → <strong>VERIFY</strong> with real users</p>
+</blockquote>
+<blockquote>
+<p>📄 <strong>Slides.</strong> Accompanying class slides are at <a href="https://making-data-sing.pages.dev/dashboard-design">making-data-sing.pages.dev/dashboard-design</a>.</p>
+</blockquote>
+<hr/>
+
+      <h2>
+        <a id="step-1-decide-start-with-the-decision-not-the-data" class="header-link anchor" href="#step-1-decide-start-with-the-decision-not-the-data">
+          Step 1 · DECIDE: Start with the decision, not the data
+        </a>
+      </h2>
+    <p>A dashboard is not a museum of every column in your dataset. It exists so <strong>one specific person</strong> can make <strong>one specific decision</strong>.</p>
+<p>Before you write a prompt or pick a chart, finish this one sentence:</p>
+<blockquote>
+<p><em>"This dashboard helps <strong>[who]</strong> decide <strong>[what]</strong> by comparing <strong>[which metrics]</strong>."</em></p>
+</blockquote>
+<p>Compare two starting points:</p>
+<table>
+<thead>
+<tr>
+<th>Weak starting point</th>
+
+<th>Strong starting point</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>"Explore U.S. flight delays."</em></td>
+
+<td><em>"Help an airline operations manager decide which departure-delay alert rule catches the most late arrivals without flooding gate agents with false alarms."</em></td>
+</tr>
+
+<tr>
+<td><em>"Show online store sales."</em></td>
+
+<td><em>"Help a merchandising lead decide which product categories to discount or restock by comparing forecast error and return rate."</em></td>
+</tr>
+
+<tr>
+<td><em>"Analyze local restaurant inspections."</em></td>
+
+<td><em>"Help a city inspector prioritize which neighborhoods and violation types to audit first based on repeat-failure risk."</em></td>
+</tr>
+</tbody></table>
+<p><strong>The cutting rule:</strong> Every tile, chart, and filter on your dashboard must earn its place by serving that sentence. If a chart is merely "interesting" and doesn't help the user decide, cut it.</p>
+
+      <h3>
+        <a id="two-meanings-of-model-" class="header-link anchor" href="#two-meanings-of-model-">
+          Two meanings of "model"
+        </a>
+      </h3>
+    <p>When you design an analytical dashboard, keep two kinds of models distinct:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+
+<th>What it is</th>
+
+<th>What it does on the dashboard</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Semantic model</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">malloy</span></span></code>)</td>
+
+<td>Your <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">malloy</span></span></code> file with measures, dimensions, and access modifiers</td>
+
+<td>Defines every metric in one place so the AI and every chart agree on the math</td>
+</tr>
+
+<tr>
+<td><strong>Analytical model</strong> (predictive or prescriptive)</td>
+
+<td>A forecast, risk score, or decision rule compared against a baseline</td>
+
+<td>Produces the predictions or actions that your dashboard <strong>evaluates</strong> with performance metrics</td>
+</tr>
+</tbody></table>
+<p>A great decision dashboard doesn't just show <em>what happened</em>—it helps the user compare <strong>Model A vs. Model B</strong> (or a <strong>proposed policy vs. the status quo</strong>) using the right performance metrics, and see <em>where</em> each one succeeds or fails.</p>
+<hr/>
+
+      <h2>
+        <a id="step-2-stack-build-a-three-tier-visual-hierarchy" class="header-link anchor" href="#step-2-stack-build-a-three-tier-visual-hierarchy">
+          Step 2 · STACK: Build a three-tier visual hierarchy
+        </a>
+      </h2>
+    <p>People scan a dashboard like a newspaper: <strong>top to bottom, left to right</strong>. Put the headline at the top and the details underneath—an inverted pyramid (Ben Shneiderman's classic <em>"overview first, zoom and filter, then details on demand"</em>).</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">┌─────────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span style="color: #000000">│  HEADER: Action title · 1-sentence subtitle · 2–4 filters   │</span></span>
+<span class="line"><span style="color: #000000">├───────────────┬───────────────┬───────────────┬─────────────┤</span></span>
+<span class="line"><span style="color: #000000">│  KPI 1        │  KPI 2        │  KPI 3        │  KPI 4      │  ← TIER 1: Headline</span></span>
+<span class="line"><span style="color: #000000">│  22.4%        │  -3.1 pts     │  78.5%        │  124,800    │    (number + benchmark)</span></span>
+<span class="line"><span style="color: #000000">│  vs 25.5% avg │  Model B win  │  Precision    │  n flights  │</span></span>
+<span class="line"><span style="color: #000000">├───────────────┴───────────────┴───────────────┴─────────────┤</span></span>
+<span class="line"><span style="color: #000000">│  PRIMARY VISUAL(S): 1–2 charts explaining WHY               │  ← TIER 2: Comparison</span></span>
+<span class="line"><span style="color: #000000">│  (e.g., Model A vs. B by segment, trend over time, error)   │    &amp; pattern</span></span>
+<span class="line"><span style="color: #000000">├─────────────────────────────────────────────────────────────┤</span></span>
+<span class="line"><span style="color: #000000">│  DETAIL ON DEMAND: Ranked table + rich hover tooltips       │  ← TIER 3: Diagnostics</span></span>
+<span class="line"><span style="color: #000000">└─────────────────────────────────────────────────────────────┘</span></span></pre></div>
+      <h3>
+        <a id="rules-of-thumb-for-layout" class="header-link anchor" href="#rules-of-thumb-for-layout">
+          Rules of thumb for layout
+        </a>
+      </h3>
+    <ul>
+<li><p><strong>Aim for 3–5 views per screen.</strong> More than five charts on one screen turns into visual noise. If you need more, use a second tab or dashboard page.</p>
+</li>
+<li><p><strong>Never show a naked KPI.</strong> A big number like <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">19.8</span><span style="color: #000000">%</span></span></code> means nothing by itself. Pair it with a <strong>comparison</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">+</span><span style="color: #098658">3.2</span><span style="color: #000000"> </span><span style="color: #001080">pts</span><span style="color: #000000"> </span><span style="color: #001080">vs</span><span style="color: #000000">. </span><span style="color: #001080">baseline</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Model</span><span style="color: #000000"> </span><span style="color: #001080">B</span><span style="color: #000000"> </span><span style="color: #001080">beats</span><span style="color: #000000"> </span><span style="color: #001080">Model</span><span style="color: #000000"> </span><span style="color: #001080">A</span><span style="color: #000000"> </span><span style="color: #AF00DB">by</span><span style="color: #000000"> </span><span style="color: #098658">14%</span></span></code>) and, when it's a rate, the <strong>sample size</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">n</span><span style="color: #000000"> = </span><span style="color: #098658">42</span><span style="color: #000000">,</span><span style="color: #098658">100</span></span></code>).</p>
+</li>
+<li><p><strong>Keep controls (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">givens</span></span></code>) to 2–4 filters.</strong> Pick the filters a decision-maker actually uses (time range, region, category, or a decision threshold). Give every filter a sensible default so the dashboard tells a story on first load.</p>
+</li>
+<li><p><strong>Leave white space.</strong> Breathing room between cards makes the layout feel calm and scannable.</p>
+</li></ul>
+<hr/>
+
+      <h2>
+        <a id="step-3-match-pick-the-right-chart-and-the-right-framework" class="header-link anchor" href="#step-3-match-pick-the-right-chart-and-the-right-framework">
+          Step 3 · MATCH: Pick the right chart and the right framework
+        </a>
+      </h2>
+    
+      <h3>
+        <a id="3a-match-the-chart-to-the-question" class="header-link anchor" href="#3a-match-the-chart-to-the-question">
+          3a. Match the chart to the question
+        </a>
+      </h3>
+    <table>
+<thead>
+<tr>
+<th>What you want to show</th>
+
+<th>Best chart</th>
+
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Compare categories</strong></td>
+
+<td>Horizontal bar chart, <strong>sorted by value</strong></td>
+
+<td>Always start the value axis at zero; horizontal bars keep long labels readable</td>
+</tr>
+
+<tr>
+<td><strong>Change over time</strong></td>
+
+<td>Line chart</td>
+
+<td>Don't use a line chart for unordered categories; label key turning points</td>
+</tr>
+
+<tr>
+<td><strong>Relationship or Actual vs. Predicted</strong></td>
+
+<td>Scatter plot</td>
+
+<td>Add a 45° reference line (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">y</span><span style="color: #000000"> = </span><span style="color: #001080">x</span></span></code>) for predictions so over/under-prediction is obvious</td>
+</tr>
+
+<tr>
+<td><strong>Distribution or error spread</strong></td>
+
+<td>Histogram or strip/box plot</td>
+
+<td>Averages hide skew; show the spread when outliers matter</td>
+</tr>
+
+<tr>
+<td><strong>Part of a whole</strong></td>
+
+<td>Stacked bar or 100% bar</td>
+
+<td>Avoid pie charts with more than 3 slices—humans judge lengths far better than angles</td>
+</tr>
+
+<tr>
+<td><strong>Model comparison or exact lookup</strong></td>
+
+<td>Clean table with subtle color/bars</td>
+
+<td>Align numbers right, use consistent decimal places, bold the winning row</td>
+</tr>
+</tbody></table>
+
+      <h3>
+        <a id="3b-match-the-visualization-layer-in-malloyyo" class="header-link anchor" href="#3b-match-the-visualization-layer-in-malloyyo">
+          3b. Match the visualization layer in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code>
+        </a>
+      </h3>
+    <p>Because <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code> lets your <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">jsx</span></span></code> dashboard call <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">useQuery</span></span></code> or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">&lt;</span><span style="color: #001080">VegaChart</span><span style="color: #000000">&gt;</span></span></code>, you can tell your AI assistant <strong>which framework</strong> to use for each job:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+
+<th>Best for</th>
+
+<th>Prompting tip for your AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vega-Lite</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">&lt;</span><span style="color: #001080">VegaChart</span><span style="color: #000000">&gt;</span></span></code>)</td>
+
+<td>Fast, clean statistical charts: sorted bars, layered reference lines (e.g., an average line across bars), small multiples</td>
+
+<td><em>"Use <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">&lt;</span><span style="color: #001080">VegaChart</span><span style="color: #000000">&gt;</span></span></code> with a horizontal bar sorted descending and a vertical dashed rule at the overall average."</em></td>
+</tr>
+
+<tr>
+<td><strong>Plotly</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">plotly</span><span style="color: #000000">.</span><span style="color: #001080">js</span><span style="color: #000000">-</span><span style="color: #001080">dist</span><span style="color: #000000">-</span><span style="color: #001080">min</span></span></code>)</td>
+
+<td>Interactive exploration: zoom, pan, maps, dense scatter plots, custom <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">hovertemplate</span></span></code> with crosshairs</td>
+
+<td><em>"Use Plotly for an interactive scatter plot of actual vs. predicted with a 45-degree line and zoom enabled."</em></td>
+</tr>
+
+<tr>
+<td><strong>React</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">useQuery</span></span></code>)</td>
+
+<td>Custom layout & executive components: KPI cards with delta badges, scorecards, sortable tables, interactive narrative callouts</td>
+
+<td><em>"Build the top KPI strip in plain React using <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">useQuery</span></span></code>: each card shows the metric, delta vs. baseline, and sample size <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">n</span></span></code>."</em></td>
+</tr>
+</tbody></table>
+<div class="callout callout-tip">
+<p>💡 <strong>Mix layers on purpose.</strong> Many of the best <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code> dashboards use <strong>React</strong> for the KPI header and decision summary, and <strong>Vega-Lite</strong> or <strong>Plotly</strong> for the primary diagnostic charts.</p>
+</div>
+<hr/>
+
+      <h2>
+        <a id="step-4-clarify-maximize-signal-cut-decoration" class="header-link anchor" href="#step-4-clarify-maximize-signal-cut-decoration">
+          Step 4 · CLARIFY: Maximize signal, cut decoration
+        </a>
+      </h2>
+    <p>Edward Tufte called it the <strong>data-ink ratio</strong>: remove every pixel that doesn't carry information.</p>
+
+      <h3>
+        <a id="1-write-action-titles-not-label-titles" class="header-link anchor" href="#1-write-action-titles-not-label-titles">
+          1. Write action titles, not label titles
+        </a>
+      </h3>
+    <ul>
+<li><p>❌ <em>"Late Flights by Airline"</em> (tells the reader what the axes already say)</p>
+</li>
+<li><p>✅ <em>"Southwest and Alaska beat the network average; regional carriers lag by 4–7 points"</em> (states the takeaway)</p>
+</li></ul>
+
+      <h3>
+        <a id="2-use-color-with-meaning" class="header-link anchor" href="#2-use-color-with-meaning">
+          2. Use color with meaning
+        </a>
+      </h3>
+    <ul>
+<li><p>Put <strong>context and baselines in neutral gray</strong>.</p>
+</li>
+<li><p>Use <strong>one accent color</strong> to spotlight the focus item or winning model.</p>
+</li>
+<li><p>Reserve <strong>semantic colors</strong> (like blue vs. orange, or green vs. red—prefer colorblind-safe pairs) strictly for good/bad or Model A vs. Model B.</p>
+</li>
+<li><p><strong>Never rainbow-color</strong> a bar chart where every bar is a different random color. Color should encode data, not decorate it.</p>
+</li></ul>
+
+      <h3>
+        <a id="3-put-the-extra-context-in-malloy-then-show-it-in-tooltips" class="header-link anchor" href="#3-put-the-extra-context-in-malloy-then-show-it-in-tooltips">
+          3. Put the extra context in Malloy—then show it in tooltips
+        </a>
+      </h3>
+    <p>A tooltip that repeats the axis (<em>"Carrier: WN · 18.2%"</em>) wastes the interaction. Ask: <strong>when someone hovers on a bar or point, what do they want to know next?</strong></p>
+<ul>
+<li><p><strong>Comparison:</strong> how far above or below the benchmark (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">vs_average</span></span></code>)</p>
+</li>
+<li><p><strong>Volume / trust:</strong> the sample size <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">n</span></span></code> behind a rate (so nobody trusts a 100% rate built on 4 rows)</p>
+</li>
+<li><p><strong>Business impact:</strong> count of affected customers, dollars, or false alarms</p>
+</li></ul>
+<p>Compute those columns <strong>in Malloy</strong> so Vega-Lite, Plotly, and React all display the exact same numbers:</p>
+<div class="code-wrapper"><a href="https://github.dev/mrtimo/malloy-textbook-notebooks/blob/main/24_dashboard_design.malloynb#C2" target="_blank" class="open_notebook"><img src="/malloy-textbook/img/open_notebook.svg" alt="document"/></a><pre class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #AF00DB">import</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;flights.malloy&quot;</span></span></pre></div><div class="code-wrapper" id="3-put-the-extra-context-in-malloy-then-show-it-in-tooltips-query-1"><a href="https://github.dev/mrtimo/malloy-textbook-notebooks/blob/main/24_dashboard_design.malloynb#C3" target="_blank" class="open_notebook"><img src="/malloy-textbook/img/open_notebook.svg" alt="document"/></a><pre class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #AF00DB">run</span><span style="color: #000000">: </span><span style="color: #001080">flights</span><span style="color: #000000"> -&gt; {</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #AF00DB">group_by</span><span style="color: #000000">: </span><span style="color: #001080">airline</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #001080">carriers</span><span style="color: #000000">.</span><span style="color: #001080">nickname</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #AF00DB">aggregate</span><span style="color: #000000">:</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">flight_count</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">pct_late</span></span>
+<span class="line"><span style="color: #000000">    # </span><span style="color: #001080">percent</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">vs_average</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #001080">pct_late</span><span style="color: #000000"> - </span><span style="color: #795E26">all</span><span style="color: #000000">(</span><span style="color: #001080">pct_late</span><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #AF00DB">order_by</span><span style="color: #000000">: </span><span style="color: #001080">pct_late</span><span style="color: #000000"> </span><span style="color: #AF00DB">desc</span></span>
+<span class="line"><span style="color: #000000">}</span></span></pre><div class="result-outer medium">
+    <div class="result-controls-bar">
+      <span class="result-label">QUERY RESULTS</span>
+      <div class="result-controls"><a class="result-link" href="#3-put-the-extra-context-in-malloy-then-show-it-in-tooltips-query-1" title="Link to this query (copies the link)">🔗 Link</a>
+        <button class="result-control" selected data-result-kind="html">HTML</button>
+        <button class="result-control"  data-result-kind="json">JSON</button>
+        <button class="result-control"  data-result-kind="sql">SQL</button>
+      </div>
+    </div>
+    <div class="result-middle" data-result-kind="html" selected>
+      <div class="result-inner" id="4377743d-1d14-4bf8-b7b7-d3cc27698a4c">
+        <script>(()=>{var e=document.getElementById("4377743d-1d14-4bf8-b7b7-d3cc27698a4c"),n=(new window.index.MalloyRenderer).createViz();n.setResult({schema:{fields:[{kind:"dimension",name:"airline",type:{kind:"string_type"},annotations:[{value:'#(malloy) reference_id = "3b961912-4741-4ceb-b763-76e3cdb8e19b" drill_expression { kind = field_reference name = nickname path = [carriers] code = "carriers.nickname" }\n'}]},{kind:"dimension",name:"flight_count",type:{kind:"number_type",subtype:"integer"},annotations:[{value:'#" Number of flights.\n'},{value:'#(malloy) reference_id = "cd085a3d-66d3-413e-a070-a31ca00d588f" calculation drill_expression { kind = field_reference name = flight_count }\n'}]},{kind:"dimension",name:"pct_late",type:{kind:"number_type",subtype:"decimal"},annotations:[{value:'#" Share of flights that arrived 15+ minutes late.\n'},{value:"# percent\n"},{value:'#(malloy) reference_id = "081d2c42-f7e5-4f6b-b5be-c05f8eb13a31" calculation drill_expression { kind = field_reference name = pct_late }\n'}]},{kind:"dimension",name:"vs_average",type:{kind:"number_type",subtype:"decimal"},annotations:[{value:"# percent\n"},{value:'#(malloy) reference_id = "bfac7092-41f9-4c9a-85d1-9fdfd3031c02" calculation\n'}]}]},data:{kind:"array_cell",array_value:[{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"Atlantic Southeast"},{kind:"number_cell",number_value:15769,subtype:"integer"},{kind:"number_cell",number_value:.2430084342697698,subtype:"decimal"},{kind:"number_cell",number_value:.0600645232651211,subtype:"decimal"}]},{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"Alaska"},{kind:"number_cell",number_value:8453,subtype:"integer"},{kind:"number_cell",number_value:.2425174494262392,subtype:"decimal"},{kind:"number_cell",number_value:.059573538421590494,subtype:"decimal"}]},{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"Continental Express"},{kind:"number_cell",number_value:16074,subtype:"integer"},{kind:"number_cell",number_value:.19708846584546472,subtype:"decimal"},{kind:"number_cell",number_value:.014144554840816004,subtype:"decimal"}]},{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"Northwest"},{kind:"number_cell",number_value:33580,subtype:"integer"},{kind:"number_cell",number_value:.19556283502084573,subtype:"decimal"},{kind:"number_cell",number_value:.01261892401619702,subtype:"decimal"}]},{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"United"},{kind:"number_cell",number_value:32757,subtype:"integer"},{kind:"number_cell",number_value:.19534755930030223,subtype:"decimal"},{kind:"number_cell",number_value:.012403648295653519,subtype:"decimal"}]},{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"Jetblue"},{kind:"number_cell",number_value:4842,subtype:"integer"},{kind:"number_cell",number_value:.1916563403552251,subtype:"decimal"},{kind:"number_cell",number_value:.008712429350576395,subtype:"decimal"}]},{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"USAir"},{kind:"number_cell",number_value:37683,subtype:"integer"},{kind:"number_cell",number_value:.19069606984581908,subtype:"decimal"},{kind:"number_cell",number_value:.007752158841170365,subtype:"decimal"}]},{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"ATA"},{kind:"number_cell",number_value:3033,subtype:"integer"},{kind:"number_cell",number_value:.18991097922848665,subtype:"decimal"},{kind:"number_cell",number_value:.006967068223837941,subtype:"decimal"}]},{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"American"},{kind:"number_cell",number_value:34577,subtype:"integer"},{kind:"number_cell",number_value:.18298290771321976,subtype:"decimal"},{kind:"number_cell",number_value:3899670857104853e-20,subtype:"decimal"}]},{kind:"record_cell",record_value:[{kind:"string_cell",string_value:"America West"},{kind:"number_cell",number_value:9750,subtype:"integer"},{kind:"number_cell",number_value:.17907692307692308,subtype:"decimal"},{kind:"number_cell",number_value:-.0038669879277256347,subtype:"decimal"}]}]},connection_name:"duckdb",annotations:[{value:"#(docs) size=medium limit=10\n"},{value:"#(malloy) drillable ordered_by = [{ pct_late = desc }]\n"},{value:"#(malloy) source.name = flights\n"},{value:"#(malloy) query_name = __stage1\n"}],sql:'WITH __stage0 AS (\n  SELECT\n    group_set,\n    CASE WHEN group_set=1 THEN\n      carriers_0."nickname"\n      END as "airline__1",\n    CASE WHEN group_set=1 THEN\n      COUNT(1)\n      END as "flight_count__1",\n    ((CASE WHEN group_set=1 THEN\n      COUNT(CASE WHEN (base."arr_delay">15) THEN 1 END)\n      END))*1.0/(CASE WHEN group_set=1 THEN\n      COUNT(1)\n      END) as "pct_late__1",\n    (((CASE WHEN group_set=1 THEN\n      COUNT(CASE WHEN (base."arr_delay">15) THEN 1 END)\n      END))*1.0/(CASE WHEN group_set=1 THEN\n      COUNT(1)\n      END))-MAX((((CASE WHEN group_set=0 THEN\n      COUNT(CASE WHEN (base."arr_delay">15) THEN 1 END)\n      END))*1.0/(CASE WHEN group_set=0 THEN\n      COUNT(1)\n      END))) OVER () as "vs_average__1"\n  FROM \'data/flights.parquet\' as base\n   LEFT JOIN \'data/carriers.parquet\' AS carriers_0\n    ON carriers_0."code"=base."carrier"\n  CROSS JOIN (SELECT UNNEST(GENERATE_SERIES(0,1,1)) as group_set  ) as group_set\n  GROUP BY 1,2\n)\nSELECT\n  "airline__1" as "airline",\n  MAX(CASE WHEN group_set=1 THEN "flight_count__1" END) as "flight_count",\n  MAX(CASE WHEN group_set=1 THEN "pct_late__1" END) as "pct_late",\n  MAX(CASE WHEN group_set=1 THEN "vs_average__1" END) as "vs_average"\nFROM __stage0\nWHERE group_set NOT IN (0)\nGROUP BY 1\nORDER BY 3 desc NULLS LAST\n'}),n.render(e)})();</script>
+      </div>
+    </div>
+    <div class="result-middle" data-result-kind="json" >
+      <div class="result-inner">
+        <pre><pre class="language-json" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">[</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;Atlantic Southeast&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">15769</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.2430084342697698</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.0600645232651211</span></span>
+<span class="line"><span style="color: #000000">  },</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;Alaska&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">8453</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.2425174494262392</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.059573538421590494</span></span>
+<span class="line"><span style="color: #000000">  },</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;Continental Express&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">16074</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.19708846584546472</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.014144554840816004</span></span>
+<span class="line"><span style="color: #000000">  },</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;Northwest&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">33580</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.19556283502084573</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.01261892401619702</span></span>
+<span class="line"><span style="color: #000000">  },</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;United&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">32757</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.19534755930030223</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.012403648295653519</span></span>
+<span class="line"><span style="color: #000000">  },</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;Jetblue&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">4842</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.1916563403552251</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.008712429350576395</span></span>
+<span class="line"><span style="color: #000000">  },</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;USAir&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">37683</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.19069606984581908</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.007752158841170365</span></span>
+<span class="line"><span style="color: #000000">  },</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;ATA&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">3033</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.18991097922848665</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.006967068223837941</span></span>
+<span class="line"><span style="color: #000000">  },</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;American&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">34577</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.18298290771321976</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.00003899670857104853</span></span>
+<span class="line"><span style="color: #000000">  },</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;airline&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;America West&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;flight_count&quot;</span><span style="color: #000000">: </span><span style="color: #098658">9750</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;pct_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.17907692307692308</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;vs_average&quot;</span><span style="color: #000000">: </span><span style="color: #098658">-0.0038669879277256347</span></span>
+<span class="line"><span style="color: #000000">  }</span></span>
+<span class="line"><span style="color: #000000">]</span></span></pre></pre>
+      </div>
+    </div>
+    <div class="result-middle" data-result-kind="sql" >
+      <div class="result-inner">
+        <pre><pre class="language-sql" style="background-color: #FBFBFB"><span class="line"><span style="color: #0000FF">WITH</span><span style="color: #000000"> __stage0 </span><span style="color: #0000FF">AS</span><span style="color: #000000"> (</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #0000FF">SELECT</span></span>
+<span class="line"><span style="color: #000000">    group_set,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span></span>
+<span class="line"><span style="color: #000000">      carriers_0.</span><span style="color: #A31515">&quot;nickname&quot;</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #0000FF">END</span><span style="color: #000000"> </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;airline__1&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #098658">1</span><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #0000FF">END</span><span style="color: #000000"> </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;flight_count__1&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    ((</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #0000FF">END</span><span style="color: #000000">))*</span><span style="color: #098658">1</span><span style="color: #000000">.</span><span style="color: #098658">0</span><span style="color: #000000">/(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #098658">1</span><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #0000FF">END</span><span style="color: #000000">) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;pct_late__1&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    (((</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #0000FF">END</span><span style="color: #000000">))*</span><span style="color: #098658">1</span><span style="color: #000000">.</span><span style="color: #098658">0</span><span style="color: #000000">/(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #098658">1</span><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #0000FF">END</span><span style="color: #000000">))-</span><span style="color: #795E26">MAX</span><span style="color: #000000">((((</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">0</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #0000FF">END</span><span style="color: #000000">))*</span><span style="color: #098658">1</span><span style="color: #000000">.</span><span style="color: #098658">0</span><span style="color: #000000">/(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">0</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #098658">1</span><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #0000FF">END</span><span style="color: #000000">))) </span><span style="color: #0000FF">OVER</span><span style="color: #000000"> () </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;vs_average__1&quot;</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #0000FF">FROM</span><span style="color: #000000"> </span><span style="color: #A31515">&#39;data/flights.parquet&#39;</span><span style="color: #000000"> </span><span style="color: #0000FF">as</span><span style="color: #000000"> base</span></span>
+<span class="line"><span style="color: #000000">   </span><span style="color: #0000FF">LEFT JOIN</span><span style="color: #000000"> </span><span style="color: #A31515">&#39;data/carriers.parquet&#39;</span><span style="color: #000000"> </span><span style="color: #0000FF">AS</span><span style="color: #000000"> carriers_0</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0000FF">ON</span><span style="color: #000000"> carriers_0.</span><span style="color: #A31515">&quot;code&quot;</span><span style="color: #000000">=base.</span><span style="color: #A31515">&quot;carrier&quot;</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #0000FF">CROSS</span><span style="color: #000000"> </span><span style="color: #0000FF">JOIN</span><span style="color: #000000"> (</span><span style="color: #0000FF">SELECT</span><span style="color: #000000"> UNNEST(GENERATE_SERIES(</span><span style="color: #098658">0</span><span style="color: #000000">,</span><span style="color: #098658">1</span><span style="color: #000000">,</span><span style="color: #098658">1</span><span style="color: #000000">)) </span><span style="color: #0000FF">as</span><span style="color: #000000"> group_set  ) </span><span style="color: #0000FF">as</span><span style="color: #000000"> group_set</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #0000FF">GROUP BY</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000">,</span><span style="color: #098658">2</span></span>
+<span class="line"><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #0000FF">SELECT</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #A31515">&quot;airline__1&quot;</span><span style="color: #000000"> </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;airline&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #795E26">MAX</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;flight_count__1&quot;</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;flight_count&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #795E26">MAX</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;pct_late__1&quot;</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;pct_late&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #795E26">MAX</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> group_set=</span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;vs_average__1&quot;</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;vs_average&quot;</span></span>
+<span class="line"><span style="color: #0000FF">FROM</span><span style="color: #000000"> __stage0</span></span>
+<span class="line"><span style="color: #0000FF">WHERE</span><span style="color: #000000"> group_set </span><span style="color: #0000FF">NOT</span><span style="color: #000000"> </span><span style="color: #0000FF">IN</span><span style="color: #000000"> (</span><span style="color: #098658">0</span><span style="color: #000000">)</span></span>
+<span class="line"><span style="color: #0000FF">GROUP BY</span><span style="color: #000000"> </span><span style="color: #098658">1</span></span>
+<span class="line"><span style="color: #0000FF">ORDER BY</span><span style="color: #000000"> </span><span style="color: #098658">3</span><span style="color: #000000"> </span><span style="color: #0000FF">desc</span><span style="color: #000000"> NULLS </span><span style="color: #0000FF">LAST</span></span>
+<span class="line"></span></pre></pre>
+      </div>
+    </div>
+  </div></div><p>Look at what one extra line (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">vs_average</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #001080">pct_late</span><span style="color: #000000"> - </span><span style="color: #795E26">all</span><span style="color: #000000">(</span><span style="color: #001080">pct_late</span><span style="color: #000000">)</span></span></code>) gives your dashboard: every bar now carries its <strong>rate</strong>, its <strong>gap vs. the overall benchmark</strong>, and its <strong>sample size</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">flight_count</span></span></code>).</p>
+
+      <h3>
+        <a id="4-example-evaluating-two-decision-rules-in-malloy" class="header-link anchor" href="#4-example-evaluating-two-decision-rules-in-malloy">
+          4. Example: Evaluating two decision rules in Malloy
+        </a>
+      </h3>
+    <p>Suppose an operations manager wants to trigger a <strong>"likely late arrival" alert</strong> at departure so connecting passengers can be rebooked early. Consider two simple prescriptive/predictive rules:</p>
+<ul>
+<li><p><strong>Rule A (sensitive):</strong> Flag any flight departing <strong>10+ minutes late</strong>.</p>
+</li>
+<li><p><strong>Rule B (strict):</strong> Flag any flight departing <strong>25+ minutes late</strong>.</p>
+</li></ul>
+<p>Which rule is better? That depends on <strong>precision</strong> (of the flights we flag, how many actually arrive 15+ minutes late?) vs. <strong>recall</strong> (of all flights that arrive 15+ minutes late, how many did we catch?)—plus <strong>alert volume</strong> (how many flights gate agents have to handle). We can compute all of those metrics cleanly in Malloy:</p>
+<div class="code-wrapper" id="4-example-evaluating-two-decision-rules-in-malloy-query-1"><a href="https://github.dev/mrtimo/malloy-textbook-notebooks/blob/main/24_dashboard_design.malloynb#C5" target="_blank" class="open_notebook"><img src="/malloy-textbook/img/open_notebook.svg" alt="document"/></a><pre class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #AF00DB">run</span><span style="color: #000000">: </span><span style="color: #001080">flights</span><span style="color: #000000"> -&gt; {</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #AF00DB">where</span><span style="color: #000000">: not </span><span style="color: #001080">is_cancelled</span></span>
+<span class="line"><span style="color: #000000">  </span><span style="color: #AF00DB">aggregate</span><span style="color: #000000">:</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">total_flights</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #001080">flight_count</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">actual_late</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #001080">late_flight_count</span></span>
+<span class="line"></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #008000">-- Rule A: depart 10+ min late</span></span>
+<span class="line"><span style="color: #000000">    # </span><span style="color: #001080">percent</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">rule_a_flag_rate</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #795E26">count</span><span style="color: #000000">() { </span><span style="color: #AF00DB">where</span><span style="color: #000000">: </span><span style="color: #001080">dep_delay</span><span style="color: #000000"> &gt;= </span><span style="color: #098658">10</span><span style="color: #000000"> } / </span><span style="color: #795E26">count</span><span style="color: #000000">()</span></span>
+<span class="line"><span style="color: #000000">    # </span><span style="color: #001080">percent</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">rule_a_precision</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #795E26">count</span><span style="color: #000000">() { </span><span style="color: #AF00DB">where</span><span style="color: #000000">: </span><span style="color: #001080">dep_delay</span><span style="color: #000000"> &gt;= </span><span style="color: #098658">10</span><span style="color: #000000"> and </span><span style="color: #001080">is_late</span><span style="color: #000000"> } / </span><span style="color: #795E26">count</span><span style="color: #000000">() { </span><span style="color: #AF00DB">where</span><span style="color: #000000">: </span><span style="color: #001080">dep_delay</span><span style="color: #000000"> &gt;= </span><span style="color: #098658">10</span><span style="color: #000000"> }</span></span>
+<span class="line"><span style="color: #000000">    # </span><span style="color: #001080">percent</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">rule_a_recall</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #795E26">count</span><span style="color: #000000">() { </span><span style="color: #AF00DB">where</span><span style="color: #000000">: </span><span style="color: #001080">dep_delay</span><span style="color: #000000"> &gt;= </span><span style="color: #098658">10</span><span style="color: #000000"> and </span><span style="color: #001080">is_late</span><span style="color: #000000"> } / </span><span style="color: #001080">late_flight_count</span></span>
+<span class="line"></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #008000">-- Rule B: depart 25+ min late</span></span>
+<span class="line"><span style="color: #000000">    # </span><span style="color: #001080">percent</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">rule_b_flag_rate</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #795E26">count</span><span style="color: #000000">() { </span><span style="color: #AF00DB">where</span><span style="color: #000000">: </span><span style="color: #001080">dep_delay</span><span style="color: #000000"> &gt;= </span><span style="color: #098658">25</span><span style="color: #000000"> } / </span><span style="color: #795E26">count</span><span style="color: #000000">()</span></span>
+<span class="line"><span style="color: #000000">    # </span><span style="color: #001080">percent</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">rule_b_precision</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #795E26">count</span><span style="color: #000000">() { </span><span style="color: #AF00DB">where</span><span style="color: #000000">: </span><span style="color: #001080">dep_delay</span><span style="color: #000000"> &gt;= </span><span style="color: #098658">25</span><span style="color: #000000"> and </span><span style="color: #001080">is_late</span><span style="color: #000000"> } / </span><span style="color: #795E26">count</span><span style="color: #000000">() { </span><span style="color: #AF00DB">where</span><span style="color: #000000">: </span><span style="color: #001080">dep_delay</span><span style="color: #000000"> &gt;= </span><span style="color: #098658">25</span><span style="color: #000000"> }</span></span>
+<span class="line"><span style="color: #000000">    # </span><span style="color: #001080">percent</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #001080">rule_b_recall</span><span style="color: #000000"> </span><span style="color: #AF00DB">is</span><span style="color: #000000"> </span><span style="color: #795E26">count</span><span style="color: #000000">() { </span><span style="color: #AF00DB">where</span><span style="color: #000000">: </span><span style="color: #001080">dep_delay</span><span style="color: #000000"> &gt;= </span><span style="color: #098658">25</span><span style="color: #000000"> and </span><span style="color: #001080">is_late</span><span style="color: #000000"> } / </span><span style="color: #001080">late_flight_count</span></span>
+<span class="line"><span style="color: #000000">}</span></span></pre><div class="result-outer medium">
+    <div class="result-controls-bar">
+      <span class="result-label">QUERY RESULTS</span>
+      <div class="result-controls"><a class="result-link" href="#4-example-evaluating-two-decision-rules-in-malloy-query-1" title="Link to this query (copies the link)">🔗 Link</a>
+        <button class="result-control" selected data-result-kind="html">HTML</button>
+        <button class="result-control"  data-result-kind="json">JSON</button>
+        <button class="result-control"  data-result-kind="sql">SQL</button>
+      </div>
+    </div>
+    <div class="result-middle" data-result-kind="html" selected>
+      <div class="result-inner" id="1ad5f11c-67ca-49ed-bd08-e8288487fb71">
+        <script>(()=>{var e=document.getElementById("1ad5f11c-67ca-49ed-bd08-e8288487fb71"),a=(new window.index.MalloyRenderer).createViz();a.setResult({schema:{fields:[{kind:"dimension",name:"total_flights",type:{kind:"number_type",subtype:"integer"},annotations:[{value:'#(malloy) reference_id = "260e23d0-466a-4db9-8500-92574bb8ee0e" calculation drill_expression { kind = field_reference name = flight_count }\n'}]},{kind:"dimension",name:"actual_late",type:{kind:"number_type",subtype:"integer"},annotations:[{value:'#(malloy) reference_id = "d28177d0-4f9c-41da-9eac-6419357a3d11" calculation drill_expression { kind = field_reference name = late_flight_count }\n'}]},{kind:"dimension",name:"rule_a_flag_rate",type:{kind:"number_type",subtype:"decimal"},annotations:[{value:"# percent\n"},{value:'#(malloy) reference_id = "d35a0ebd-9f41-45da-bc1c-6b8764d9ec03" calculation\n'}]},{kind:"dimension",name:"rule_a_precision",type:{kind:"number_type",subtype:"decimal"},annotations:[{value:"# percent\n"},{value:'#(malloy) reference_id = "e4403825-80b1-48a8-95f5-ce341766ae0a" calculation\n'}]},{kind:"dimension",name:"rule_a_recall",type:{kind:"number_type",subtype:"decimal"},annotations:[{value:"# percent\n"},{value:'#(malloy) reference_id = "653ee156-4b51-4798-bf0d-d8c83f433530" calculation\n'}]},{kind:"dimension",name:"rule_b_flag_rate",type:{kind:"number_type",subtype:"decimal"},annotations:[{value:"# percent\n"},{value:'#(malloy) reference_id = "3f01cdd1-88af-42ae-9ea9-b883b7e2855e" calculation\n'}]},{kind:"dimension",name:"rule_b_precision",type:{kind:"number_type",subtype:"decimal"},annotations:[{value:"# percent\n"},{value:'#(malloy) reference_id = "3faff312-09c6-4260-bc60-5495c5e4fc00" calculation\n'}]},{kind:"dimension",name:"rule_b_recall",type:{kind:"number_type",subtype:"decimal"},annotations:[{value:"# percent\n"},{value:'#(malloy) reference_id = "31bfa23d-7629-42e4-937f-3230815e8122" calculation\n'}]}]},data:{kind:"array_cell",array_value:[{kind:"record_cell",record_value:[{kind:"number_cell",number_value:342536,subtype:"integer"},{kind:"number_cell",number_value:63084,subtype:"integer"},{kind:"number_cell",number_value:.21294404091832683,subtype:"decimal"},{kind:"number_cell",number_value:.6659903209443249,subtype:"decimal"},{kind:"number_cell",number_value:.7700526282417095,subtype:"decimal"},{kind:"number_cell",number_value:.11435586332531471,subtype:"decimal"},{kind:"number_cell",number_value:.9355390467437645,subtype:"decimal"},{kind:"number_cell",number_value:.5809079956882887,subtype:"decimal"}]}]},connection_name:"duckdb",annotations:[{value:"#(docs) size=medium limit=10\n"},{value:'#(malloy) drill_filters = [{ code = "not is_cancelled" }] drillable ordered_by = [{ total_flights = desc }]\n'},{value:"#(malloy) source.name = flights\n"},{value:"#(malloy) query_name = __stage0\n"}],sql:'SELECT \n   (COUNT(1)) as "total_flights",\n   ((COUNT(CASE WHEN (base."arr_delay">15) THEN 1 END))) as "actual_late",\n   (COUNT(CASE WHEN base."dep_delay">=10 THEN 1 END))*1.0/COUNT(1) as "rule_a_flag_rate",\n   (COUNT(CASE WHEN (base."dep_delay">=10) and (base."arr_delay">15) THEN 1 END))*1.0/(COUNT(CASE WHEN base."dep_delay">=10 THEN 1 END)) as "rule_a_precision",\n   (COUNT(CASE WHEN (base."dep_delay">=10) and (base."arr_delay">15) THEN 1 END))*1.0/((COUNT(CASE WHEN (base."arr_delay">15) THEN 1 END))) as "rule_a_recall",\n   (COUNT(CASE WHEN base."dep_delay">=25 THEN 1 END))*1.0/COUNT(1) as "rule_b_flag_rate",\n   (COUNT(CASE WHEN (base."dep_delay">=25) and (base."arr_delay">15) THEN 1 END))*1.0/(COUNT(CASE WHEN base."dep_delay">=25 THEN 1 END)) as "rule_b_precision",\n   (COUNT(CASE WHEN (base."dep_delay">=25) and (base."arr_delay">15) THEN 1 END))*1.0/((COUNT(CASE WHEN (base."arr_delay">15) THEN 1 END))) as "rule_b_recall"\nFROM \'data/flights.parquet\' as base\nWHERE COALESCE(NOT (base."cancelled"=\'Y\'),TRUE)\n'}),a.render(e)})();</script>
+      </div>
+    </div>
+    <div class="result-middle" data-result-kind="json" >
+      <div class="result-inner">
+        <pre><pre class="language-json" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">[</span></span>
+<span class="line"><span style="color: #000000">  {</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;total_flights&quot;</span><span style="color: #000000">: </span><span style="color: #098658">342536</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;actual_late&quot;</span><span style="color: #000000">: </span><span style="color: #098658">63084</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;rule_a_flag_rate&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.21294404091832683</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;rule_a_precision&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.6659903209443249</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;rule_a_recall&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.7700526282417095</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;rule_b_flag_rate&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.11435586332531471</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;rule_b_precision&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.9355390467437645</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;rule_b_recall&quot;</span><span style="color: #000000">: </span><span style="color: #098658">0.5809079956882887</span></span>
+<span class="line"><span style="color: #000000">  }</span></span>
+<span class="line"><span style="color: #000000">]</span></span></pre></pre>
+      </div>
+    </div>
+    <div class="result-middle" data-result-kind="sql" >
+      <div class="result-inner">
+        <pre><pre class="language-sql" style="background-color: #FBFBFB"><span class="line"><span style="color: #0000FF">SELECT</span><span style="color: #000000"> </span></span>
+<span class="line"><span style="color: #000000">   (</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #098658">1</span><span style="color: #000000">)) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;total_flights&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">   ((</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">))) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;actual_late&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">   (</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> base.</span><span style="color: #A31515">&quot;dep_delay&quot;</span><span style="color: #000000">&gt;=</span><span style="color: #098658">10</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">))*</span><span style="color: #098658">1</span><span style="color: #000000">.</span><span style="color: #098658">0</span><span style="color: #000000">/</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #098658">1</span><span style="color: #000000">) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;rule_a_flag_rate&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">   (</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;dep_delay&quot;</span><span style="color: #000000">&gt;=</span><span style="color: #098658">10</span><span style="color: #000000">) </span><span style="color: #0000FF">and</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">))*</span><span style="color: #098658">1</span><span style="color: #000000">.</span><span style="color: #098658">0</span><span style="color: #000000">/(</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> base.</span><span style="color: #A31515">&quot;dep_delay&quot;</span><span style="color: #000000">&gt;=</span><span style="color: #098658">10</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">)) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;rule_a_precision&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">   (</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;dep_delay&quot;</span><span style="color: #000000">&gt;=</span><span style="color: #098658">10</span><span style="color: #000000">) </span><span style="color: #0000FF">and</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">))*</span><span style="color: #098658">1</span><span style="color: #000000">.</span><span style="color: #098658">0</span><span style="color: #000000">/((</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">))) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;rule_a_recall&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">   (</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> base.</span><span style="color: #A31515">&quot;dep_delay&quot;</span><span style="color: #000000">&gt;=</span><span style="color: #098658">25</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">))*</span><span style="color: #098658">1</span><span style="color: #000000">.</span><span style="color: #098658">0</span><span style="color: #000000">/</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #098658">1</span><span style="color: #000000">) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;rule_b_flag_rate&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">   (</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;dep_delay&quot;</span><span style="color: #000000">&gt;=</span><span style="color: #098658">25</span><span style="color: #000000">) </span><span style="color: #0000FF">and</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">))*</span><span style="color: #098658">1</span><span style="color: #000000">.</span><span style="color: #098658">0</span><span style="color: #000000">/(</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> base.</span><span style="color: #A31515">&quot;dep_delay&quot;</span><span style="color: #000000">&gt;=</span><span style="color: #098658">25</span><span style="color: #000000"> </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">)) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;rule_b_precision&quot;</span><span style="color: #000000">,</span></span>
+<span class="line"><span style="color: #000000">   (</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;dep_delay&quot;</span><span style="color: #000000">&gt;=</span><span style="color: #098658">25</span><span style="color: #000000">) </span><span style="color: #0000FF">and</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">))*</span><span style="color: #098658">1</span><span style="color: #000000">.</span><span style="color: #098658">0</span><span style="color: #000000">/((</span><span style="color: #795E26">COUNT</span><span style="color: #000000">(</span><span style="color: #0000FF">CASE</span><span style="color: #000000"> </span><span style="color: #0000FF">WHEN</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;arr_delay&quot;</span><span style="color: #000000">&gt;</span><span style="color: #098658">15</span><span style="color: #000000">) </span><span style="color: #0000FF">THEN</span><span style="color: #000000"> </span><span style="color: #098658">1</span><span style="color: #000000"> </span><span style="color: #0000FF">END</span><span style="color: #000000">))) </span><span style="color: #0000FF">as</span><span style="color: #000000"> </span><span style="color: #A31515">&quot;rule_b_recall&quot;</span></span>
+<span class="line"><span style="color: #0000FF">FROM</span><span style="color: #000000"> </span><span style="color: #A31515">&#39;data/flights.parquet&#39;</span><span style="color: #000000"> </span><span style="color: #0000FF">as</span><span style="color: #000000"> base</span></span>
+<span class="line"><span style="color: #0000FF">WHERE</span><span style="color: #000000"> </span><span style="color: #795E26">COALESCE</span><span style="color: #000000">(</span><span style="color: #0000FF">NOT</span><span style="color: #000000"> (base.</span><span style="color: #A31515">&quot;cancelled&quot;</span><span style="color: #000000">=</span><span style="color: #A31515">&#39;Y&#39;</span><span style="color: #000000">),TRUE)</span></span>
+<span class="line"></span></pre></pre>
+      </div>
+    </div>
+  </div></div><p>Notice the business trade-off that immediately jumps out:</p>
+<ul>
+<li><p><strong>Rule A (10+ min)</strong> catches a huge share of late arrivals (<strong>high recall</strong>), at the cost of more false alarms (<strong>lower precision</strong>) and higher alert volume.</p>
+</li>
+<li><p><strong>Rule B (25+ min)</strong> is almost always right when it fires (<strong>very high precision</strong>), but misses a large chunk of late arrivals (<strong>lower recall</strong>).</p>
+</li></ul>
+<p>Put those measures in your semantic model, wire a <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">given</span></span></code> threshold or segment filter (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">distance_band</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">carrier</span></span></code>) into your dashboard, and suddenly your dashboard isn't just reporting history—it's <strong>evaluating competing models to drive a business decision</strong>.</p>
+<hr/>
+
+      <h2>
+        <a id="step-5-verify-test-with-humans-and-fix-the-6-ai-traps" class="header-link anchor" href="#step-5-verify-test-with-humans-and-fix-the-6-ai-traps">
+          Step 5 · VERIFY: Test with humans and fix the 6 AI traps
+        </a>
+      </h2>
+    <p>Before you publish, run two fast checks:</p>
+<ol>
+<li><p><strong>The 5-Second Test:</strong> Show your dashboard to someone for five seconds, then hide it. Ask: <em>"What is this dashboard about, and what stood out?"</em> If they can't answer, your title, hierarchy, or color focus needs work.</p>
+</li>
+<li><p><strong>The Decision Task Test:</strong> Hand them a real question (<em>"Which model would you choose for short-haul flights, and why?"</em>) and watch <strong>without helping</strong>. Every hesitation or misclick tells you what to simplify.</p>
+</li></ol>
+
+      <h3>
+        <a id="the-6-classic-ai-dashboard-traps-and-how-to-prompt-your-ai-to-fix-them-" class="header-link anchor" href="#the-6-classic-ai-dashboard-traps-and-how-to-prompt-your-ai-to-fix-them-">
+          The 6 classic "AI dashboard traps" (and how to prompt your AI to fix them)
+        </a>
+      </h3>
+    <table>
+<thead>
+<tr>
+<th>Trap the AI often generates</th>
+
+<th>Why it hurts</th>
+
+<th>Prompt to fix it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Rainbow bars</strong></td>
+
+<td>Random colors distract from the real comparison</td>
+
+<td><em>"Make all bars neutral slate gray, and highlight only the top/selected bar in one accent color."</em></td>
+</tr>
+
+<tr>
+<td><strong>2. Naked KPI cards</strong></td>
+
+<td>A big number with no benchmark or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">n</span></span></code> can't be judged</td>
+
+<td><em>"On every KPI card, add a subtitle showing the delta vs. baseline and the sample size <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">n</span></span></code>."</em></td>
+</tr>
+
+<tr>
+<td><strong>3. Useless tooltips</strong></td>
+
+<td>Repeating the axis label wastes hover space</td>
+
+<td><em>"Compute <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">vs_average</span></span></code> and row count in Malloy and display both in the tooltip with clear formatting."</em></td>
+</tr>
+
+<tr>
+<td><strong>4. Unsorted categories</strong></td>
+
+<td>Alphabetical bars force the eye to hunt for highs and lows</td>
+
+<td><em>"Sort bars descending by the metric, except when the axis has a natural order (like time or distance bands)."</em></td>
+</tr>
+
+<tr>
+<td><strong>5. Filter overload</strong></td>
+
+<td>8 dropdowns overwhelm users and hide the main view</td>
+
+<td><em>"Keep only the 3 filters that matter for this decision; remove the rest and set sensible defaults."</em></td>
+</tr>
+
+<tr>
+<td><strong>6. Label-only titles</strong></td>
+
+<td><em>"Metric by Category"</em> makes the user do all the work</td>
+
+<td><em>"Rewrite chart titles as short takeaway headlines, and add a 1-line subtitle naming the unit and scope."</em></td>
+</tr>
+</tbody></table>
+<div class="callout callout-challenge">
+<p>🎯 <strong>Challenge.</strong> Open your current dashboard in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000"> </span><span style="color: #001080">dashboard</span><span style="color: #000000"> </span><span style="color: #001080">dev</span></span></code> and audit it against all six traps above. Pick the <strong>two</strong> biggest weaknesses, prompt your AI assistant to fix them, and compare before and after.</p>
+</div>
+<hr/>
+
+      <h2>
+        <a id="quick-checklist-before-you-ship" class="header-link anchor" href="#quick-checklist-before-you-ship">
+          Quick checklist before you ship
+        </a>
+      </h2>
+    <ul>
+<li class="task"><input 
+          disabled="" type="checkbox"
+          /><p><strong>Decision:</strong> One clear sentence states who uses this dashboard and what decision it informs.</p>
+</li>
+<li class="task"><input 
+          disabled="" type="checkbox"
+          /><p><strong>Hierarchy:</strong> KPIs with benchmarks at top → 1–2 primary charts in middle → detail table/tooltips below.</p>
+</li>
+<li class="task"><input 
+          disabled="" type="checkbox"
+          /><p><strong>Chart & layer:</strong> Every chart type matches the data relationship; Vega-Lite, Plotly, or React is chosen on purpose.</p>
+</li>
+<li class="task"><input 
+          disabled="" type="checkbox"
+          /><p><strong>Clarity:</strong> Action titles, restrained color (gray + 1 accent), sorted bars, zero-based bar axes, and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">n</span></span></code> shown on rates.</p>
+</li>
+<li class="task"><input 
+          disabled="" type="checkbox"
+          /><p><strong>Verification:</strong> Passed the 5-second test and a live decision task with at least one real person.</p>
+</li></ul>
+</div></div>
+        </div>
+        <script src="/malloy-textbook/js/view_toggles.js"></script>
+        <script src="/malloy-textbook/js/jump_to_hash.js"></script>
+      </div>
+    </div>
+  </body>
+</html>

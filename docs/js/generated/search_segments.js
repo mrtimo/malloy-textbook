@@ -12550,6 +12550,368 @@ window.SEARCH_SEGMENTS = [
   },
   {
     "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "With <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">malloyyo</span></span></code> and an AI assistant, you can build a working dashboard in minutes. That's the new problem: <strong>AI makes it just as easy to build a cluttered, confusing dashboard as a clear one.</strong>"
+      },
+      {
+        "type": "p",
+        "text": "When you ask an AI to <em>\"make a dashboard from my model\"</em>, it usually gives you a wall of rainbow bar charts, giant numbers with no context, tooltips that repeat the axis label, and eight filter menus nobody asked for. You are the designer and the analyst. Good dashboard design is what lets you <strong>direct the AI with precision</strong> and <strong>critique what it builds</strong>."
+      },
+      {
+        "type": "p",
+        "text": "This chapter gives you a brief, five-step framework you can apply to any dataset:"
+      },
+      {
+        "type": "p",
+        "text": "<strong>DECIDE</strong> the audience and action → <strong>STACK</strong> the visual hierarchy → <strong>MATCH</strong> chart & layer to the question → <strong>CLARIFY</strong> signal over noise → <strong>VERIFY</strong> with real users"
+      },
+      {
+        "type": "p",
+        "text": "📄 <strong>Slides.</strong> Accompanying class slides are at <a href=\"https://making-data-sing.pages.dev/dashboard-design\">making-data-sing.pages.dev/dashboard-design</a>."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 1 · DECIDE: Start with the decision, not the data"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "A dashboard is not a museum of every column in your dataset. It exists so <strong>one specific person</strong> can make <strong>one specific decision</strong>."
+      },
+      {
+        "type": "p",
+        "text": "Before you write a prompt or pick a chart, finish this one sentence:"
+      },
+      {
+        "type": "p",
+        "text": "<em>\"This dashboard helps <strong>[who]</strong> decide <strong>[what]</strong> by comparing <strong>[which metrics]</strong>.\"</em>"
+      },
+      {
+        "type": "p",
+        "text": "Compare two starting points:"
+      },
+      {
+        "type": "p",
+        "text": "<strong>The cutting rule:</strong> Every tile, chart, and filter on your dashboard must earn its place by serving that sentence. If a chart is merely \"interesting\" and doesn't help the user decide, cut it."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 1 · DECIDE: Start with the decision, not the data",
+      "Two meanings of \"model\""
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "When you design an analytical dashboard, keep two kinds of models distinct:"
+      },
+      {
+        "type": "p",
+        "text": "A great decision dashboard doesn't just show <em>what happened</em>—it helps the user compare <strong>Model A vs. Model B</strong> (or a <strong>proposed policy vs. the status quo</strong>) using the right performance metrics, and see <em>where</em> each one succeeds or fails."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 2 · STACK: Build a three-tier visual hierarchy"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "People scan a dashboard like a newspaper: <strong>top to bottom, left to right</strong>. Put the headline at the top and the details underneath—an inverted pyramid (Ben Shneiderman's classic <em>\"overview first, zoom and filter, then details on demand\"</em>)."
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-txt\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">┌─────────────────────────────────────────────────────────────┐</span></span>\n<span class=\"line\"><span style=\"color: #000000\">│  HEADER: Action title · 1-sentence subtitle · 2–4 filters   │</span></span>\n<span class=\"line\"><span style=\"color: #000000\">├───────────────┬───────────────┬───────────────┬─────────────┤</span></span>\n<span class=\"line\"><span style=\"color: #000000\">│  KPI 1        │  KPI 2        │  KPI 3        │  KPI 4      │  ← TIER 1: Headline</span></span>\n<span class=\"line\"><span style=\"color: #000000\">│  22.4%        │  -3.1 pts     │  78.5%        │  124,800    │    (number + benchmark)</span></span>\n<span class=\"line\"><span style=\"color: #000000\">│  vs 25.5% avg │  Model B win  │  Precision    │  n flights  │</span></span>\n<span class=\"line\"><span style=\"color: #000000\">├───────────────┴───────────────┴───────────────┴─────────────┤</span></span>\n<span class=\"line\"><span style=\"color: #000000\">│  PRIMARY VISUAL(S): 1–2 charts explaining WHY               │  ← TIER 2: Comparison</span></span>\n<span class=\"line\"><span style=\"color: #000000\">│  (e.g., Model A vs. B by segment, trend over time, error)   │    &amp; pattern</span></span>\n<span class=\"line\"><span style=\"color: #000000\">├─────────────────────────────────────────────────────────────┤</span></span>\n<span class=\"line\"><span style=\"color: #000000\">│  DETAIL ON DEMAND: Ranked table + rich hover tooltips       │  ← TIER 3: Diagnostics</span></span>\n<span class=\"line\"><span style=\"color: #000000\">└─────────────────────────────────────────────────────────────┘</span></span></pre>"
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 2 · STACK: Build a three-tier visual hierarchy",
+      "Rules of thumb for layout"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "<strong>Aim for 3–5 views per screen.</strong> More than five charts on one screen turns into visual noise. If you need more, use a second tab or dashboard page."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Leave white space.</strong> Breathing room between cards makes the layout feel calm and scannable."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Keep controls (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">givens</span></span></code>) to 2–4 filters.</strong> Pick the filters a decision-maker actually uses (time range, region, category, or a decision threshold). Give every filter a sensible default so the dashboard tells a story on first load."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Never show a naked KPI.</strong> A big number like <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #098658\">19.8</span><span style=\"color: #000000\">%</span></span></code> means nothing by itself. Pair it with a <strong>comparison</strong> (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">+</span><span style=\"color: #098658\">3.2</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">pts</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">vs</span><span style=\"color: #000000\">. </span><span style=\"color: #001080\">baseline</span></span></code>, <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">Model</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">B</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">beats</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">Model</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">A</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">by</span><span style=\"color: #000000\"> </span><span style=\"color: #098658\">14%</span></span></code>) and, when it's a rate, the <strong>sample size</strong> (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">n</span><span style=\"color: #000000\"> = </span><span style=\"color: #098658\">42</span><span style=\"color: #000000\">,</span><span style=\"color: #098658\">100</span></span></code>)."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 3 · MATCH: Pick the right chart and the right framework"
+    ],
+    "paragraphs": [],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 3 · MATCH: Pick the right chart and the right framework",
+      "3a. Match the chart to the question"
+    ],
+    "paragraphs": [],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 3 · MATCH: Pick the right chart and the right framework",
+      "3b. Match the visualization layer in <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">malloyyo</span></span></code>"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Because <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">malloyyo</span></span></code> lets your <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">.</span><span style=\"color: #001080\">jsx</span></span></code> dashboard call <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">useQuery</span></span></code> or <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #000000\">&lt;</span><span style=\"color: #001080\">VegaChart</span><span style=\"color: #000000\">&gt;</span></span></code>, you can tell your AI assistant <strong>which framework</strong> to use for each job:"
+      },
+      {
+        "type": "p",
+        "text": "💡 <strong>Mix layers on purpose.</strong> Many of the best <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">malloyyo</span></span></code> dashboards use <strong>React</strong> for the KPI header and decision summary, and <strong>Vega-Lite</strong> or <strong>Plotly</strong> for the primary diagnostic charts."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 4 · CLARIFY: Maximize signal, cut decoration"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Edward Tufte called it the <strong>data-ink ratio</strong>: remove every pixel that doesn't carry information."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 4 · CLARIFY: Maximize signal, cut decoration",
+      "1. Write action titles, not label titles"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "❌ <em>\"Late Flights by Airline\"</em> (tells the reader what the axes already say)"
+      },
+      {
+        "type": "p",
+        "text": "✅ <em>\"Southwest and Alaska beat the network average; regional carriers lag by 4–7 points\"</em> (states the takeaway)"
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 4 · CLARIFY: Maximize signal, cut decoration",
+      "2. Use color with meaning"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "<strong>Never rainbow-color</strong> a bar chart where every bar is a different random color. Color should encode data, not decorate it."
+      },
+      {
+        "type": "p",
+        "text": "Put <strong>context and baselines in neutral gray</strong>."
+      },
+      {
+        "type": "p",
+        "text": "Use <strong>one accent color</strong> to spotlight the focus item or winning model."
+      },
+      {
+        "type": "p",
+        "text": "Reserve <strong>semantic colors</strong> (like blue vs. orange, or green vs. red—prefer colorblind-safe pairs) strictly for good/bad or Model A vs. Model B."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 4 · CLARIFY: Maximize signal, cut decoration",
+      "3. Put the extra context in Malloy—then show it in tooltips"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "A tooltip that repeats the axis (<em>\"Carrier: WN · 18.2%\"</em>) wastes the interaction. Ask: <strong>when someone hovers on a bar or point, what do they want to know next?</strong>"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Business impact:</strong> count of affected customers, dollars, or false alarms"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Comparison:</strong> how far above or below the benchmark (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">vs_average</span></span></code>)"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Volume / trust:</strong> the sample size <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">n</span></span></code> behind a rate (so nobody trusts a 100% rate built on 4 rows)"
+      },
+      {
+        "type": "p",
+        "text": "Compute those columns <strong>in Malloy</strong> so Vega-Lite, Plotly, and React all display the exact same numbers:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #AF00DB\">import</span><span style=\"color: #000000\"> </span><span style=\"color: #A31515\">&quot;flights.malloy&quot;</span></span></pre>"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #AF00DB\">run</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">flights</span><span style=\"color: #000000\"> -&gt; {</span></span>\n<span class=\"line\"><span style=\"color: #000000\">  </span><span style=\"color: #AF00DB\">group_by</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">airline</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">carriers</span><span style=\"color: #000000\">.</span><span style=\"color: #001080\">nickname</span></span>\n<span class=\"line\"><span style=\"color: #000000\">  </span><span style=\"color: #AF00DB\">aggregate</span><span style=\"color: #000000\">:</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">flight_count</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">pct_late</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    # </span><span style=\"color: #001080\">percent</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">vs_average</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">pct_late</span><span style=\"color: #000000\"> - </span><span style=\"color: #795E26\">all</span><span style=\"color: #000000\">(</span><span style=\"color: #001080\">pct_late</span><span style=\"color: #000000\">)</span></span>\n<span class=\"line\"><span style=\"color: #000000\">  </span><span style=\"color: #AF00DB\">order_by</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">pct_late</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">desc</span></span>\n<span class=\"line\"><span style=\"color: #000000\">}</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "Look at what one extra line (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">vs_average</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">pct_late</span><span style=\"color: #000000\"> - </span><span style=\"color: #795E26\">all</span><span style=\"color: #000000\">(</span><span style=\"color: #001080\">pct_late</span><span style=\"color: #000000\">)</span></span></code>) gives your dashboard: every bar now carries its <strong>rate</strong>, its <strong>gap vs. the overall benchmark</strong>, and its <strong>sample size</strong> (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">flight_count</span></span></code>)."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 4 · CLARIFY: Maximize signal, cut decoration",
+      "4. Example: Evaluating two decision rules in Malloy"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Suppose an operations manager wants to trigger a <strong>\"likely late arrival\" alert</strong> at departure so connecting passengers can be rebooked early. Consider two simple prescriptive/predictive rules:"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Rule A (sensitive):</strong> Flag any flight departing <strong>10+ minutes late</strong>."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Rule B (strict):</strong> Flag any flight departing <strong>25+ minutes late</strong>."
+      },
+      {
+        "type": "p",
+        "text": "Which rule is better? That depends on <strong>precision</strong> (of the flights we flag, how many actually arrive 15+ minutes late?) vs. <strong>recall</strong> (of all flights that arrive 15+ minutes late, how many did we catch?)—plus <strong>alert volume</strong> (how many flights gate agents have to handle). We can compute all of those metrics cleanly in Malloy:"
+      },
+      {
+        "type": "code",
+        "text": "<pre class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #AF00DB\">run</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">flights</span><span style=\"color: #000000\"> -&gt; {</span></span>\n<span class=\"line\"><span style=\"color: #000000\">  </span><span style=\"color: #AF00DB\">where</span><span style=\"color: #000000\">: not </span><span style=\"color: #001080\">is_cancelled</span></span>\n<span class=\"line\"><span style=\"color: #000000\">  </span><span style=\"color: #AF00DB\">aggregate</span><span style=\"color: #000000\">:</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">total_flights</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">flight_count</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">actual_late</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">late_flight_count</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #008000\">-- Rule A: depart 10+ min late</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    # </span><span style=\"color: #001080\">percent</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">rule_a_flag_rate</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">() { </span><span style=\"color: #AF00DB\">where</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">dep_delay</span><span style=\"color: #000000\"> &gt;= </span><span style=\"color: #098658\">10</span><span style=\"color: #000000\"> } / </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">()</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    # </span><span style=\"color: #001080\">percent</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">rule_a_precision</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">() { </span><span style=\"color: #AF00DB\">where</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">dep_delay</span><span style=\"color: #000000\"> &gt;= </span><span style=\"color: #098658\">10</span><span style=\"color: #000000\"> and </span><span style=\"color: #001080\">is_late</span><span style=\"color: #000000\"> } / </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">() { </span><span style=\"color: #AF00DB\">where</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">dep_delay</span><span style=\"color: #000000\"> &gt;= </span><span style=\"color: #098658\">10</span><span style=\"color: #000000\"> }</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    # </span><span style=\"color: #001080\">percent</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">rule_a_recall</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">() { </span><span style=\"color: #AF00DB\">where</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">dep_delay</span><span style=\"color: #000000\"> &gt;= </span><span style=\"color: #098658\">10</span><span style=\"color: #000000\"> and </span><span style=\"color: #001080\">is_late</span><span style=\"color: #000000\"> } / </span><span style=\"color: #001080\">late_flight_count</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #008000\">-- Rule B: depart 25+ min late</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    # </span><span style=\"color: #001080\">percent</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">rule_b_flag_rate</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">() { </span><span style=\"color: #AF00DB\">where</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">dep_delay</span><span style=\"color: #000000\"> &gt;= </span><span style=\"color: #098658\">25</span><span style=\"color: #000000\"> } / </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">()</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    # </span><span style=\"color: #001080\">percent</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">rule_b_precision</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">() { </span><span style=\"color: #AF00DB\">where</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">dep_delay</span><span style=\"color: #000000\"> &gt;= </span><span style=\"color: #098658\">25</span><span style=\"color: #000000\"> and </span><span style=\"color: #001080\">is_late</span><span style=\"color: #000000\"> } / </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">() { </span><span style=\"color: #AF00DB\">where</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">dep_delay</span><span style=\"color: #000000\"> &gt;= </span><span style=\"color: #098658\">25</span><span style=\"color: #000000\"> }</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    # </span><span style=\"color: #001080\">percent</span></span>\n<span class=\"line\"><span style=\"color: #000000\">    </span><span style=\"color: #001080\">rule_b_recall</span><span style=\"color: #000000\"> </span><span style=\"color: #AF00DB\">is</span><span style=\"color: #000000\"> </span><span style=\"color: #795E26\">count</span><span style=\"color: #000000\">() { </span><span style=\"color: #AF00DB\">where</span><span style=\"color: #000000\">: </span><span style=\"color: #001080\">dep_delay</span><span style=\"color: #000000\"> &gt;= </span><span style=\"color: #098658\">25</span><span style=\"color: #000000\"> and </span><span style=\"color: #001080\">is_late</span><span style=\"color: #000000\"> } / </span><span style=\"color: #001080\">late_flight_count</span></span>\n<span class=\"line\"><span style=\"color: #000000\">}</span></span></pre>"
+      },
+      {
+        "type": "p",
+        "text": "Notice the business trade-off that immediately jumps out:"
+      },
+      {
+        "type": "p",
+        "text": "<strong>Rule A (10+ min)</strong> catches a huge share of late arrivals (<strong>high recall</strong>), at the cost of more false alarms (<strong>lower precision</strong>) and higher alert volume."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Rule B (25+ min)</strong> is almost always right when it fires (<strong>very high precision</strong>), but misses a large chunk of late arrivals (<strong>lower recall</strong>)."
+      },
+      {
+        "type": "p",
+        "text": "Put those measures in your semantic model, wire a <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">given</span></span></code> threshold or segment filter (<code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">distance_band</span></span></code>, <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">carrier</span></span></code>) into your dashboard, and suddenly your dashboard isn't just reporting history—it's <strong>evaluating competing models to drive a business decision</strong>."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 5 · VERIFY: Test with humans and fix the 6 AI traps"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "Before you publish, run two fast checks:"
+      },
+      {
+        "type": "p",
+        "text": "<strong>The 5-Second Test:</strong> Show your dashboard to someone for five seconds, then hide it. Ask: <em>\"What is this dashboard about, and what stood out?\"</em> If they can't answer, your title, hierarchy, or color focus needs work."
+      },
+      {
+        "type": "p",
+        "text": "<strong>The Decision Task Test:</strong> Hand them a real question (<em>\"Which model would you choose for short-haul flights, and why?\"</em>) and watch <strong>without helping</strong>. Every hesitation or misclick tells you what to simplify."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Step 5 · VERIFY: Test with humans and fix the 6 AI traps",
+      "The 6 classic \"AI dashboard traps\" (and how to prompt your AI to fix them)"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "🎯 <strong>Challenge.</strong> Open your current dashboard in <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">malloyyo</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">dashboard</span><span style=\"color: #000000\"> </span><span style=\"color: #001080\">dev</span></span></code> and audit it against all six traps above. Pick the <strong>two</strong> biggest weaknesses, prompt your AI assistant to fix them, and compare before and after."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
+      "Chapter 24: Designing Dashboards That Drive Decisions",
+      "Quick checklist before you ship"
+    ],
+    "paragraphs": [
+      {
+        "type": "p",
+        "text": "<strong>Decision:</strong> One clear sentence states who uses this dashboard and what decision it informs."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Hierarchy:</strong> KPIs with benchmarks at top → 1–2 primary charts in middle → detail table/tooltips below."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Chart & layer:</strong> Every chart type matches the data relationship; Vega-Lite, Plotly, or React is chosen on purpose."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Verification:</strong> Passed the 5-second test and a live decision task with at least one real person."
+      },
+      {
+        "type": "p",
+        "text": "<strong>Clarity:</strong> Action titles, restrained color (gray + 1 accent), sorted bars, zero-based bar axes, and <code class=\"language-malloy\" style=\"background-color: #FBFBFB\"><span class=\"line\"><span style=\"color: #001080\">n</span></span></code> shown on rates."
+      }
+    ],
+    "path": "/textbook/24_dashboard_design.malloynb"
+  },
+  {
+    "titles": [
       "Learning Malloy"
     ],
     "paragraphs": [
@@ -12812,6 +13174,10 @@ window.SEARCH_SEGMENTS = [
       },
       {
         "type": "p",
+        "text": "<a href=\"24_dashboard_design\">Designing Dashboards That Drive Decisions</a>: a five-step framework (Decide, Stack, Match, Clarify, Verify) for directing AI across Vega-Lite, Plotly and React, evaluating models, and avoiding classic AI dashboard traps"
+      },
+      {
+        "type": "p",
         "text": "<strong>Slides</strong>"
       },
       {
@@ -12821,6 +13187,10 @@ window.SEARCH_SEGMENTS = [
       {
         "type": "p",
         "text": "<a href=\"https://making-data-sing.pages.dev/dashboards2\">Model It, Publish It, Test It</a>: access modifiers and definitions the AI can't misread, publishing with the GitHub CLI, Vega-Lite vs. React vs. Plotly, and feedback from real users"
+      },
+      {
+        "type": "p",
+        "text": "<a href=\"https://making-data-sing.pages.dev/dashboard-design\">Designing Dashboards That Drive Decisions</a>: five-step dashboard design framework, semantic vs. analytical models, Vega-Lite vs. Plotly vs. React, and fixing the 6 AI dashboard traps"
       },
       {
         "type": "p",
