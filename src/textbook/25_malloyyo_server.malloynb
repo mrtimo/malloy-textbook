@@ -1,0 +1,462 @@
+>>>markdown
+# Chapter 25: Running Your Own Malloyyo Server on Google Cloud
+
+So far you have run `malloyyo` locally on your laptop and bundled static dashboards for GitHub Pages. That's great for sharing a fixed set of charts—but what if you want **your own live Malloyyo server** where:
+
+* teammates (and you) **sign in with Google**,
+* your semantic models and dashboards live on a shared web URL,
+* your `.parquet` data stays hosted elsewhere (Hugging Face, GitHub, or cloud storage) and DuckDB queries it over HTTPS, and
+* **Claude, Claude Code, or Antigravity** connects directly to your server over **MCP** (Model Context Protocol) with OAuth?
+
+In this chapter, you will stand up a self-hosted **Malloyyo server** on a **Google Cloud virtual machine (VM)** using **Google Cloud Shell**—the browser terminal built into Google Cloud—with automatic HTTPS, Google sign-in, and a live `/mcp` endpoint.
+
+> ⏱️ Plan on **30–45 minutes** the first time (about 5–8 minutes of that is waiting for Docker to build Malloyyo on the VM).
+
+---
+
+## How the pieces fit together
+
+Everything runs on one Google Cloud VM using three small Docker containers:
+
+```
+  Browser (Google sign-in)         Claude / Claude Code / Antigravity (MCP)
+             │                                      │
+             └──────────────┬───────────────────────┘
+                            ▼  HTTPS (port 443)
+                  ┌───────────────────┐
+                  │       Caddy       │  Automatic Let's Encrypt HTTPS
+                  │  (reverse proxy)  │  via <your-ip>.sslip.io
+                  └─────────┬─────────┘
+                            ▼  HTTP (port 3000)
+                  ┌───────────────────┐
+                  │     Malloyyo      │  Web UI · /mcp (OAuth 2.1) · DuckDB
+                  └────┬─────────┬────┘
+                       │         │
+                       ▼         ▼  HTTPS (remote .parquet files)
+               ┌──────────┐  ┌──────────────────────────────┐
+               │ Postgres │  │ Your hosted Parquet data     │
+               │ (users,  │  │ (Hugging Face, GitHub, GCS)  │
+               │  models) │  └──────────────────────────────┘
+               └──────────┘
+```
+
+* **No domain name to buy:** We use `sslip.io`—a free DNS service that maps `34-12-34-56.sslip.io` automatically to `34.12.34.56`—so **Caddy** can get a real HTTPS certificate. (Google sign-in and remote MCP both require HTTPS with a hostname, not a bare IP address.)
+* **No separate database account:** Postgres runs right alongside Malloyyo on the VM, and Malloyyo creates its own tables automatically on first boot.
+* **Your data stays where it is:** Malloyyo includes DuckDB, so models pointing at public HTTPS `.parquet` URLs work out of the box with no warehouse credentials.
+
+---
+
+## Step 1: Create a Google Cloud project on your Education Credits
+
+Before you create any server, make sure your project is billed to your **free student credits**—not a personal credit card.
+
+1. Open the [Google Cloud Console](https://console.cloud.google.com/) and sign in with your Google account.
+2. Check your billing account first: open the **Navigation menu (☰)** → **Billing**.
+   * Look for a billing account named **"Google Cloud Credits for Education"** (or **"Billing Account for Education"** / your redeemed student coupon account).
+   * Click it and check **Overview** to confirm your credit balance is active.
+3. Create a new project: click the **project dropdown** in the top bar (next to *Google Cloud*) → **New Project**.
+   * **Project name:** something clear like `malloyyo-server`
+   * **Billing account:** select **Google Cloud Credits for Education** (double-check this before clicking Create!).
+   * Click **Create**.
+4. Wait ~15 seconds, then use the top project dropdown to **select your new project**.
+
+> ⚠️ **Double-check billing before Step 2.** Open **☰ → Billing → Account Management** and verify your new project is listed under **Google Cloud Credits for Education**. If you ever see a personal billing account linked instead, click the three dots (`⋮`) next to the project → **Change billing** and switch it to your Education Credits account.
+
+---
+
+## Step 2: Open Google Cloud Shell and inspect your project
+
+**Google Cloud Shell** is a free Linux terminal right in your browser with the `gcloud` CLI already installed and signed in.
+
+1. In the top-right toolbar of the Google Cloud Console, click the **Activate Cloud Shell** icon (**`>_`**).
+2. A terminal pane opens at the bottom of your browser. If prompted to authorize Cloud Shell, click **Authorize**.
+3. Check which project Cloud Shell is pointing at:
+
+```bash
+gcloud config get-value project
+```
+
+If it prints the wrong project (or nothing), set it to your new project ID (replace `YOUR-PROJECT-ID` with the ID shown in the project dropdown):
+
+```bash
+gcloud config set project YOUR-PROJECT-ID
+```
+
+### Find the list of open VMs in your project
+
+This is the command you'll use throughout the semester to see every VM in your project, whether it is `RUNNING` or `TERMINATED`, and its external IP address:
+
+```bash
+gcloud compute instances list
+```
+
+On a brand-new project, it prints `Listed 0 items.` (If it asks to enable the Compute Engine API, type `y` and press Enter.)
+
+> 💡 **Useful anytime:** Bookmark `gcloud compute instances list` in your head. If you forget your server's IP address, or want to make sure you stopped a VM so it isn't burning credits, this one command tells you immediately.
+
+---
+
+## Step 3: Create the VM, static IP, and firewall rules from Cloud Shell
+
+Run the commands below **one block at a time** in Cloud Shell.
+
+### 3a. Enable Compute Engine and pick a default zone
+
+```bash
+gcloud services enable compute.googleapis.com
+gcloud config set compute/region us-central1
+gcloud config set compute/zone us-central1-a
+```
+
+### 3b. Reserve a static external IP address
+
+Why a static IP? If you stop your VM at night to save credits and start it again tomorrow, a regular IP changes—which would break your `sslip.io` URL and your Google sign-in redirect URI. A static IP stays the same as long as it's attached to your VM:
+
+```bash
+gcloud compute addresses create malloyyo-ip --region=us-central1
+```
+
+Print the IP address and save it in a shell variable for the next commands:
+
+```bash
+VM_IP=$(gcloud compute addresses describe malloyyo-ip --region=us-central1 --format='get(address)')
+echo "Static IP: $VM_IP"
+echo "Your Malloyyo domain will be: https://${VM_IP//./-}.sslip.io"
+```
+
+**Write down that `https://...sslip.io` URL**—you will need it in Step 5 when you configure Google sign-in.
+
+### 3c. Allow web traffic (ports 80 and 443)
+
+Caddy needs port **80** (for Let's Encrypt certificate verification) and port **443** (for HTTPS):
+
+```bash
+gcloud compute firewall-rules create allow-malloyyo-http \
+  --allow=tcp:80 --target-tags=http-server --description="Allow HTTP for Caddy"
+
+gcloud compute firewall-rules create allow-malloyyo-https \
+  --allow=tcp:443 --target-tags=https-server --description="Allow HTTPS for Malloyyo"
+```
+
+*(If a rule named `default-allow-http` or `allow-malloyyo-http` already exists, you can ignore the "already exists" message.)*
+
+### 3d. Create the VM
+
+We use an **`e2-medium`** (2 vCPUs, 4 GB RAM) with a 30 GB disk running Ubuntu 24.04. That gives Docker enough memory to build Malloyyo smoothly while costing only a few cents per hour of Education Credits:
+
+```bash
+gcloud compute instances create malloyyo-vm \
+  --machine-type=e2-medium \
+  --image-family=ubuntu-2404-lts-amd64 \
+  --image-project=ubuntu-os-cloud \
+  --boot-disk-size=30GB \
+  --address=malloyyo-ip \
+  --tags=http-server,https-server
+```
+
+Verify your VM is `RUNNING` and has your static IP:
+
+```bash
+gcloud compute instances list
+```
+
+You should see `malloyyo-vm` with `STATUS: RUNNING` and your `EXTERNAL_IP`.
+
+---
+
+## Step 4: SSH into the VM and install Docker
+
+Still in Cloud Shell, connect to your new VM:
+
+```bash
+gcloud compute ssh malloyyo-vm --zone=us-central1-a
+```
+
+*(The first time you run this, Cloud Shell generates an SSH key—press Enter twice if asked for a passphrase.)*
+
+Your prompt changes to `yourname@malloyyo-vm:~$`. You are now inside the VM!
+
+Install Docker and Docker Compose (takes ~1 minute):
+
+```bash
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl git openssl
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+newgrp docker
+```
+
+Verify Docker works:
+
+```bash
+docker --version
+docker compose version
+```
+
+---
+
+## Step 5: Configure Google OAuth sign-in
+
+Before we start Malloyyo, create a **Google OAuth Client** so you (and anyone you authorize) can sign in with Google.
+
+Keep your Cloud Shell tab open, and in the **Google Cloud Console** above it:
+
+1. Open **☰ → APIs & Services → OAuth consent screen** (or **Google Auth Platform → Branding / Audience**).
+   * If this is a new project, click **Get Started**:
+     * **App name:** `Malloyyo`
+     * **User support email:** your email
+     * **Audience:** choose **External** (unless you only want people inside your school's Google Workspace domain, in which case **Internal** works too)
+     * **Contact Information:** your email → **Create**.
+   * If you chose **External**, open **Audience** (left menu) → under **Test users**, click **+ Add users**, add **your own Google email** (and any classmates/teammates who will sign in), and click **Save**.
+2. Open **Clients** (or **APIs & Services → Credentials → + Create Credentials → OAuth client ID**):
+   * **Application type:** **Web application**
+   * **Name:** `Malloyyo Server`
+   * **Authorized redirect URIs** → click **+ Add URI** and paste your exact callback URL (replacing `34-12-34-56` with your VM's dashed IP from Step 3b):
+     ```
+     https://34-12-34-56.sslip.io/api/auth/callback/google
+     ```
+   * Click **Create**.
+3. Copy the **Client ID** (ends in `.apps.googleusercontent.com`) and the **Client secret**. Keep them handy for Step 6.
+
+> ⚠️ **Exact match required.** No trailing slash, `https://` (not `http://`), and dashes instead of dots in the IP before `.sslip.io`. A single typo causes Google to reject sign-in with `redirect_uri_mismatch`.
+
+---
+
+## Step 6: Build and launch Malloyyo on the VM
+
+Back in your **VM terminal** (`yourname@malloyyo-vm:~$`), clone the official Malloyyo repository and build its Docker image:
+
+```bash
+mkdir -p ~/malloyyo-deploy && cd ~/malloyyo-deploy
+git clone https://github.com/malloydata/malloyyo.git app
+docker build -t malloyyo ./app
+```
+
+> ⏱️ `docker build` downloads Node 24, installs dependencies, and compiles Next.js—it takes **4–7 minutes**. Grab a coffee while it runs!
+
+### 6a. Create your `.env` file
+
+Still inside `~/malloyyo-deploy`, generate random secrets and write `.env`. **Replace the four placeholders** (`YOUR-DASHED-IP`, `YOUR-GOOGLE-CLIENT-ID`, `YOUR-GOOGLE-CLIENT-SECRET`, and `you@yourschool.edu`) before running:
+
+```bash
+AUTH_SECRET_VAL=$(openssl rand -base64 32)
+PG_PASS_VAL=$(openssl rand -hex 16)
+
+cat > .env <<EOF
+# --- Public URL (REQUIRED: Malloyyo refuses to start without this) ---
+APP_BASE_URL=https://YOUR-DASHED-IP.sslip.io
+
+# --- Metadata Postgres database (runs in the postgres container below) ---
+POSTGRES_PASSWORD=${PG_PASS_VAL}
+DATABASE_URL=postgresql://malloyyo:${PG_PASS_VAL}@postgres:5432/malloyyo
+
+# --- Session signing ---
+AUTH_SECRET=${AUTH_SECRET_VAL}
+
+# --- Google OAuth sign-in ---
+AUTH_GOOGLE_ID=YOUR-GOOGLE-CLIENT-ID
+AUTH_GOOGLE_SECRET=YOUR-GOOGLE-CLIENT-SECRET
+APP_ADMIN_EMAILS=you@yourschool.edu
+
+# --- Instance display name ---
+INSTANCE_NAME=My Malloyyo
+INSTANCE_CODE=main
+EOF
+```
+
+Check that no placeholders remain:
+
+```bash
+cat .env
+```
+
+### 6b. Create the `Caddyfile` (automatic HTTPS)
+
+Replace `YOUR-DASHED-IP` with your VM's dashed IP (the exact same hostname as `APP_BASE_URL`, without `https://`):
+
+```bash
+cat > Caddyfile <<'EOF'
+YOUR-DASHED-IP.sslip.io {
+  reverse_proxy malloyyo:3000
+}
+EOF
+```
+
+### 6c. Create `docker-compose.yml`
+
+This starts Postgres, Malloyyo, and Caddy together and restarts them automatically if the VM reboots:
+
+```bash
+cat > docker-compose.yml <<'EOF'
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: malloyyo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: malloyyo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U malloyyo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  malloyyo:
+    image: malloyyo
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - malloyyo
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
+EOF
+```
+
+### 6d. Start the server!
+
+```bash
+docker compose up -d
+```
+
+Watch the logs for 15–30 seconds to confirm Postgres is healthy, Malloyyo ran its boot migrations, and Caddy obtained an HTTPS certificate:
+
+```bash
+docker compose logs -f
+```
+
+Press **`Ctrl + C`** to stop following the logs (the containers keep running in the background). Test the health endpoint:
+
+```bash
+curl -s https://YOUR-DASHED-IP.sslip.io/api/health
+```
+
+Now open **`https://YOUR-DASHED-IP.sslip.io`** in your browser and click **Sign in with Google**. Because your email is in `APP_ADMIN_EMAILS`, you are automatically an admin!
+
+---
+
+## Step 7: Publish a Malloy model (with remote `.parquet` data)
+
+Back on **your laptop** (in a terminal inside your Malloy project folder), point your `.malloy` model at your remotely hosted `.parquet` file—for example on Hugging Face, GitHub Releases, or public cloud storage:
+
+```malloy
+source: flights is duckdb.table('https://huggingface.co/datasets/your-org/your-data/resolve/main/flights.parquet') extend {
+  // your dimensions, measures, and views
+}
+```
+
+Because DuckDB is built into Malloyyo, your server reads remote HTTPS `.parquet` files directly—no warehouse credentials needed.
+
+Sign in to your new server from the CLI and publish your repo:
+
+```bash
+malloyyo login https://YOUR-DASHED-IP.sslip.io
+malloyyo lint
+malloyyo publish -i https://YOUR-DASHED-IP.sslip.io --repo your-username/your-repo --create-datasets
+```
+
+Refresh `https://YOUR-DASHED-IP.sslip.io` in your browser—your dataset and dashboards are now live on your own server!
+
+---
+
+## Step 8: Connect your AI assistant via MCP
+
+Your Malloyyo server automatically exposes an OAuth 2.1 **MCP endpoint** at:
+
+```
+https://YOUR-DASHED-IP.sslip.io/mcp
+```
+
+Connect whichever AI tool you use:
+
+### Option A: Claude.ai (web or desktop app)
+
+1. Open [claude.ai](https://claude.ai) → **Settings → Connectors** (or **Integrations**).
+2. Click **Add custom connector**.
+3. Give it a name (e.g., `My Malloyyo`) and paste your MCP URL:
+   ```
+   https://YOUR-DASHED-IP.sslip.io/mcp
+   ```
+4. Click **Connect**—a browser tab opens to your Malloyyo server, you sign in with Google, and approve access.
+
+### Option B: Claude Code (`claude` in your terminal)
+
+```bash
+claude mcp add --transport http malloyyo https://YOUR-DASHED-IP.sslip.io/mcp
+```
+
+Start `claude`, run `/mcp`, select `malloyyo`, and follow the browser sign-in prompt once.
+
+### Option C: Antigravity CLI (`agy`) or `.mcp.json`
+
+Add your server to `.mcp.json` in your project folder (or your global MCP config):
+
+```json
+{
+  "mcpServers": {
+    "malloyyo": {
+      "url": "https://YOUR-DASHED-IP.sslip.io/mcp"
+    }
+  }
+}
+```
+
+### Verify the MCP connection
+
+Ask your AI assistant:
+
+> *"List the sources available on my `malloyyo` server, describe one of them, and run a quick summary query."*
+
+If it calls `list_sources`, `describe_source`, and `query` and returns real numbers from your remote `.parquet` file, your server is fully live!
+
+---
+
+## Step 9: Managing your VM and protecting your credits
+
+Run these commands from **Google Cloud Shell** whenever you want to check, pause, resume, or clean up your server:
+
+| Task | Cloud Shell command |
+|---|---|
+| **List all VMs** (status & IP) | `gcloud compute instances list` |
+| **SSH back into the VM** | `gcloud compute ssh malloyyo-vm --zone=us-central1-a` |
+| **Stop the VM** (pauses compute billing; static IP stays reserved) | `gcloud compute instances stop malloyyo-vm --zone=us-central1-a` |
+| **Start the VM again** (Docker auto-starts Malloyyo!) | `gcloud compute instances start malloyyo-vm --zone=us-central1-a` |
+| **Check Malloyyo logs** (inside the VM) | `cd ~/malloyyo-deploy && docker compose logs --tail=50 malloyyo` |
+| **Delete everything** (end of semester) | `gcloud compute instances delete malloyyo-vm --zone=us-central1-a` and `gcloud compute addresses delete malloyyo-ip --region=us-central1` |
+
+> 💡 **Because `restart: unless-stopped` is in `docker-compose.yml` and your IP is static**, stopping the VM over a weekend and starting it back up Monday morning brings your exact same `https://...sslip.io` URL, database, and MCP connection right back online in ~60 seconds.
+
+---
+
+## Troubleshooting
+
+| Problem | Likely cause | Fix |
+|---|---|---|
+| **Google sign-in says `redirect_uri_mismatch`** | Callback URI in Google Cloud Console doesn't exactly match `APP_BASE_URL` | Check **Clients → Authorized redirect URIs**: it must be `https://<dashed-ip>.sslip.io/api/auth/callback/google` with no trailing slash. |
+| **Malloyyo container keeps restarting** | Missing `APP_BASE_URL` or bad `DATABASE_URL` | Inside the VM, run `docker compose logs malloyyo`. Malloyyo prints the exact missing variable (e.g., `Missing required env var: APP_BASE_URL`). |
+| **Browser shows SSL / connection timeout** | Firewall ports 80/443 not open, or `Caddyfile` hostname typo | Run `gcloud compute firewall-rules list` to confirm `allow-malloyyo-http` and `allow-malloyyo-https` exist, and check `docker compose logs caddy`. |
+| **`docker build` freezes or runs out of memory** | VM is too small (e.g., `e2-micro` with 1 GB RAM) | Use `e2-medium` (4 GB RAM) as in Step 3d. |
+| **Google says "Access blocked: app has not completed verification"** | OAuth consent screen is in **Testing** mode and your email isn't listed | In Google Cloud Console → **Google Auth Platform → Audience → Test users**, add your email address and save. |
+| **Remote `.parquet` query fails** | URL requires login or redirects to an HTML page instead of the raw Parquet file | Test the URL in an incognito browser or with `curl -I <url>`—it must return a direct binary download (for Hugging Face, use `/resolve/main/...`, not `/blob/main/...`). |

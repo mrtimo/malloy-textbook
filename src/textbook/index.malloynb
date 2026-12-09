@@ -132,6 +132,7 @@ You will see a few kinds of colored boxes:
 22. [Homework: A Live Data Dashboard, Built with AI](22_homework_live_data_site.malloynb): with an AI assistant, GitHub Actions and malloyyo, turn a monthly-updated open dataset into a self-updating dashboard website
 23. [Installing Your Tools from the Command Line](23_installing_from_the_command_line.malloynb): Node.js, malloyyo, Claude Code and the Antigravity CLI, step by step with Terminal on a Mac and PowerShell on Windows
 24. [Designing Dashboards That Drive Decisions](24_dashboard_design.malloynb): a five-step framework (Decide, Stack, Match, Clarify, Verify) for directing AI across Vega-Lite, Plotly and React, evaluating models, and avoiding classic AI dashboard traps
+25. [Running Your Own Malloyyo Server on Google Cloud](25_malloyyo_server.malloynb): set up a Google Cloud VM with Education Credits from Cloud Shell, enable automatic HTTPS and Google sign-in, publish models over remote Parquet files, and connect Claude or Antigravity via MCP
 
 **Slides**
 

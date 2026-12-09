@@ -154,6 +154,10 @@
         {
           "title": "24. Designing Dashboards That Drive Decisions",
           "link": "/24_dashboard_design.malloynb"
+        },
+        {
+          "title": "25. Running Your Own Malloyyo Server on Google Cloud",
+          "link": "/25_malloyyo_server.malloynb"
         }
       ]
     },
