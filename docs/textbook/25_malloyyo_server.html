@@ -383,9 +383,12 @@
 </li>
 <li><p><strong>Claude, Claude Code, or Antigravity</strong> connects directly to your server over <strong>MCP</strong> (Model Context Protocol) with OAuth?</p>
 </li></ul>
-<p>In this chapter, you will stand up a self-hosted <strong>Malloyyo server</strong> on a <strong>Google Cloud virtual machine (VM)</strong> using <strong>Google Cloud Shell</strong>—the browser terminal built into Google Cloud—with automatic HTTPS, Google sign-in, and a live <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">mcp</span></span></code> endpoint.</p>
+<p>In this chapter, you will stand up a self-hosted <strong>Malloyyo server</strong> on a <strong>Google Cloud virtual machine (VM)</strong> using <strong>Google Cloud Shell</strong>—the browser terminal built into Google Cloud—with a <strong>reserved static IP</strong>, Google sign-in, and a live <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">mcp</span></span></code> endpoint.</p>
 <blockquote>
 <p>⏱️ Plan on <strong>30–45 minutes</strong> the first time (about 5–8 minutes of that is waiting for Docker to build Malloyyo on the VM).</p>
+</blockquote>
+<blockquote>
+<p>⏰ <strong>Set a timer right now!</strong> Cloud VMs and reserved static IPs charge your Education Credits every hour they exist. Before you create anything, <strong>set a timer on your phone or calendar</strong> (for example, 2 hours from now, or the end of the week) to <strong>stop your VM and release your static IP</strong> when you're done so you don't burn through your credits or get charged.</p>
 </blockquote>
 <hr/>
 
@@ -400,8 +403,8 @@
 <span class="line"><span style="color: #000000">             └──────────────┬───────────────────────┘</span></span>
 <span class="line"><span style="color: #000000">                            ▼  HTTPS (port 443)</span></span>
 <span class="line"><span style="color: #000000">                  ┌───────────────────┐</span></span>
-<span class="line"><span style="color: #000000">                  │       Caddy       │  Automatic Let&#39;s Encrypt HTTPS</span></span>
-<span class="line"><span style="color: #000000">                  │  (reverse proxy)  │  via &lt;your-ip&gt;.sslip.io</span></span>
+<span class="line"><span style="color: #000000">                  │       Caddy       │  HTTPS reverse proxy on your</span></span>
+<span class="line"><span style="color: #000000">                  │  (reverse proxy)  │  reserved static IP</span></span>
 <span class="line"><span style="color: #000000">                  └─────────┬─────────┘</span></span>
 <span class="line"><span style="color: #000000">                            ▼  HTTP (port 3000)</span></span>
 <span class="line"><span style="color: #000000">                  ┌───────────────────┐</span></span>
@@ -414,7 +417,7 @@
 <span class="line"><span style="color: #000000">               │ (users,  │  │ (Hugging Face, GitHub, GCS)  │</span></span>
 <span class="line"><span style="color: #000000">               │  models) │  └──────────────────────────────┘</span></span>
 <span class="line"><span style="color: #000000">               └──────────┘</span></span></pre></div><ul>
-<li><p><strong>No domain name to buy:</strong> We use <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">sslip</span><span style="color: #000000">.</span><span style="color: #001080">io</span></span></code>—a free DNS service that maps <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">34</span><span style="color: #000000">-</span><span style="color: #098658">12</span><span style="color: #000000">-</span><span style="color: #098658">34</span><span style="color: #000000">-</span><span style="color: #098658">56.</span><span style="color: #001080">sslip</span><span style="color: #000000">.</span><span style="color: #001080">io</span></span></code> automatically to <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">34.12.34.56</span></span></code>—so <strong>Caddy</strong> can get a real HTTPS certificate. (Google sign-in and remote MCP both require HTTPS with a hostname, not a bare IP address.)</p>
+<li><p><strong>Static external IP:</strong> You reserve (buy) a static IP address in Google Cloud so your server's address never changes if you stop and restart the VM.</p>
 </li>
 <li><p><strong>No separate database account:</strong> Postgres runs right alongside Malloyyo on the VM, and Malloyyo creates its own tables automatically on first boot.</p>
 </li>
@@ -482,8 +485,8 @@
 <hr/>
 
       <h2>
-        <a id="step-3-create-the-vm-static-ip-and-firewall-rules-from-cloud-shell" class="header-link anchor" href="#step-3-create-the-vm-static-ip-and-firewall-rules-from-cloud-shell">
-          Step 3: Create the VM, static IP, and firewall rules from Cloud Shell
+        <a id="step-3-reserve-a-static-ip-open-the-firewall-and-create-the-vm" class="header-link anchor" href="#step-3-reserve-a-static-ip-open-the-firewall-and-create-the-vm">
+          Step 3: Reserve a static IP, open the firewall, and create the VM
         </a>
       </h2>
     <p>Run the commands below <strong>one block at a time</strong> in Cloud Shell.</p>
@@ -497,31 +500,34 @@
 <span class="line"><span style="color: #000000">gcloud config set compute/region us-central1</span></span>
 <span class="line"><span style="color: #000000">gcloud config set compute/zone us-central1-a</span></span></pre></div>
       <h3>
-        <a id="3b-reserve-a-static-external-ip-address" class="header-link anchor" href="#3b-reserve-a-static-external-ip-address">
-          3b. Reserve a static external IP address
+        <a id="3b-reserve-buy-a-static-external-ip-address" class="header-link anchor" href="#3b-reserve-buy-a-static-external-ip-address">
+          3b. Reserve (buy) a static external IP address
         </a>
       </h3>
-    <p>Why a static IP? If you stop your VM at night to save credits and start it again tomorrow, a regular IP changes—which would break your <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">sslip</span><span style="color: #000000">.</span><span style="color: #001080">io</span></span></code> URL and your Google sign-in redirect URI. A static IP stays the same as long as it's attached to your VM:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute addresses create malloyyo-ip --region=us-central1</span></span></pre></div><p>Print the IP address and save it in a shell variable for the next commands:</p>
+    <p>By default, a Google Cloud VM gets a temporary IP address that changes every time you stop and restart it. Reserving a <strong>static external IP</strong> gives your server one permanent address (billed at a tiny hourly rate from your Education Credits):</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute addresses create malloyyo-ip --region=us-central1</span></span></pre></div><p>Print your new static IP address and save it in a shell variable:</p>
 <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">VM_IP=$(gcloud compute addresses describe malloyyo-ip --region=us-central1 --format=&#39;get(address)&#39;)</span></span>
-<span class="line"><span style="color: #000000">echo &quot;Static IP: $VM_IP&quot;</span></span>
-<span class="line"><span style="color: #000000">echo &quot;Your Malloyyo domain will be: https://${VM_IP//./-}.sslip.io&quot;</span></span></pre></div><p><strong>Write down that <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//...sslip.io</span></span></code> URL</strong>—you will need it in Step 5 when you configure Google sign-in.</p>
+<span class="line"><span style="color: #000000">echo &quot;Your static IP is: $VM_IP&quot;</span></span>
+<span class="line"><span style="color: #000000">echo &quot;Your Malloyyo URL will be: https://${VM_IP}&quot;</span></span></pre></div><p><strong>Write down your static IP address</strong> (e.g., <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">34.12.34.56</span></span></code>)—you will use it in Steps 5–8.</p>
+<blockquote>
+<p>⏰ <strong>Reminder:</strong> Set a timer to stop your VM <strong>and</strong> delete <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">ip</span></span></code> when you're finished with this project—Google Cloud continues charging a small fee for a reserved static IP even while the VM is stopped.</p>
+</blockquote>
 
       <h3>
         <a id="3c-allow-web-traffic-ports-80-and-443-" class="header-link anchor" href="#3c-allow-web-traffic-ports-80-and-443-">
           3c. Allow web traffic (ports 80 and 443)
         </a>
       </h3>
-    <p>Caddy needs port <strong>80</strong> (for Let's Encrypt certificate verification) and port <strong>443</strong> (for HTTPS):</p>
+    <p>Open port <strong>80</strong> (HTTP) and port <strong>443</strong> (HTTPS) on your VM:</p>
 <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute firewall-rules create allow-malloyyo-http \</span></span>
 <span class="line"><span style="color: #000000">  --allow=tcp:80 --target-tags=http-server --description=&quot;Allow HTTP for Caddy&quot;</span></span>
 <span class="line"><span style="color: #000000"></span></span>
 <span class="line"><span style="color: #000000">gcloud compute firewall-rules create allow-malloyyo-https \</span></span>
-<span class="line"><span style="color: #000000">  --allow=tcp:443 --target-tags=https-server --description=&quot;Allow HTTPS for Malloyyo&quot;</span></span></pre></div><p><em>(If a rule named <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">default</span><span style="color: #000000">-</span><span style="color: #001080">allow</span><span style="color: #000000">-</span><span style="color: #001080">http</span></span></code> or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">allow</span><span style="color: #000000">-</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">http</span></span></code> already exists, you can ignore the "already exists" message.)</em></p>
+<span class="line"><span style="color: #000000">  --allow=tcp:443 --target-tags=https-server --description=&quot;Allow HTTPS for Malloyyo&quot;</span></span></pre></div><p><em>(If a rule already exists, you can ignore the "already exists" message.)</em></p>
 
       <h3>
-        <a id="3d-create-the-vm" class="header-link anchor" href="#3d-create-the-vm">
-          3d. Create the VM
+        <a id="3d-create-the-vm-attached-to-your-static-ip" class="header-link anchor" href="#3d-create-the-vm-attached-to-your-static-ip">
+          3d. Create the VM attached to your static IP
         </a>
       </h3>
     <p>We use an <strong><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">e2</span><span style="color: #000000">-</span><span style="color: #001080">medium</span></span></code></strong> (2 vCPUs, 4 GB RAM) with a 30 GB disk running Ubuntu 24.04. That gives Docker enough memory to build Malloyyo smoothly while costing only a few cents per hour of Education Credits:</p>
@@ -531,8 +537,8 @@
 <span class="line"><span style="color: #000000">  --image-project=ubuntu-os-cloud \</span></span>
 <span class="line"><span style="color: #000000">  --boot-disk-size=30GB \</span></span>
 <span class="line"><span style="color: #000000">  --address=malloyyo-ip \</span></span>
-<span class="line"><span style="color: #000000">  --tags=http-server,https-server</span></span></pre></div><p>Verify your VM is <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">RUNNING</span></span></code> and has your static IP:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute instances list</span></span></pre></div><p>You should see <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span></span></code> with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">STATUS</span><span style="color: #000000">: </span><span style="color: #001080">RUNNING</span></span></code> and your <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">EXTERNAL_IP</span></span></code>.</p>
+<span class="line"><span style="color: #000000">  --tags=http-server,https-server</span></span></pre></div><p>Verify your VM is <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">RUNNING</span></span></code> and attached to your static IP:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute instances list</span></span></pre></div><p>You should see <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span></span></code> with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">STATUS</span><span style="color: #000000">: </span><span style="color: #001080">RUNNING</span></span></code> and your static <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">EXTERNAL_IP</span></span></code>.</p>
 <hr/>
 
       <h2>
@@ -582,15 +588,15 @@
 </li>
 <li><p><strong>Name:</strong> <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Malloyyo</span><span style="color: #000000"> </span><span style="color: #001080">Server</span></span></code></p>
 </li>
-<li><p><strong>Authorized redirect URIs</strong> → click <strong>+ Add URI</strong> and paste your exact callback URL (replacing <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">34</span><span style="color: #000000">-</span><span style="color: #098658">12</span><span style="color: #000000">-</span><span style="color: #098658">34</span><span style="color: #000000">-</span><span style="color: #098658">56</span></span></code> with your VM's dashed IP from Step 3b):</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">https://34-12-34-56.sslip.io/api/auth/callback/google</span></span></pre></div></li>
+<li><p><strong>Authorized redirect URIs</strong> → click <strong>+ Add URI</strong> and enter your callback URL using your static IP (replacing <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">34.12.34.56</span></span></code> with your static IP from Step 3b):</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">https://34.12.34.56/api/auth/callback/google</span></span></pre></div></li>
 <li><p>Click <strong>Create</strong>.</p>
 </li></ul>
 </li>
 <li><p>Copy the <strong>Client ID</strong> (ends in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">apps</span><span style="color: #000000">.</span><span style="color: #001080">googleusercontent</span><span style="color: #000000">.</span><span style="color: #001080">com</span></span></code>) and the <strong>Client secret</strong>. Keep them handy for Step 6.</p>
 </li></ol>
 <div class="callout callout-warning">
-<p>⚠️ <strong>Exact match required.</strong> No trailing slash, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//</span></span></code> (not <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">http</span><span style="color: #000000">:</span><span style="color: #008000">//</span></span></code>), and dashes instead of dots in the IP before <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">sslip</span><span style="color: #000000">.</span><span style="color: #001080">io</span></span></code>. A single typo causes Google to reject sign-in with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">redirect_uri_mismatch</span></span></code>.</p>
+<p>⚠️ <strong>Note on Google OAuth and bare IP addresses.</strong> Google Cloud Console requires a valid domain name (not a raw public IP) in <em>Authorized redirect URIs</em> for Web application OAuth clients. If Google rejects your bare IP address here, point a domain you own (or a free hostname from <a href="https://www.duckdns.org">duckdns.org</a>) at your static IP, and use <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//your-domain.com</span></span></code> wherever <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-STATIC-IP</span></span></code> appears below.</p>
 </div>
 <hr/>
 
@@ -611,13 +617,13 @@
           6a. Create your <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">env</span></span></code> file
         </a>
       </h3>
-    <p>Still inside <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">deploy</span></span></code>, generate random secrets and write <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">env</span></span></code>. <strong>Replace the four placeholders</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">DASHED</span><span style="color: #000000">-</span><span style="color: #001080">IP</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">GOOGLE</span><span style="color: #000000">-</span><span style="color: #001080">CLIENT</span><span style="color: #000000">-</span><span style="color: #001080">ID</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">GOOGLE</span><span style="color: #000000">-</span><span style="color: #001080">CLIENT</span><span style="color: #000000">-</span><span style="color: #001080">SECRET</span></span></code>, and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">you</span><span style="color: #000000">@</span><span style="color: #001080">yourschool</span><span style="color: #000000">.</span><span style="color: #001080">edu</span></span></code>) before running:</p>
+    <p>Still inside <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">deploy</span></span></code>, generate random secrets and write <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">env</span></span></code>. <strong>Replace the four placeholders</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">STATIC</span><span style="color: #000000">-</span><span style="color: #001080">IP</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">GOOGLE</span><span style="color: #000000">-</span><span style="color: #001080">CLIENT</span><span style="color: #000000">-</span><span style="color: #001080">ID</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">GOOGLE</span><span style="color: #000000">-</span><span style="color: #001080">CLIENT</span><span style="color: #000000">-</span><span style="color: #001080">SECRET</span></span></code>, and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">you</span><span style="color: #000000">@</span><span style="color: #001080">yourschool</span><span style="color: #000000">.</span><span style="color: #001080">edu</span></span></code>) before running:</p>
 <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">AUTH_SECRET_VAL=$(openssl rand -base64 32)</span></span>
 <span class="line"><span style="color: #000000">PG_PASS_VAL=$(openssl rand -hex 16)</span></span>
 <span class="line"><span style="color: #000000"></span></span>
 <span class="line"><span style="color: #000000">cat &gt; .env &lt;&lt;EOF</span></span>
 <span class="line"><span style="color: #000000"># --- Public URL (REQUIRED: Malloyyo refuses to start without this) ---</span></span>
-<span class="line"><span style="color: #000000">APP_BASE_URL=https://YOUR-DASHED-IP.sslip.io</span></span>
+<span class="line"><span style="color: #000000">APP_BASE_URL=https://YOUR-STATIC-IP</span></span>
 <span class="line"><span style="color: #000000"></span></span>
 <span class="line"><span style="color: #000000"># --- Metadata Postgres database (runs in the postgres container below) ---</span></span>
 <span class="line"><span style="color: #000000">POSTGRES_PASSWORD=${PG_PASS_VAL}</span></span>
@@ -637,13 +643,14 @@
 <span class="line"><span style="color: #000000">EOF</span></span></pre></div><p>Check that no placeholders remain:</p>
 <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">cat .env</span></span></pre></div>
       <h3>
-        <a id="6b-create-the-caddyfile-automatic-https-" class="header-link anchor" href="#6b-create-the-caddyfile-automatic-https-">
-          6b. Create the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code> (automatic HTTPS)
+        <a id="6b-create-the-caddyfile-https-reverse-proxy-" class="header-link anchor" href="#6b-create-the-caddyfile-https-reverse-proxy-">
+          6b. Create the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code> (HTTPS reverse proxy)
         </a>
       </h3>
-    <p>Replace <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">DASHED</span><span style="color: #000000">-</span><span style="color: #001080">IP</span></span></code> with your VM's dashed IP (the exact same hostname as <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">APP_BASE_URL</span></span></code>, without <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//</span></span></code>):</p>
+    <p>Replace <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">STATIC</span><span style="color: #000000">-</span><span style="color: #001080">IP</span></span></code> with your static IP address (without <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//</span></span></code>). If you pointed a domain name at your static IP, put your domain name here and remove the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">tls</span><span style="color: #000000"> </span><span style="color: #AF00DB">internal</span></span></code> line so Caddy fetches a public Let's Encrypt certificate automatically:</p>
 <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">cat &gt; Caddyfile &lt;&lt;&#39;EOF&#39;</span></span>
-<span class="line"><span style="color: #000000">YOUR-DASHED-IP.sslip.io {</span></span>
+<span class="line"><span style="color: #000000">YOUR-STATIC-IP {</span></span>
+<span class="line"><span style="color: #000000">  tls internal</span></span>
 <span class="line"><span style="color: #000000">  reverse_proxy malloyyo:3000</span></span>
 <span class="line"><span style="color: #000000">}</span></span>
 <span class="line"><span style="color: #000000">EOF</span></span></pre></div>
@@ -704,9 +711,9 @@
           6d. Start the server!
         </a>
       </h3>
-    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">docker compose up -d</span></span></pre></div><p>Watch the logs for 15–30 seconds to confirm Postgres is healthy, Malloyyo ran its boot migrations, and Caddy obtained an HTTPS certificate:</p>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">docker compose up -d</span></span></pre></div><p>Watch the logs for 15–30 seconds to confirm Postgres is healthy, Malloyyo ran its boot migrations, and Caddy started cleanly:</p>
 <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">docker compose logs -f</span></span></pre></div><p>Press <strong><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Ctrl</span><span style="color: #000000"> + </span><span style="color: #001080">C</span></span></code></strong> to stop following the logs (the containers keep running in the background). Test the health endpoint:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">curl -s https://YOUR-DASHED-IP.sslip.io/api/health</span></span></pre></div><p>Now open <strong><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-DASHED-IP.sslip.io</span></span></code></strong> in your browser and click <strong>Sign in with Google</strong>. Because your email is in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">APP_ADMIN_EMAILS</span></span></code>, you are automatically an admin!</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">curl -sk https://YOUR-STATIC-IP/api/health</span></span></pre></div><p>Now open <strong><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-STATIC-IP</span></span></code></strong> in your browser and click <strong>Sign in with Google</strong>. Because your email is in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">APP_ADMIN_EMAILS</span></span></code>, you are automatically an admin!</p>
 <hr/>
 
       <h2>
@@ -719,9 +726,9 @@
 <span class="line"><span style="color: #000000">  </span><span style="color: #008000">// your dimensions, measures, and views</span></span>
 <span class="line"><span style="color: #000000">}</span></span></pre></div><p>Because DuckDB is built into Malloyyo, your server reads remote HTTPS <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">parquet</span></span></code> files directly—no warehouse credentials needed.</p>
 <p>Sign in to your new server from the CLI and publish your repo:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">malloyyo login https://YOUR-DASHED-IP.sslip.io</span></span>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">malloyyo login https://YOUR-STATIC-IP</span></span>
 <span class="line"><span style="color: #000000">malloyyo lint</span></span>
-<span class="line"><span style="color: #000000">malloyyo publish -i https://YOUR-DASHED-IP.sslip.io --repo your-username/your-repo --create-datasets</span></span></pre></div><p>Refresh <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-DASHED-IP.sslip.io</span></span></code> in your browser—your dataset and dashboards are now live on your own server!</p>
+<span class="line"><span style="color: #000000">malloyyo publish -i https://YOUR-STATIC-IP --repo your-username/your-repo --create-datasets</span></span></pre></div><p>Refresh <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-STATIC-IP</span></span></code> in your browser—your dataset and dashboards are now live on your own server!</p>
 <hr/>
 
       <h2>
@@ -730,7 +737,7 @@
         </a>
       </h2>
     <p>Your Malloyyo server automatically exposes an OAuth 2.1 <strong>MCP endpoint</strong> at:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">https://YOUR-DASHED-IP.sslip.io/mcp</span></span></pre></div><p>Connect whichever AI tool you use:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">https://YOUR-STATIC-IP/mcp</span></span></pre></div><p>Connect whichever AI tool you use:</p>
 
       <h3>
         <a id="option-a-claude-ai-web-or-desktop-app-" class="header-link anchor" href="#option-a-claude-ai-web-or-desktop-app-">
@@ -743,7 +750,7 @@
 <li><p>Click <strong>Add custom connector</strong>.</p>
 </li>
 <li><p>Give it a name (e.g., <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">My</span><span style="color: #000000"> </span><span style="color: #001080">Malloyyo</span></span></code>) and paste your MCP URL:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">https://YOUR-DASHED-IP.sslip.io/mcp</span></span></pre></div></li>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">https://YOUR-STATIC-IP/mcp</span></span></pre></div></li>
 <li><p>Click <strong>Connect</strong>—a browser tab opens to your Malloyyo server, you sign in with Google, and approve access.</p>
 </li></ol>
 
@@ -752,7 +759,7 @@
           Option B: Claude Code (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span></span></code> in your terminal)
         </a>
       </h3>
-    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">claude mcp add --transport http malloyyo https://YOUR-DASHED-IP.sslip.io/mcp</span></span></pre></div><p>Start <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span></span></code>, run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">mcp</span></span></code>, select <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code>, and follow the browser sign-in prompt once.</p>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">claude mcp add --transport http malloyyo https://YOUR-STATIC-IP/mcp</span></span></pre></div><p>Start <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">claude</span></span></code>, run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">mcp</span></span></code>, select <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span></span></code>, and follow the browser sign-in prompt once.</p>
 
       <h3>
         <a id="option-c-antigravity-cli-agy-or-mcp-json" class="header-link anchor" href="#option-c-antigravity-cli-agy-or-mcp-json">
@@ -763,7 +770,7 @@
 <div class="code-wrapper"><pre class="language-json" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">{</span></span>
 <span class="line"><span style="color: #000000">  </span><span style="color: #0451A5">&quot;mcpServers&quot;</span><span style="color: #000000">: {</span></span>
 <span class="line"><span style="color: #000000">    </span><span style="color: #0451A5">&quot;malloyyo&quot;</span><span style="color: #000000">: {</span></span>
-<span class="line"><span style="color: #000000">      </span><span style="color: #0451A5">&quot;url&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;https://YOUR-DASHED-IP.sslip.io/mcp&quot;</span></span>
+<span class="line"><span style="color: #000000">      </span><span style="color: #0451A5">&quot;url&quot;</span><span style="color: #000000">: </span><span style="color: #A31515">&quot;https://YOUR-STATIC-IP/mcp&quot;</span></span>
 <span class="line"><span style="color: #000000">    }</span></span>
 <span class="line"><span style="color: #000000">  }</span></span>
 <span class="line"><span style="color: #000000">}</span></span></pre></div>
@@ -780,11 +787,14 @@
 <hr/>
 
       <h2>
-        <a id="step-9-managing-your-vm-and-protecting-your-credits" class="header-link anchor" href="#step-9-managing-your-vm-and-protecting-your-credits">
-          Step 9: Managing your VM and protecting your credits
+        <a id="step-9-stop-everything-when-you-re-done-don-t-get-charged-" class="header-link anchor" href="#step-9-stop-everything-when-you-re-done-don-t-get-charged-">
+          Step 9: Stop everything when you're done (don't get charged!)
         </a>
       </h2>
-    <p>Run these commands from <strong>Google Cloud Shell</strong> whenever you want to check, pause, resume, or clean up your server:</p>
+    <blockquote>
+<p>⏰ <strong>Set a timer or calendar alarm</strong> whenever you start your VM! Both a running VM and an unattached static IP steadily consume credits (or incur charges once credits expire). Stop the VM whenever you aren't actively using it, and <strong>delete both the VM and the static IP</strong> when you're done with the assignment.</p>
+</blockquote>
+<p>Run these commands from <strong>Google Cloud Shell</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -797,6 +807,12 @@
 <td><strong>List all VMs</strong> (status & IP)</td>
 
 <td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">list</span></span></code></td>
+</tr>
+
+<tr>
+<td><strong>List reserved static IPs</strong></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">addresses</span><span style="color: #000000"> </span><span style="color: #001080">list</span></span></code></td>
 </tr>
 
 <tr>
@@ -824,13 +840,13 @@
 </tr>
 
 <tr>
-<td><strong>Delete everything</strong> (end of semester)</td>
+<td><strong>Delete EVERYTHING</strong> (stops all charges!)</td>
 
-<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">delete</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span><span style="color: #000000"> </span><span style="color: #008000">--zone=us-central1-a</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">addresses</span><span style="color: #000000"> </span><span style="color: #001080">delete</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">ip</span><span style="color: #000000"> </span><span style="color: #008000">--region=us-central1</span></span></code></td>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">delete</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span><span style="color: #000000"> </span><span style="color: #008000">--zone=us-central1-a</span></span></code> then <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">addresses</span><span style="color: #000000"> </span><span style="color: #001080">delete</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">ip</span><span style="color: #000000"> </span><span style="color: #008000">--region=us-central1</span></span></code></td>
 </tr>
 </tbody></table>
 <div class="callout callout-tip">
-<p>💡 <strong>Because <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">restart</span><span style="color: #000000">: </span><span style="color: #001080">unless</span><span style="color: #000000">-</span><span style="color: #001080">stopped</span></span></code> is in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">docker</span><span style="color: #000000">-</span><span style="color: #001080">compose</span><span style="color: #000000">.</span><span style="color: #001080">yml</span></span></code> and your IP is static</strong>, stopping the VM over a weekend and starting it back up Monday morning brings your exact same <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//...sslip.io</span></span></code> URL, database, and MCP connection right back online in ~60 seconds.</p>
+<p>💡 <strong>Because <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">restart</span><span style="color: #000000">: </span><span style="color: #001080">unless</span><span style="color: #000000">-</span><span style="color: #001080">stopped</span></span></code> is in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">docker</span><span style="color: #000000">-</span><span style="color: #001080">compose</span><span style="color: #000000">.</span><span style="color: #001080">yml</span></span></code> and your IP is static</strong>, stopping the VM overnight and starting it back up tomorrow brings your exact same <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-STATIC-IP</span></span></code> URL, database, and MCP connection right back online in ~60 seconds. Just remember to <strong>delete both the VM and the static IP</strong> when you no longer need the server!</p>
 </div>
 <hr/>
 
@@ -850,11 +866,19 @@
 </tr>
 </thead>
 <tbody><tr>
+<td><strong>Google rejects bare IP in Authorized redirect URIs</strong></td>
+
+<td>Google OAuth Web clients require a domain name rather than a raw IP address</td>
+
+<td>Point a domain (or a free hostname from <a href="https://www.duckdns.org">duckdns.org</a>) at your static IP, update <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">APP_BASE_URL</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code> to that domain, and remove <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">tls</span><span style="color: #000000"> </span><span style="color: #AF00DB">internal</span></span></code> from <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code>.</td>
+</tr>
+
+<tr>
 <td><strong>Google sign-in says <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">redirect_uri_mismatch</span></span></code></strong></td>
 
 <td>Callback URI in Google Cloud Console doesn't exactly match <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">APP_BASE_URL</span></span></code></td>
 
-<td>Check <strong>Clients → Authorized redirect URIs</strong>: it must be <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//&lt;dashed-ip&gt;.sslip.io/api/auth/callback/google</span></span></code> with no trailing slash.</td>
+<td>Check <strong>Clients → Authorized redirect URIs</strong>: it must be <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">&lt;</span><span style="color: #001080">APP_BASE_URL</span><span style="color: #000000">&gt;/</span><span style="color: #001080">api</span><span style="color: #000000">/</span><span style="color: #001080">auth</span><span style="color: #000000">/</span><span style="color: #001080">callback</span><span style="color: #000000">/</span><span style="color: #001080">google</span></span></code> with no trailing slash.</td>
 </tr>
 
 <tr>
@@ -868,7 +892,7 @@
 <tr>
 <td><strong>Browser shows SSL / connection timeout</strong></td>
 
-<td>Firewall ports 80/443 not open, or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code> hostname typo</td>
+<td>Firewall ports 80/443 not open, or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code> typo</td>
 
 <td>Run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">firewall</span><span style="color: #000000">-</span><span style="color: #001080">rules</span><span style="color: #000000"> </span><span style="color: #001080">list</span></span></code> to confirm <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">allow</span><span style="color: #000000">-</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">http</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">allow</span><span style="color: #000000">-</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">https</span></span></code> exist, and check <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">docker</span><span style="color: #000000"> </span><span style="color: #001080">compose</span><span style="color: #000000"> </span><span style="color: #001080">logs</span><span style="color: #000000"> </span><span style="color: #001080">caddy</span></span></code>.</td>
 </tr>
