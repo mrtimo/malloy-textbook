@@ -383,9 +383,9 @@
 </li>
 <li><p><strong>Claude, Claude Code, or Antigravity</strong> connects directly to your server over <strong>MCP</strong> (Model Context Protocol) with OAuth?</p>
 </li></ul>
-<p>In this chapter, you will stand up a self-hosted <strong>Malloyyo server</strong> on a <strong>Google Cloud virtual machine (VM)</strong> using <strong>Google Cloud Shell</strong>—the browser terminal built into Google Cloud—with a <strong>reserved static IP</strong>, Google sign-in, and a live <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">mcp</span></span></code> endpoint.</p>
+<p>In this chapter, you will stand up a self-hosted <strong>Malloyyo server</strong> on a <strong>Google Cloud virtual machine (VM)</strong> entirely from <strong>Google Cloud Shell</strong>—the browser terminal built into Google Cloud—using a <strong>reserved static IP</strong>, VM metadata for secrets, Google sign-in, and a live <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">mcp</span></span></code> endpoint.</p>
 <blockquote>
-<p>⏱️ Plan on <strong>30–45 minutes</strong> the first time (about 5–8 minutes of that is waiting for Docker to build Malloyyo on the VM).</p>
+<p>⏱️ Plan on <strong>30–45 minutes</strong> the first time (about 5–8 minutes of that is waiting for the startup script to build Malloyyo on the VM).</p>
 </blockquote>
 <blockquote>
 <p>⏰ <strong>Set a timer right now!</strong> Cloud VMs and reserved static IPs charge your Education Credits every hour they exist. Before you create anything, <strong>set a timer on your phone or calendar</strong> (for example, 2 hours from now, or the end of the week) to <strong>stop your VM and release your static IP</strong> when you're done so you don't burn through your credits or get charged.</p>
@@ -397,13 +397,13 @@
           How the pieces fit together
         </a>
       </h2>
-    <p>Everything runs on one Google Cloud VM using three small Docker containers:</p>
+    <p>Everything runs on one Google Cloud VM inside <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">opt</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span></span></code> using three Docker containers—all configured automatically by a <strong>startup script</strong> that reads settings from your VM's metadata:</p>
 <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">  Browser (Google sign-in)         Claude / Claude Code / Antigravity (MCP)</span></span>
 <span class="line"><span style="color: #000000">             │                                      │</span></span>
 <span class="line"><span style="color: #000000">             └──────────────┬───────────────────────┘</span></span>
 <span class="line"><span style="color: #000000">                            ▼  HTTPS (port 443)</span></span>
 <span class="line"><span style="color: #000000">                  ┌───────────────────┐</span></span>
-<span class="line"><span style="color: #000000">                  │       Caddy       │  HTTPS reverse proxy on your</span></span>
+<span class="line"><span style="color: #000000">                  │      Caddy 2      │  HTTPS reverse proxy on your</span></span>
 <span class="line"><span style="color: #000000">                  │  (reverse proxy)  │  reserved static IP</span></span>
 <span class="line"><span style="color: #000000">                  └─────────┬─────────┘</span></span>
 <span class="line"><span style="color: #000000">                            ▼  HTTP (port 3000)</span></span>
@@ -414,12 +414,11 @@
 <span class="line"><span style="color: #000000">                       ▼         ▼  HTTPS (remote .parquet files)</span></span>
 <span class="line"><span style="color: #000000">               ┌──────────┐  ┌──────────────────────────────┐</span></span>
 <span class="line"><span style="color: #000000">               │ Postgres │  │ Your hosted Parquet data     │</span></span>
-<span class="line"><span style="color: #000000">               │ (users,  │  │ (Hugging Face, GitHub, GCS)  │</span></span>
-<span class="line"><span style="color: #000000">               │  models) │  └──────────────────────────────┘</span></span>
-<span class="line"><span style="color: #000000">               └──────────┘</span></span></pre></div><ul>
+<span class="line"><span style="color: #000000">               │   (17)   │  │ (Hugging Face, GitHub, GCS)  │</span></span>
+<span class="line"><span style="color: #000000">               └──────────┘  └──────────────────────────────┘</span></span></pre></div><ul>
 <li><p><strong>Static external IP:</strong> You reserve (buy) a static IP address in Google Cloud so your server's address never changes if you stop and restart the VM.</p>
 </li>
-<li><p><strong>No separate database account:</strong> Postgres runs right alongside Malloyyo on the VM, and Malloyyo creates its own tables automatically on first boot.</p>
+<li><p><strong>No manual editing on the VM:</strong> You store credentials (like Google OAuth keys or a GitHub token) in <strong>VM metadata</strong> from Cloud Shell, then re-run the startup script (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">sudo</span><span style="color: #000000"> </span><span style="color: #001080">google_metadata_script_runner</span><span style="color: #000000"> </span><span style="color: #001080">startup</span></span></code>). It rebuilds <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">opt</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span><span style="color: #000000">/.</span><span style="color: #001080">env</span></span></code> and recreates the app container in seconds—without rebuilding the Docker image.</p>
 </li>
 <li><p><strong>Your data stays where it is:</strong> Malloyyo includes DuckDB, so models pointing at public HTTPS <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">parquet</span></span></code> URLs work out of the box with no warehouse credentials.</p>
 </li></ul>
@@ -458,8 +457,8 @@
 <hr/>
 
       <h2>
-        <a id="step-2-open-google-cloud-shell-and-inspect-your-project" class="header-link anchor" href="#step-2-open-google-cloud-shell-and-inspect-your-project">
-          Step 2: Open Google Cloud Shell and inspect your project
+        <a id="step-2-open-google-cloud-shell-and-check-your-vms" class="header-link anchor" href="#step-2-open-google-cloud-shell-and-check-your-vms">
+          Step 2: Open Google Cloud Shell and check your VMs
         </a>
       </h2>
     <p><strong>Google Cloud Shell</strong> is a free Linux terminal right in your browser with the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span></span></code> CLI already installed and signed in.</p>
@@ -468,202 +467,145 @@
 </li>
 <li><p>A terminal pane opens at the bottom of your browser. If prompted to authorize Cloud Shell, click <strong>Authorize</strong>.</p>
 </li>
-<li><p>Check which project Cloud Shell is pointing at:</p>
+<li><p>Set shell variables for your project, zone, and VM name (replace <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">PROJECT</span><span style="color: #000000">-</span><span style="color: #001080">ID</span></span></code> with the Project ID from the top dropdown):</p>
 </li></ol>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud config get-value project</span></span></pre></div><p>If it prints the wrong project (or nothing), set it to your new project ID (replace <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">PROJECT</span><span style="color: #000000">-</span><span style="color: #001080">ID</span></span></code> with the ID shown in the project dropdown):</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud config set project YOUR-PROJECT-ID</span></span></pre></div>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">PROJECT=YOUR-PROJECT-ID</span></span>
+<span class="line"><span style="color: #000000">REGION=us-west1</span></span>
+<span class="line"><span style="color: #000000">ZONE=us-west1-b</span></span>
+<span class="line"><span style="color: #000000">VM=malloyyo</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">gcloud config set project &quot;$PROJECT&quot;</span></span></pre></div>
       <h3>
         <a id="find-the-list-of-open-vms-in-your-project" class="header-link anchor" href="#find-the-list-of-open-vms-in-your-project">
           Find the list of open VMs in your project
         </a>
       </h3>
-    <p>This is the command you'll use throughout the semester to see every VM in your project, whether it is <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">RUNNING</span></span></code> or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">TERMINATED</span></span></code>, and its external IP address:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute instances list</span></span></pre></div><p>On a brand-new project, it prints <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Listed</span><span style="color: #000000"> </span><span style="color: #098658">0</span><span style="color: #000000"> </span><span style="color: #001080">items</span><span style="color: #000000">.</span></span></code> (If it asks to enable the Compute Engine API, type <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">y</span></span></code> and press Enter.)</p>
+    <p>This is the command you'll use throughout the semester to see every VM in your project, its zone, machine type, and whether it is <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">RUNNING</span></span></code> or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">TERMINATED</span></span></code>:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute instances list --format=&quot;table(name,zone,machineType.basename(),status)&quot;</span></span></pre></div><p>On a brand-new project, it prints <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Listed</span><span style="color: #000000"> </span><span style="color: #098658">0</span><span style="color: #000000"> </span><span style="color: #001080">items</span><span style="color: #000000">.</span></span></code> (If it asks to enable the Compute Engine API, type <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">y</span></span></code> and press Enter.)</p>
 <div class="callout callout-tip">
-<p>💡 <strong>Useful anytime:</strong> Bookmark <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">list</span></span></code> in your head. If you forget your server's IP address, or want to make sure you stopped a VM so it isn't burning credits, this one command tells you immediately.</p>
+<p>💡 <strong>Useful anytime:</strong> Run that command whenever you want to verify you stopped your VM so it isn't burning credits.</p>
 </div>
 <hr/>
 
       <h2>
-        <a id="step-3-reserve-a-static-ip-open-the-firewall-and-create-the-vm" class="header-link anchor" href="#step-3-reserve-a-static-ip-open-the-firewall-and-create-the-vm">
-          Step 3: Reserve a static IP, open the firewall, and create the VM
+        <a id="step-3-reserve-a-static-ip-open-the-firewall-and-launch-the-vm" class="header-link anchor" href="#step-3-reserve-a-static-ip-open-the-firewall-and-launch-the-vm">
+          Step 3: Reserve a static IP, open the firewall, and launch the VM
         </a>
       </h2>
-    <p>Run the commands below <strong>one block at a time</strong> in Cloud Shell.</p>
+    <p>Run the blocks below <strong>in Google Cloud Shell</strong>.</p>
 
       <h3>
-        <a id="3a-enable-compute-engine-and-pick-a-default-zone" class="header-link anchor" href="#3a-enable-compute-engine-and-pick-a-default-zone">
-          3a. Enable Compute Engine and pick a default zone
+        <a id="3a-enable-compute-engine-and-reserve-buy-a-static-ip" class="header-link anchor" href="#3a-enable-compute-engine-and-reserve-buy-a-static-ip">
+          3a. Enable Compute Engine and reserve (buy) a static IP
         </a>
       </h3>
-    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud services enable compute.googleapis.com</span></span>
-<span class="line"><span style="color: #000000">gcloud config set compute/region us-central1</span></span>
-<span class="line"><span style="color: #000000">gcloud config set compute/zone us-central1-a</span></span></pre></div>
-      <h3>
-        <a id="3b-reserve-buy-a-static-external-ip-address" class="header-link anchor" href="#3b-reserve-buy-a-static-external-ip-address">
-          3b. Reserve (buy) a static external IP address
-        </a>
-      </h3>
-    <p>By default, a Google Cloud VM gets a temporary IP address that changes every time you stop and restart it. Reserving a <strong>static external IP</strong> gives your server one permanent address (billed at a tiny hourly rate from your Education Credits):</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute addresses create malloyyo-ip --region=us-central1</span></span></pre></div><p>Print your new static IP address and save it in a shell variable:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">VM_IP=$(gcloud compute addresses describe malloyyo-ip --region=us-central1 --format=&#39;get(address)&#39;)</span></span>
+    <p>By default, a VM's IP address changes every time you stop and restart it. Reserving a <strong>static external IP</strong> gives your server one permanent address (billed at a tiny hourly rate from your Education Credits):</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud services enable compute.googleapis.com --project &quot;$PROJECT&quot;</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">gcloud compute addresses create malloyyo-ip \</span></span>
+<span class="line"><span style="color: #000000">  --region=&quot;$REGION&quot; \</span></span>
+<span class="line"><span style="color: #000000">  --project &quot;$PROJECT&quot;</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">VM_IP=$(gcloud compute addresses describe malloyyo-ip --region=&quot;$REGION&quot; --project &quot;$PROJECT&quot; --format=&#39;get(address)&#39;)</span></span>
 <span class="line"><span style="color: #000000">echo &quot;Your static IP is: $VM_IP&quot;</span></span>
-<span class="line"><span style="color: #000000">echo &quot;Your Malloyyo URL will be: https://${VM_IP}&quot;</span></span></pre></div><p><strong>Write down your static IP address</strong> (e.g., <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">34.12.34.56</span></span></code>)—you will use it in Steps 5–8.</p>
+<span class="line"><span style="color: #000000">echo &quot;Your Malloyyo URL will be: https://${VM_IP}&quot;</span></span></pre></div><p><strong>Write down your static IP address</strong> (e.g., <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">34.12.34.56</span></span></code>)—you will use it in Steps 4–7.</p>
 <blockquote>
-<p>⏰ <strong>Reminder:</strong> Set a timer to stop your VM <strong>and</strong> delete <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">ip</span></span></code> when you're finished with this project—Google Cloud continues charging a small fee for a reserved static IP even while the VM is stopped.</p>
+<p>⏰ <strong>Reminder:</strong> Set a timer to stop your VM <strong>and</strong> delete <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">ip</span></span></code> when you're finished—Google Cloud continues charging a small hourly fee for a reserved static IP even while the VM is stopped.</p>
 </blockquote>
 
       <h3>
-        <a id="3c-allow-web-traffic-ports-80-and-443-" class="header-link anchor" href="#3c-allow-web-traffic-ports-80-and-443-">
-          3c. Allow web traffic (ports 80 and 443)
+        <a id="3b-allow-web-traffic-ports-80-and-443-" class="header-link anchor" href="#3b-allow-web-traffic-ports-80-and-443-">
+          3b. Allow web traffic (ports 80 and 443)
         </a>
       </h3>
-    <p>Open port <strong>80</strong> (HTTP) and port <strong>443</strong> (HTTPS) on your VM:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute firewall-rules create allow-malloyyo-http \</span></span>
-<span class="line"><span style="color: #000000">  --allow=tcp:80 --target-tags=http-server --description=&quot;Allow HTTP for Caddy&quot;</span></span>
+    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute firewall-rules create allow-malloyyo-http \</span></span>
+<span class="line"><span style="color: #000000">  --project &quot;$PROJECT&quot; --allow=tcp:80 --target-tags=http-server --description=&quot;Allow HTTP for Caddy&quot;</span></span>
 <span class="line"><span style="color: #000000"></span></span>
 <span class="line"><span style="color: #000000">gcloud compute firewall-rules create allow-malloyyo-https \</span></span>
-<span class="line"><span style="color: #000000">  --allow=tcp:443 --target-tags=https-server --description=&quot;Allow HTTPS for Malloyyo&quot;</span></span></pre></div><p><em>(If a rule already exists, you can ignore the "already exists" message.)</em></p>
+<span class="line"><span style="color: #000000">  --project &quot;$PROJECT&quot; --allow=tcp:443 --target-tags=https-server --description=&quot;Allow HTTPS for Malloyyo&quot;</span></span></pre></div><p><em>(If a rule already exists, you can ignore the "already exists" message.)</em></p>
 
       <h3>
-        <a id="3d-create-the-vm-attached-to-your-static-ip" class="header-link anchor" href="#3d-create-the-vm-attached-to-your-static-ip">
-          3d. Create the VM attached to your static IP
+        <a id="3c-write-the-vm-startup-script" class="header-link anchor" href="#3c-write-the-vm-startup-script">
+          3c. Write the VM startup script
         </a>
       </h3>
-    <p>We use an <strong><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">e2</span><span style="color: #000000">-</span><span style="color: #001080">medium</span></span></code></strong> (2 vCPUs, 4 GB RAM) with a 30 GB disk running Ubuntu 24.04. That gives Docker enough memory to build Malloyyo smoothly while costing only a few cents per hour of Education Credits:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute instances create malloyyo-vm \</span></span>
-<span class="line"><span style="color: #000000">  --machine-type=e2-medium \</span></span>
-<span class="line"><span style="color: #000000">  --image-family=ubuntu-2404-lts-amd64 \</span></span>
-<span class="line"><span style="color: #000000">  --image-project=ubuntu-os-cloud \</span></span>
-<span class="line"><span style="color: #000000">  --boot-disk-size=30GB \</span></span>
-<span class="line"><span style="color: #000000">  --address=malloyyo-ip \</span></span>
-<span class="line"><span style="color: #000000">  --tags=http-server,https-server</span></span></pre></div><p>Verify your VM is <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">RUNNING</span></span></code> and attached to your static IP:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute instances list</span></span></pre></div><p>You should see <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span></span></code> with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">STATUS</span><span style="color: #000000">: </span><span style="color: #001080">RUNNING</span></span></code> and your static <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">EXTERNAL_IP</span></span></code>.</p>
-<hr/>
-
-      <h2>
-        <a id="step-4-ssh-into-the-vm-and-install-docker" class="header-link anchor" href="#step-4-ssh-into-the-vm-and-install-docker">
-          Step 4: SSH into the VM and install Docker
-        </a>
-      </h2>
-    <p>Still in Cloud Shell, connect to your new VM:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute ssh malloyyo-vm --zone=us-central1-a</span></span></pre></div><p><em>(The first time you run this, Cloud Shell generates an SSH key—press Enter twice if asked for a passphrase.)</em></p>
-<p>Your prompt changes to <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">yourname</span><span style="color: #000000">@</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span><span style="color: #000000">:~$</span></span></code>. You are now inside the VM!</p>
-<p>Install Docker and Docker Compose (takes ~1 minute):</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">sudo apt-get update</span></span>
-<span class="line"><span style="color: #000000">sudo apt-get install -y ca-certificates curl git openssl</span></span>
-<span class="line"><span style="color: #000000">curl -fsSL https://get.docker.com | sudo sh</span></span>
-<span class="line"><span style="color: #000000">sudo usermod -aG docker $USER</span></span>
-<span class="line"><span style="color: #000000">newgrp docker</span></span></pre></div><p>Verify Docker works:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">docker --version</span></span>
-<span class="line"><span style="color: #000000">docker compose version</span></span></pre></div><hr/>
-
-      <h2>
-        <a id="step-5-configure-google-oauth-sign-in" class="header-link anchor" href="#step-5-configure-google-oauth-sign-in">
-          Step 5: Configure Google OAuth sign-in
-        </a>
-      </h2>
-    <p>Before we start Malloyyo, create a <strong>Google OAuth Client</strong> so you (and anyone you authorize) can sign in with Google.</p>
-<p>Keep your Cloud Shell tab open, and in the <strong>Google Cloud Console</strong> above it:</p>
-<ol>
-<li><p>Open <strong>☰ → APIs & Services → OAuth consent screen</strong> (or <strong>Google Auth Platform → Branding / Audience</strong>).</p>
-<ul>
-<li><p>If this is a new project, click <strong>Get Started</strong>:</p>
-<ul>
-<li><p><strong>App name:</strong> <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Malloyyo</span></span></code></p>
-</li>
-<li><p><strong>User support email:</strong> your email</p>
-</li>
-<li><p><strong>Audience:</strong> choose <strong>External</strong> (unless you only want people inside your school's Google Workspace domain, in which case <strong>Internal</strong> works too)</p>
-</li>
-<li><p><strong>Contact Information:</strong> your email → <strong>Create</strong>.</p>
-</li></ul>
-</li>
-<li><p>If you chose <strong>External</strong>, open <strong>Audience</strong> (left menu) → under <strong>Test users</strong>, click <strong>+ Add users</strong>, add <strong>your own Google email</strong> (and any classmates/teammates who will sign in), and click <strong>Save</strong>.</p>
-</li></ul>
-</li>
-<li><p>Open <strong>Clients</strong> (or <strong>APIs & Services → Credentials → + Create Credentials → OAuth client ID</strong>):</p>
-<ul>
-<li><p><strong>Application type:</strong> <strong>Web application</strong></p>
-</li>
-<li><p><strong>Name:</strong> <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Malloyyo</span><span style="color: #000000"> </span><span style="color: #001080">Server</span></span></code></p>
-</li>
-<li><p><strong>Authorized redirect URIs</strong> → click <strong>+ Add URI</strong> and enter your callback URL using your static IP (replacing <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">34.12.34.56</span></span></code> with your static IP from Step 3b):</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">https://34.12.34.56/api/auth/callback/google</span></span></pre></div></li>
-<li><p>Click <strong>Create</strong>.</p>
-</li></ul>
-</li>
-<li><p>Copy the <strong>Client ID</strong> (ends in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">apps</span><span style="color: #000000">.</span><span style="color: #001080">googleusercontent</span><span style="color: #000000">.</span><span style="color: #001080">com</span></span></code>) and the <strong>Client secret</strong>. Keep them handy for Step 6.</p>
-</li></ol>
-<div class="callout callout-warning">
-<p>⚠️ <strong>Note on Google OAuth and bare IP addresses.</strong> Google Cloud Console requires a valid domain name (not a raw public IP) in <em>Authorized redirect URIs</em> for Web application OAuth clients. If Google rejects your bare IP address here, point a domain you own (or a free hostname from <a href="https://www.duckdns.org">duckdns.org</a>) at your static IP, and use <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//your-domain.com</span></span></code> wherever <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-STATIC-IP</span></span></code> appears below.</p>
-</div>
-<hr/>
-
-      <h2>
-        <a id="step-6-build-and-launch-malloyyo-on-the-vm" class="header-link anchor" href="#step-6-build-and-launch-malloyyo-on-the-vm">
-          Step 6: Build and launch Malloyyo on the VM
-        </a>
-      </h2>
-    <p>Back in your <strong>VM terminal</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">yourname</span><span style="color: #000000">@</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span><span style="color: #000000">:~$</span></span></code>), clone the official Malloyyo repository and build its Docker image:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">mkdir -p ~/malloyyo-deploy &amp;&amp; cd ~/malloyyo-deploy</span></span>
-<span class="line"><span style="color: #000000">git clone https://github.com/malloydata/malloyyo.git app</span></span>
-<span class="line"><span style="color: #000000">docker build -t malloyyo ./app</span></span></pre></div><blockquote>
-<p>⏱️ <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">docker</span><span style="color: #000000"> </span><span style="color: #001080">build</span></span></code> downloads Node 24, installs dependencies, and compiles Next.js—it takes <strong>4–7 minutes</strong>. Grab a coffee while it runs!</p>
-</blockquote>
-
-      <h3>
-        <a id="6a-create-your-env-file" class="header-link anchor" href="#6a-create-your-env-file">
-          6a. Create your <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">env</span></span></code> file
-        </a>
-      </h3>
-    <p>Still inside <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">~/</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">deploy</span></span></code>, generate random secrets and write <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">env</span></span></code>. <strong>Replace the four placeholders</strong> (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">STATIC</span><span style="color: #000000">-</span><span style="color: #001080">IP</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">GOOGLE</span><span style="color: #000000">-</span><span style="color: #001080">CLIENT</span><span style="color: #000000">-</span><span style="color: #001080">ID</span></span></code>, <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">GOOGLE</span><span style="color: #000000">-</span><span style="color: #001080">CLIENT</span><span style="color: #000000">-</span><span style="color: #001080">SECRET</span></span></code>, and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">you</span><span style="color: #000000">@</span><span style="color: #001080">yourschool</span><span style="color: #000000">.</span><span style="color: #001080">edu</span></span></code>) before running:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">AUTH_SECRET_VAL=$(openssl rand -base64 32)</span></span>
-<span class="line"><span style="color: #000000">PG_PASS_VAL=$(openssl rand -hex 16)</span></span>
+    <p>Save this startup script in Cloud Shell as <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">startup</span><span style="color: #000000">.</span><span style="color: #001080">sh</span></span></code>. When the VM boots—or whenever you re-run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">sudo</span><span style="color: #000000"> </span><span style="color: #001080">google_metadata_script_runner</span><span style="color: #000000"> </span><span style="color: #001080">startup</span></span></code>—it installs Docker if needed, builds <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">malloyyo</span><span style="color: #000000">:</span><span style="color: #001080">local</span></span></code> once, reads your VM metadata into <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">opt</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span><span style="color: #000000">/.</span><span style="color: #001080">env</span></span></code>, and starts Postgres 17 + Malloyyo + Caddy 2:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">cat &gt; malloyyo-startup.sh &lt;&lt;&#39;SCRIPT&#39;</span></span>
+<span class="line"><span style="color: #000000">#!/usr/bin/env bash</span></span>
+<span class="line"><span style="color: #000000">set -euo pipefail</span></span>
+<span class="line"><span style="color: #000000">exec &gt; &gt;(tee -a /var/log/malloyyo-startup.log) 2&gt;&amp;1</span></span>
+<span class="line"><span style="color: #000000">echo &quot;=== Malloyyo startup $(date -u) ===&quot;</span></span>
 <span class="line"><span style="color: #000000"></span></span>
-<span class="line"><span style="color: #000000">cat &gt; .env &lt;&lt;EOF</span></span>
-<span class="line"><span style="color: #000000"># --- Public URL (REQUIRED: Malloyyo refuses to start without this) ---</span></span>
-<span class="line"><span style="color: #000000">APP_BASE_URL=https://YOUR-STATIC-IP</span></span>
+<span class="line"><span style="color: #000000">meta() {</span></span>
+<span class="line"><span style="color: #000000">  curl -sf -H &quot;Metadata-Flavor: Google&quot; \</span></span>
+<span class="line"><span style="color: #000000">    &quot;http://metadata.google.internal/computeMetadata/v1/instance/attributes/$1&quot; 2&gt;/dev/null || true</span></span>
+<span class="line"><span style="color: #000000">}</span></span>
 <span class="line"><span style="color: #000000"></span></span>
-<span class="line"><span style="color: #000000"># --- Metadata Postgres database (runs in the postgres container below) ---</span></span>
-<span class="line"><span style="color: #000000">POSTGRES_PASSWORD=${PG_PASS_VAL}</span></span>
-<span class="line"><span style="color: #000000">DATABASE_URL=postgresql://malloyyo:${PG_PASS_VAL}@postgres:5432/malloyyo</span></span>
+<span class="line"><span style="color: #000000">if ! command -v docker &gt;/dev/null 2&gt;&amp;1; then</span></span>
+<span class="line"><span style="color: #000000">  apt-get update</span></span>
+<span class="line"><span style="color: #000000">  apt-get install -y ca-certificates curl git openssl</span></span>
+<span class="line"><span style="color: #000000">  curl -fsSL https://get.docker.com | sh</span></span>
+<span class="line"><span style="color: #000000">fi</span></span>
 <span class="line"><span style="color: #000000"></span></span>
-<span class="line"><span style="color: #000000"># --- Session signing ---</span></span>
-<span class="line"><span style="color: #000000">AUTH_SECRET=${AUTH_SECRET_VAL}</span></span>
+<span class="line"><span style="color: #000000">mkdir -p /opt/malloyyo</span></span>
+<span class="line"><span style="color: #000000">cd /opt/malloyyo</span></span>
 <span class="line"><span style="color: #000000"></span></span>
-<span class="line"><span style="color: #000000"># --- Google OAuth sign-in ---</span></span>
-<span class="line"><span style="color: #000000">AUTH_GOOGLE_ID=YOUR-GOOGLE-CLIENT-ID</span></span>
-<span class="line"><span style="color: #000000">AUTH_GOOGLE_SECRET=YOUR-GOOGLE-CLIENT-SECRET</span></span>
-<span class="line"><span style="color: #000000">APP_ADMIN_EMAILS=you@yourschool.edu</span></span>
+<span class="line"><span style="color: #000000">if [ ! -d /opt/malloyyo/app ]; then</span></span>
+<span class="line"><span style="color: #000000">  git clone https://github.com/malloydata/malloyyo.git /opt/malloyyo/app</span></span>
+<span class="line"><span style="color: #000000">fi</span></span>
 <span class="line"><span style="color: #000000"></span></span>
-<span class="line"><span style="color: #000000"># --- Instance display name ---</span></span>
+<span class="line"><span style="color: #000000">if ! docker image inspect malloyyo:local &gt;/dev/null 2&gt;&amp;1; then</span></span>
+<span class="line"><span style="color: #000000">  docker build -t malloyyo:local /opt/malloyyo/app</span></span>
+<span class="line"><span style="color: #000000">fi</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000"># Persist generated secrets across restarts</span></span>
+<span class="line"><span style="color: #000000">[ -f /opt/malloyyo/.auth_secret ] || openssl rand -base64 32 &gt; /opt/malloyyo/.auth_secret</span></span>
+<span class="line"><span style="color: #000000">[ -f /opt/malloyyo/.pg_pass ]     || openssl rand -hex 16     &gt; /opt/malloyyo/.pg_pass</span></span>
+<span class="line"><span style="color: #000000">AUTH_SECRET=$(cat /opt/malloyyo/.auth_secret)</span></span>
+<span class="line"><span style="color: #000000">PG_PASS=$(cat /opt/malloyyo/.pg_pass)</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">APP_BASE_URL=$(meta app-base-url)</span></span>
+<span class="line"><span style="color: #000000">APP_ADMIN_EMAILS=$(meta app-admin-emails)</span></span>
+<span class="line"><span style="color: #000000">AUTH_GOOGLE_ID=$(meta auth-google-id)</span></span>
+<span class="line"><span style="color: #000000">AUTH_GOOGLE_SECRET=$(meta auth-google-secret)</span></span>
+<span class="line"><span style="color: #000000">EXTRA_ENV=$(meta extra-env)</span></span>
+<span class="line"><span style="color: #000000">HOST_ONLY=&quot;${APP_BASE_URL#https://}&quot;</span></span>
+<span class="line"><span style="color: #000000">HOST_ONLY=&quot;${HOST_ONLY#http://}&quot;</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">cat &gt; /opt/malloyyo/.env &lt;&lt;EOF</span></span>
+<span class="line"><span style="color: #000000">APP_BASE_URL=${APP_BASE_URL}</span></span>
+<span class="line"><span style="color: #000000">POSTGRES_PASSWORD=${PG_PASS}</span></span>
+<span class="line"><span style="color: #000000">DATABASE_URL=postgresql://malloyyo:${PG_PASS}@postgres:5432/malloyyo</span></span>
+<span class="line"><span style="color: #000000">AUTH_SECRET=${AUTH_SECRET}</span></span>
+<span class="line"><span style="color: #000000">APP_ADMIN_EMAILS=${APP_ADMIN_EMAILS}</span></span>
 <span class="line"><span style="color: #000000">INSTANCE_NAME=My Malloyyo</span></span>
 <span class="line"><span style="color: #000000">INSTANCE_CODE=main</span></span>
-<span class="line"><span style="color: #000000">EOF</span></span></pre></div><p>Check that no placeholders remain:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">cat .env</span></span></pre></div>
-      <h3>
-        <a id="6b-create-the-caddyfile-https-reverse-proxy-" class="header-link anchor" href="#6b-create-the-caddyfile-https-reverse-proxy-">
-          6b. Create the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code> (HTTPS reverse proxy)
-        </a>
-      </h3>
-    <p>Replace <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">YOUR</span><span style="color: #000000">-</span><span style="color: #001080">STATIC</span><span style="color: #000000">-</span><span style="color: #001080">IP</span></span></code> with your static IP address (without <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//</span></span></code>). If you pointed a domain name at your static IP, put your domain name here and remove the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">tls</span><span style="color: #000000"> </span><span style="color: #AF00DB">internal</span></span></code> line so Caddy fetches a public Let's Encrypt certificate automatically:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">cat &gt; Caddyfile &lt;&lt;&#39;EOF&#39;</span></span>
-<span class="line"><span style="color: #000000">YOUR-STATIC-IP {</span></span>
+<span class="line"><span style="color: #000000">EOF</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">[ -n &quot;$AUTH_GOOGLE_ID&quot; ]     &amp;&amp; echo &quot;AUTH_GOOGLE_ID=${AUTH_GOOGLE_ID}&quot;         &gt;&gt; /opt/malloyyo/.env</span></span>
+<span class="line"><span style="color: #000000">[ -n &quot;$AUTH_GOOGLE_SECRET&quot; ] &amp;&amp; echo &quot;AUTH_GOOGLE_SECRET=${AUTH_GOOGLE_SECRET}&quot; &gt;&gt; /opt/malloyyo/.env</span></span>
+<span class="line"><span style="color: #000000">[ -n &quot;$EXTRA_ENV&quot; ]          &amp;&amp; printf &quot;\n%s\n&quot; &quot;$EXTRA_ENV&quot;                    &gt;&gt; /opt/malloyyo/.env</span></span>
+<span class="line"><span style="color: #000000">chmod 600 /opt/malloyyo/.env</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">if [[ &quot;$HOST_ONLY&quot; =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then</span></span>
+<span class="line"><span style="color: #000000">  cat &gt; /opt/malloyyo/Caddyfile &lt;&lt;EOF</span></span>
+<span class="line"><span style="color: #000000">${HOST_ONLY} {</span></span>
 <span class="line"><span style="color: #000000">  tls internal</span></span>
 <span class="line"><span style="color: #000000">  reverse_proxy malloyyo:3000</span></span>
 <span class="line"><span style="color: #000000">}</span></span>
-<span class="line"><span style="color: #000000">EOF</span></span></pre></div>
-      <h3>
-        <a id="6c-create-docker-compose-yml" class="header-link anchor" href="#6c-create-docker-compose-yml">
-          6c. Create <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">docker</span><span style="color: #000000">-</span><span style="color: #001080">compose</span><span style="color: #000000">.</span><span style="color: #001080">yml</span></span></code>
-        </a>
-      </h3>
-    <p>This starts Postgres, Malloyyo, and Caddy together and restarts them automatically if the VM reboots:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">cat &gt; docker-compose.yml &lt;&lt;&#39;EOF&#39;</span></span>
+<span class="line"><span style="color: #000000">EOF</span></span>
+<span class="line"><span style="color: #000000">else</span></span>
+<span class="line"><span style="color: #000000">  cat &gt; /opt/malloyyo/Caddyfile &lt;&lt;EOF</span></span>
+<span class="line"><span style="color: #000000">${HOST_ONLY} {</span></span>
+<span class="line"><span style="color: #000000">  reverse_proxy malloyyo:3000</span></span>
+<span class="line"><span style="color: #000000">}</span></span>
+<span class="line"><span style="color: #000000">EOF</span></span>
+<span class="line"><span style="color: #000000">fi</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">cat &gt; /opt/malloyyo/docker-compose.yml &lt;&lt;&#39;EOF&#39;</span></span>
 <span class="line"><span style="color: #000000">services:</span></span>
 <span class="line"><span style="color: #000000">  postgres:</span></span>
-<span class="line"><span style="color: #000000">    image: postgres:16-alpine</span></span>
+<span class="line"><span style="color: #000000">    image: postgres:17</span></span>
 <span class="line"><span style="color: #000000">    restart: unless-stopped</span></span>
 <span class="line"><span style="color: #000000">    environment:</span></span>
 <span class="line"><span style="color: #000000">      POSTGRES_USER: malloyyo</span></span>
@@ -678,7 +620,7 @@
 <span class="line"><span style="color: #000000">      retries: 10</span></span>
 <span class="line"><span style="color: #000000"></span></span>
 <span class="line"><span style="color: #000000">  malloyyo:</span></span>
-<span class="line"><span style="color: #000000">    image: malloyyo</span></span>
+<span class="line"><span style="color: #000000">    image: malloyyo:local</span></span>
 <span class="line"><span style="color: #000000">    restart: unless-stopped</span></span>
 <span class="line"><span style="color: #000000">    depends_on:</span></span>
 <span class="line"><span style="color: #000000">      postgres:</span></span>
@@ -689,7 +631,7 @@
 <span class="line"><span style="color: #000000">      - &quot;3000&quot;</span></span>
 <span class="line"><span style="color: #000000"></span></span>
 <span class="line"><span style="color: #000000">  caddy:</span></span>
-<span class="line"><span style="color: #000000">    image: caddy:2-alpine</span></span>
+<span class="line"><span style="color: #000000">    image: caddy:2</span></span>
 <span class="line"><span style="color: #000000">    restart: unless-stopped</span></span>
 <span class="line"><span style="color: #000000">    depends_on:</span></span>
 <span class="line"><span style="color: #000000">      - malloyyo</span></span>
@@ -705,20 +647,136 @@
 <span class="line"><span style="color: #000000">  pgdata:</span></span>
 <span class="line"><span style="color: #000000">  caddy_data:</span></span>
 <span class="line"><span style="color: #000000">  caddy_config:</span></span>
-<span class="line"><span style="color: #000000">EOF</span></span></pre></div>
+<span class="line"><span style="color: #000000">EOF</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">docker compose -f /opt/malloyyo/docker-compose.yml up -d --force-recreate malloyyo caddy</span></span>
+<span class="line"><span style="color: #000000">docker compose -f /opt/malloyyo/docker-compose.yml up -d</span></span>
+<span class="line"><span style="color: #000000">echo &quot;=== Malloyyo startup complete $(date -u) ===&quot;</span></span>
+<span class="line"><span style="color: #000000">SCRIPT</span></span></pre></div>
       <h3>
-        <a id="6d-start-the-server-" class="header-link anchor" href="#6d-start-the-server-">
-          6d. Start the server!
+        <a id="3d-create-the-vm-and-watch-the-startup-log" class="header-link anchor" href="#3d-create-the-vm-and-watch-the-startup-log">
+          3d. Create the VM and watch the startup log
         </a>
       </h3>
-    <div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">docker compose up -d</span></span></pre></div><p>Watch the logs for 15–30 seconds to confirm Postgres is healthy, Malloyyo ran its boot migrations, and Caddy started cleanly:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">docker compose logs -f</span></span></pre></div><p>Press <strong><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Ctrl</span><span style="color: #000000"> + </span><span style="color: #001080">C</span></span></code></strong> to stop following the logs (the containers keep running in the background). Test the health endpoint:</p>
-<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">curl -sk https://YOUR-STATIC-IP/api/health</span></span></pre></div><p>Now open <strong><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-STATIC-IP</span></span></code></strong> in your browser and click <strong>Sign in with Google</strong>. Because your email is in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">APP_ADMIN_EMAILS</span></span></code>, you are automatically an admin!</p>
+    <p>Replace <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">you</span><span style="color: #000000">@</span><span style="color: #001080">yourschool</span><span style="color: #000000">.</span><span style="color: #001080">edu</span></span></code> with your Google email address, then create the VM (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">e2</span><span style="color: #000000">-</span><span style="color: #001080">medium</span></span></code>: 2 vCPUs, 4 GB RAM, 30 GB disk):</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">ADMIN_EMAIL=&quot;you@yourschool.edu&quot;</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">gcloud compute instances create &quot;$VM&quot; \</span></span>
+<span class="line"><span style="color: #000000">  --project=&quot;$PROJECT&quot; \</span></span>
+<span class="line"><span style="color: #000000">  --zone=&quot;$ZONE&quot; \</span></span>
+<span class="line"><span style="color: #000000">  --machine-type=e2-medium \</span></span>
+<span class="line"><span style="color: #000000">  --image-family=ubuntu-2404-lts-amd64 \</span></span>
+<span class="line"><span style="color: #000000">  --image-project=ubuntu-os-cloud \</span></span>
+<span class="line"><span style="color: #000000">  --boot-disk-size=30GB \</span></span>
+<span class="line"><span style="color: #000000">  --address=malloyyo-ip \</span></span>
+<span class="line"><span style="color: #000000">  --tags=http-server,https-server \</span></span>
+<span class="line"><span style="color: #000000">  --metadata=&quot;app-base-url=https://${VM_IP},app-admin-emails=${ADMIN_EMAIL}&quot; \</span></span>
+<span class="line"><span style="color: #000000">  --metadata-from-file=startup-script=malloyyo-startup.sh</span></span></pre></div><p>Watch the startup script build Docker and launch your containers (takes <strong>5–8 minutes</strong> the first time; press <strong><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Ctrl</span><span style="color: #000000"> + </span><span style="color: #001080">C</span></span></code></strong> once you see <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Malloyyo</span><span style="color: #000000"> </span><span style="color: #001080">startup</span><span style="color: #000000"> </span><span style="color: #001080">complete</span></span></code>):</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">gcloud compute ssh &quot;$VM&quot; --zone &quot;$ZONE&quot; --project &quot;$PROJECT&quot; -- sudo tail -f /var/log/malloyyo-startup.log</span></span></pre></div><p>Confirm the server is healthy:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">curl -sk &quot;https://${VM_IP}/api/health&quot;</span></span></pre></div><hr/>
+
+      <h2>
+        <a id="step-4-configure-google-oauth-sign-in" class="header-link anchor" href="#step-4-configure-google-oauth-sign-in">
+          Step 4: Configure Google OAuth sign-in
+        </a>
+      </h2>
+    <p>Now create a <strong>Google OAuth Client</strong> in the Google Cloud Console, store its credentials in your VM's metadata, and re-run the startup script (no Docker rebuild needed!).</p>
+
+      <h3>
+        <a id="4a-create-the-oauth-client-in-google-cloud-console" class="header-link anchor" href="#4a-create-the-oauth-client-in-google-cloud-console">
+          4a. Create the OAuth client in Google Cloud Console
+        </a>
+      </h3>
+    <ol>
+<li><p>Open <strong>☰ → APIs & Services → OAuth consent screen</strong> (or <strong>Google Auth Platform → Branding / Audience</strong>).</p>
+<ul>
+<li><p>If this is a new project, click <strong>Get Started</strong>:</p>
+<ul>
+<li><p><strong>App name:</strong> <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Malloyyo</span></span></code></p>
+</li>
+<li><p><strong>User support email:</strong> your email</p>
+</li>
+<li><p><strong>Audience:</strong> choose <strong>External</strong> (or <strong>Internal</strong> if everyone is in your school's Google Workspace)</p>
+</li>
+<li><p><strong>Contact Information:</strong> your email → <strong>Create</strong>.</p>
+</li></ul>
+</li>
+<li><p>If you chose <strong>External</strong>, open <strong>Audience</strong> → under <strong>Test users</strong>, click <strong>+ Add users</strong>, add <strong>your own Google email</strong> (and any teammates who will sign in), and click <strong>Save</strong>.</p>
+</li></ul>
+</li>
+<li><p>Open <strong>Clients</strong> (or <strong>APIs & Services → Credentials → + Create Credentials → OAuth client ID</strong>):</p>
+<ul>
+<li><p><strong>Application type:</strong> <strong>Web application</strong></p>
+</li>
+<li><p><strong>Name:</strong> <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Malloyyo</span><span style="color: #000000"> </span><span style="color: #001080">Server</span></span></code></p>
+</li>
+<li><p><strong>Authorized redirect URIs</strong> → click <strong>+ Add URI</strong> and enter your callback URL using your static IP (replacing <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #098658">34.12.34.56</span></span></code> with your static IP):</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">https://34.12.34.56/api/auth/callback/google</span></span></pre></div></li>
+<li><p>Click <strong>Create</strong>.</p>
+</li></ul>
+</li>
+<li><p>Copy the <strong>Client ID</strong> (ends in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">apps</span><span style="color: #000000">.</span><span style="color: #001080">googleusercontent</span><span style="color: #000000">.</span><span style="color: #001080">com</span></span></code>) and the <strong>Client secret</strong>.</p>
+</li></ol>
+<div class="callout callout-warning">
+<p>⚠️ <strong>Note on Google OAuth and bare IP addresses.</strong> Google Cloud Console requires a valid domain name (not a raw public IP) in <em>Authorized redirect URIs</em> for Web application OAuth clients. If Google rejects your bare IP address here, point a domain you own (or a free hostname from <a href="https://www.duckdns.org">duckdns.org</a>) at your static IP, update <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">app</span><span style="color: #000000">-</span><span style="color: #001080">base</span><span style="color: #000000">-</span><span style="color: #001080">url</span></span></code> in VM metadata (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #008000">--metadata app-base-url=https://your-domain.com</span></span></code>), and use <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//your-domain.com</span></span></code> below.</p>
+</div>
+
+      <h3>
+        <a id="4b-store-the-oauth-credentials-in-vm-metadata-and-restart-malloyyo" class="header-link anchor" href="#4b-store-the-oauth-credentials-in-vm-metadata-and-restart-malloyyo">
+          4b. Store the OAuth credentials in VM metadata and restart Malloyyo
+        </a>
+      </h3>
+    <p>Run this in <strong>Google Cloud Shell</strong>. Using <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">read</span><span style="color: #000000"> -</span><span style="color: #001080">s</span></span></code> keeps your Client Secret out of your terminal history:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">PROJECT=YOUR-PROJECT-ID</span></span>
+<span class="line"><span style="color: #000000">ZONE=us-west1-b</span></span>
+<span class="line"><span style="color: #000000">VM=malloyyo</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">read -p  &quot;Google client ID: &quot; CID</span></span>
+<span class="line"><span style="color: #000000">read -s -p &quot;Google client secret: &quot; CSECRET; echo</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000"># Store the credentials in VM metadata (the startup script copies them into .env)</span></span>
+<span class="line"><span style="color: #000000">gcloud compute instances add-metadata &quot;$VM&quot; --zone &quot;$ZONE&quot; --project &quot;$PROJECT&quot; \</span></span>
+<span class="line"><span style="color: #000000">  --metadata auth-google-id=&quot;$CID&quot;,auth-google-secret=&quot;$CSECRET&quot;</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000"># Re-run the startup script: rebuilds .env and recreates the app container (no image rebuild)</span></span>
+<span class="line"><span style="color: #000000">gcloud compute ssh &quot;$VM&quot; --zone &quot;$ZONE&quot; --project &quot;$PROJECT&quot; \</span></span>
+<span class="line"><span style="color: #000000">  --command &quot;sudo google_metadata_script_runner startup&quot;</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000"># Check: should now list Google</span></span>
+<span class="line"><span style="color: #000000">sleep 15</span></span>
+<span class="line"><span style="color: #000000">curl -sk &quot;https://${VM_IP}/api/me&quot; | grep -o &#39;&quot;providers&quot;:\[[^]]*\]&#39;</span></span></pre></div><p>You should see <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #A31515">&quot;google&quot;</span></span></code> in the <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #A31515">&quot;providers&quot;</span></span></code> list! Open <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-STATIC-IP</span></span></code> in your browser and click <strong>Sign in with Google</strong>.</p>
 <hr/>
 
       <h2>
-        <a id="step-7-publish-a-malloy-model-with-remote-parquet-data-" class="header-link anchor" href="#step-7-publish-a-malloy-model-with-remote-parquet-data-">
-          Step 7: Publish a Malloy model (with remote <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">parquet</span></span></code> data)
+        <a id="step-5-optional-add-a-github-token-for-model-repos" class="header-link anchor" href="#step-5-optional-add-a-github-token-for-model-repos">
+          Step 5 (Optional): Add a GitHub token for model repos
+        </a>
+      </h2>
+    <p>If you connect Malloyyo to a <strong>private GitHub repo</strong>—or want to avoid GitHub's anonymous 60-requests/hour rate limit on shared cloud IPs—add a GitHub Personal Access Token (<code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">GITHUB_TOKEN</span></span></code>) to your VM's <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">extra</span><span style="color: #000000">-</span><span style="color: #001080">env</span></span></code> metadata from Cloud Shell:</p>
+<div class="code-wrapper"><pre class="language-txt" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">PROJECT=YOUR-PROJECT-ID</span></span>
+<span class="line"><span style="color: #000000">ZONE=us-west1-b</span></span>
+<span class="line"><span style="color: #000000">VM=malloyyo</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">read -s -p &quot;GitHub token: &quot; GHTOKEN; echo</span></span>
+<span class="line"><span style="color: #000000">TMP=$(mktemp); chmod 600 &quot;$TMP&quot;</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000"># Fetch the current extra-env, drop any old GITHUB_TOKEN line, add the new one</span></span>
+<span class="line"><span style="color: #000000">gcloud compute instances describe &quot;$VM&quot; --zone &quot;$ZONE&quot; --project &quot;$PROJECT&quot; --format=json \</span></span>
+<span class="line"><span style="color: #000000">  | python3 -c &quot;import json,sys; d=json.load(sys.stdin); print(next((i[&#39;value&#39;] for i in d[&#39;metadata&#39;].get(&#39;items&#39;,[]) if i[&#39;key&#39;]==&#39;extra-env&#39;),&#39;&#39;), end=&#39;&#39;)&quot; \</span></span>
+<span class="line"><span style="color: #000000">  | grep -v &#39;^GITHUB_TOKEN=&#39; | sed &#39;/^[[:space:]]*$/d&#39; &gt; &quot;$TMP&quot; || true</span></span>
+<span class="line"><span style="color: #000000">echo &quot;GITHUB_TOKEN=${GHTOKEN}&quot; &gt;&gt; &quot;$TMP&quot;</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000">gcloud compute instances add-metadata &quot;$VM&quot; --zone &quot;$ZONE&quot; --project &quot;$PROJECT&quot; \</span></span>
+<span class="line"><span style="color: #000000">  --metadata-from-file extra-env=&quot;$TMP&quot;</span></span>
+<span class="line"><span style="color: #000000">rm -f &quot;$TMP&quot;; unset GHTOKEN</span></span>
+<span class="line"><span style="color: #000000"></span></span>
+<span class="line"><span style="color: #000000"># Rebuild .env and restart the app container (should print 1)</span></span>
+<span class="line"><span style="color: #000000">gcloud compute ssh &quot;$VM&quot; --zone &quot;$ZONE&quot; --project &quot;$PROJECT&quot; \</span></span>
+<span class="line"><span style="color: #000000">  --command &quot;sudo google_metadata_script_runner startup &amp;&amp; sudo grep -c &#39;^GITHUB_TOKEN=&#39; /opt/malloyyo/.env&quot;</span></span></pre></div><hr/>
+
+      <h2>
+        <a id="step-6-publish-a-malloy-model-with-remote-parquet-data-" class="header-link anchor" href="#step-6-publish-a-malloy-model-with-remote-parquet-data-">
+          Step 6: Publish a Malloy model (with remote <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">parquet</span></span></code> data)
         </a>
       </h2>
     <p>Back on <strong>your laptop</strong> (in a terminal inside your Malloy project folder), point your <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">malloy</span></span></code> model at your remotely hosted <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">.</span><span style="color: #001080">parquet</span></span></code> file—for example on Hugging Face, GitHub Releases, or public cloud storage:</p>
@@ -732,8 +790,8 @@
 <hr/>
 
       <h2>
-        <a id="step-8-connect-your-ai-assistant-via-mcp" class="header-link anchor" href="#step-8-connect-your-ai-assistant-via-mcp">
-          Step 8: Connect your AI assistant via MCP
+        <a id="step-7-connect-your-ai-assistant-via-mcp" class="header-link anchor" href="#step-7-connect-your-ai-assistant-via-mcp">
+          Step 7: Connect your AI assistant via MCP
         </a>
       </h2>
     <p>Your Malloyyo server automatically exposes an OAuth 2.1 <strong>MCP endpoint</strong> at:</p>
@@ -787,12 +845,12 @@
 <hr/>
 
       <h2>
-        <a id="step-9-stop-everything-when-you-re-done-don-t-get-charged-" class="header-link anchor" href="#step-9-stop-everything-when-you-re-done-don-t-get-charged-">
-          Step 9: Stop everything when you're done (don't get charged!)
+        <a id="step-8-stop-everything-when-you-re-done-don-t-get-charged-" class="header-link anchor" href="#step-8-stop-everything-when-you-re-done-don-t-get-charged-">
+          Step 8: Stop everything when you're done (don't get charged!)
         </a>
       </h2>
     <blockquote>
-<p>⏰ <strong>Set a timer or calendar alarm</strong> whenever you start your VM! Both a running VM and an unattached static IP steadily consume credits (or incur charges once credits expire). Stop the VM whenever you aren't actively using it, and <strong>delete both the VM and the static IP</strong> when you're done with the assignment.</p>
+<p>⏰ <strong>Set a timer or calendar alarm</strong> whenever you start your VM! Both a running VM and an unattached static IP steadily consume credits (or incur charges once credits expire). Stop the VM whenever you aren't actively using it, and <strong>delete both the VM and the static IP</strong> when you're finished with the assignment.</p>
 </blockquote>
 <p>Run these commands from <strong>Google Cloud Shell</strong>:</p>
 <table>
@@ -804,9 +862,9 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>List all VMs</strong> (status & IP)</td>
+<td><strong>List all VMs</strong> (name, zone, type, status)</td>
 
-<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">list</span></span></code></td>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">list</span><span style="color: #000000"> </span><span style="color: #008000">--format=&quot;table(name,zone,machineType.basename(),status)&quot;</span></span></code></td>
 </tr>
 
 <tr>
@@ -816,37 +874,37 @@
 </tr>
 
 <tr>
-<td><strong>SSH back into the VM</strong></td>
+<td><strong>Stop the VM</strong> (pauses compute billing)</td>
 
-<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">ssh</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span><span style="color: #000000"> </span><span style="color: #008000">--zone=us-central1-a</span></span></code></td>
-</tr>
-
-<tr>
-<td><strong>Stop the VM</strong> (pauses compute billing; static IP stays reserved)</td>
-
-<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">stop</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span><span style="color: #000000"> </span><span style="color: #008000">--zone=us-central1-a</span></span></code></td>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">stop</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000"> </span><span style="color: #008000">--zone=us-west1-b</span></span></code></td>
 </tr>
 
 <tr>
 <td><strong>Start the VM again</strong> (Docker auto-starts Malloyyo!)</td>
 
-<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">start</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span><span style="color: #000000"> </span><span style="color: #008000">--zone=us-central1-a</span></span></code></td>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">start</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000"> </span><span style="color: #008000">--zone=us-west1-b</span></span></code></td>
 </tr>
 
 <tr>
-<td><strong>Check Malloyyo logs</strong> (inside the VM)</td>
+<td><strong>Tail the startup log</strong></td>
 
-<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">cd</span><span style="color: #000000"> ~/</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">deploy</span><span style="color: #000000"> &amp;&amp; </span><span style="color: #001080">docker</span><span style="color: #000000"> </span><span style="color: #001080">compose</span><span style="color: #000000"> </span><span style="color: #001080">logs</span><span style="color: #000000"> </span><span style="color: #008000">--tail=50 malloyyo</span></span></code></td>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">ssh</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000"> </span><span style="color: #008000">--zone us-west1-b -- sudo tail -f /var/log/malloyyo-startup.log</span></span></code></td>
+</tr>
+
+<tr>
+<td><strong>Check running containers</strong></td>
+
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">ssh</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000"> </span><span style="color: #008000">--zone us-west1-b -- docker ps</span></span></code></td>
 </tr>
 
 <tr>
 <td><strong>Delete EVERYTHING</strong> (stops all charges!)</td>
 
-<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">delete</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">vm</span><span style="color: #000000"> </span><span style="color: #008000">--zone=us-central1-a</span></span></code> then <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">addresses</span><span style="color: #000000"> </span><span style="color: #001080">delete</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">ip</span><span style="color: #000000"> </span><span style="color: #008000">--region=us-central1</span></span></code></td>
+<td><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">delete</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000"> </span><span style="color: #008000">--zone=us-west1-b</span></span></code> then <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">addresses</span><span style="color: #000000"> </span><span style="color: #001080">delete</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">ip</span><span style="color: #000000"> </span><span style="color: #008000">--region=us-west1</span></span></code></td>
 </tr>
 </tbody></table>
 <div class="callout callout-tip">
-<p>💡 <strong>Because <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">restart</span><span style="color: #000000">: </span><span style="color: #001080">unless</span><span style="color: #000000">-</span><span style="color: #001080">stopped</span></span></code> is in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">docker</span><span style="color: #000000">-</span><span style="color: #001080">compose</span><span style="color: #000000">.</span><span style="color: #001080">yml</span></span></code> and your IP is static</strong>, stopping the VM overnight and starting it back up tomorrow brings your exact same <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-STATIC-IP</span></span></code> URL, database, and MCP connection right back online in ~60 seconds. Just remember to <strong>delete both the VM and the static IP</strong> when you no longer need the server!</p>
+<p>💡 <strong>Because <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">restart</span><span style="color: #000000">: </span><span style="color: #001080">unless</span><span style="color: #000000">-</span><span style="color: #001080">stopped</span></span></code> is in <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">opt</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span><span style="color: #000000">/</span><span style="color: #001080">docker</span><span style="color: #000000">-</span><span style="color: #001080">compose</span><span style="color: #000000">.</span><span style="color: #001080">yml</span></span></code> and your IP is static</strong>, stopping the VM overnight and starting it back up tomorrow brings your exact same <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">https</span><span style="color: #000000">:</span><span style="color: #008000">//YOUR-STATIC-IP</span></span></code> URL, database, and MCP connection right back online in ~60 seconds. Just remember to <strong>delete both the VM and the static IP</strong> when you no longer need the server!</p>
 </div>
 <hr/>
 
@@ -870,7 +928,7 @@
 
 <td>Google OAuth Web clients require a domain name rather than a raw IP address</td>
 
-<td>Point a domain (or a free hostname from <a href="https://www.duckdns.org">duckdns.org</a>) at your static IP, update <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">APP_BASE_URL</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code> to that domain, and remove <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">tls</span><span style="color: #000000"> </span><span style="color: #AF00DB">internal</span></span></code> from <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code>.</td>
+<td>Point a domain (or a free hostname from <a href="https://www.duckdns.org">duckdns.org</a>) at your static IP, update <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">app</span><span style="color: #000000">-</span><span style="color: #001080">base</span><span style="color: #000000">-</span><span style="color: #001080">url</span></span></code> with <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">instances</span><span style="color: #000000"> </span><span style="color: #001080">add</span><span style="color: #000000">-</span><span style="color: #001080">metadata</span></span></code>, and re-run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">sudo</span><span style="color: #000000"> </span><span style="color: #001080">google_metadata_script_runner</span><span style="color: #000000"> </span><span style="color: #001080">startup</span></span></code>.</td>
 </tr>
 
 <tr>
@@ -882,19 +940,27 @@
 </tr>
 
 <tr>
+<td><strong><code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #000000">/</span><span style="color: #001080">api</span><span style="color: #000000">/</span><span style="color: #001080">me</span></span></code> shows <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #A31515">&quot;providers&quot;</span><span style="color: #000000">:[]</span></span></code></strong></td>
+
+<td>OAuth metadata keys not set or startup script wasn't re-run</td>
+
+<td>Re-run Step 4b and check <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">sudo</span><span style="color: #000000"> </span><span style="color: #001080">grep</span><span style="color: #000000"> </span><span style="color: #001080">AUTH_GOOGLE</span><span style="color: #000000"> /</span><span style="color: #001080">opt</span><span style="color: #000000">/</span><span style="color: #001080">malloyyo</span><span style="color: #000000">/.</span><span style="color: #001080">env</span></span></code>.</td>
+</tr>
+
+<tr>
 <td><strong>Malloyyo container keeps restarting</strong></td>
 
 <td>Missing <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">APP_BASE_URL</span></span></code> or bad <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">DATABASE_URL</span></span></code></td>
 
-<td>Inside the VM, run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">docker</span><span style="color: #000000"> </span><span style="color: #001080">compose</span><span style="color: #000000"> </span><span style="color: #001080">logs</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span></span></code>. Malloyyo prints the exact missing variable (e.g., <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Missing</span><span style="color: #000000"> </span><span style="color: #001080">required</span><span style="color: #000000"> </span><span style="color: #001080">env</span><span style="color: #000000"> </span><span style="color: #001080">var</span><span style="color: #000000">: </span><span style="color: #001080">APP_BASE_URL</span></span></code>).</td>
+<td>Run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">ssh</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000"> </span><span style="color: #008000">--zone us-west1-b -- docker logs --tail 50 malloyyo-malloyyo-1</span></span></code> to see the exact startup error.</td>
 </tr>
 
 <tr>
 <td><strong>Browser shows SSL / connection timeout</strong></td>
 
-<td>Firewall ports 80/443 not open, or <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">Caddyfile</span></span></code> typo</td>
+<td>Firewall ports 80/443 not open</td>
 
-<td>Run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">firewall</span><span style="color: #000000">-</span><span style="color: #001080">rules</span><span style="color: #000000"> </span><span style="color: #001080">list</span></span></code> to confirm <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">allow</span><span style="color: #000000">-</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">http</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">allow</span><span style="color: #000000">-</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">https</span></span></code> exist, and check <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">docker</span><span style="color: #000000"> </span><span style="color: #001080">compose</span><span style="color: #000000"> </span><span style="color: #001080">logs</span><span style="color: #000000"> </span><span style="color: #001080">caddy</span></span></code>.</td>
+<td>Run <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">gcloud</span><span style="color: #000000"> </span><span style="color: #001080">compute</span><span style="color: #000000"> </span><span style="color: #001080">firewall</span><span style="color: #000000">-</span><span style="color: #001080">rules</span><span style="color: #000000"> </span><span style="color: #001080">list</span></span></code> to confirm <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">allow</span><span style="color: #000000">-</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">http</span></span></code> and <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">allow</span><span style="color: #000000">-</span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">https</span></span></code> exist, and check <code class="language-malloy" style="background-color: #FBFBFB"><span class="line"><span style="color: #001080">docker</span><span style="color: #000000"> </span><span style="color: #001080">logs</span><span style="color: #000000"> </span><span style="color: #001080">malloyyo</span><span style="color: #000000">-</span><span style="color: #001080">caddy</span><span style="color: #000000">-</span><span style="color: #098658">1</span></span></code>.</td>
 </tr>
 
 <tr>
